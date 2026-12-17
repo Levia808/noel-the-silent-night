@@ -1,0 +1,5 @@
+{
+  "length": 0.62, "width": 0.116, "rows": 46, "columns": 7,
+  "fps": 48, "frames": 77, "mass": 0.13, "gravity": 9.81, "steps": 7,
+  "tension": 48, "shear": 22, "bending": 0.062, "damping": 3.8, "air": 1.7
+}
