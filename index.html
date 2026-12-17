@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data: https://noel-atelier.noel-the-silent-night.workers.dev https://noel-atelier-staging.noel-the-silent-night.workers.dev; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data: https://noel-silent-night.pages.dev https://noel-atelier.noel-the-silent-night.workers.dev https://noel-atelier-staging.noel-the-silent-night.workers.dev; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#061123">
 <title>NOËL — The Silent Night</title>
@@ -16,9 +16,51 @@
 <meta property="og:url" content="https://merrychristmas.cc.cd/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="./star.svg">
+<style>
+#prologue{position:fixed;inset:0;z-index:30;background:#050b17 url('/horizon.webp') center/100% 100% no-repeat;text-align:center;color:#f0e9dc;font:13px Manrope,Arial,sans-serif}
+#prologue [hidden]{display:none}
+#prologue h1{position:absolute;top:10%;width:100%;margin:0;font:300 clamp(44px,min(13vh,17vw),146px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;text-indent:.18em;color:#faf1e0}
+#prologue h1 small{display:block;font:500 clamp(9px,1.4vh,14px) Manrope,Arial,sans-serif;letter-spacing:.45em;text-indent:.45em;margin-top:1.3vh}
+#prologue canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#progressBox{position:absolute;bottom:max(8%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(82%,422px)}
+#track{height:1px;background:#adc1de59;margin:10px 0 14px}
+#track i{position:relative;display:block;height:100%;background:#efd6a5;box-shadow:0 0 8px #f8c38588}
+#track i:after{content:'✦';position:absolute;right:0;top:0;transform:translate(50%,-50%);font-size:16px;text-shadow:0 0 9px #ffc67c}
+#pReadout,.pTools,.pChoices{display:flex;align-items:center;justify-content:space-between}
+#pReadout{font-size:13px;letter-spacing:.035em;min-height:22px}
+#pNum{color:#f7d9aa;font-variant-numeric:tabular-nums}
+.pTools,.pChoices{position:absolute;left:4%;right:4%;top:max(2%,env(safe-area-inset-top))}
+.pChoices{top:auto;bottom:max(1.5%,env(safe-area-inset-bottom));justify-content:center;gap:clamp(6px,2vw,32px)}
+#prologue button{font-size:12px;color:#cad7e6;white-space:nowrap}
+@media(max-width:480px){.pChoices{left:1%;right:1%;gap:0}#prologue button{padding:0 5px;font-size:11px}}
+#prologue button:hover,#prologue [aria-pressed=true],#prologue #pEnter,#prologue #pRetry{color:#f6d59e}
+#pInfo{position:absolute;bottom:110%;left:0;right:0;padding:14px;background:#061329ee;line-height:1.85;font-size:12px;white-space:pre-line}
+#pChoice{position:absolute;top:74%;left:5%;right:5%;font-size:12px;color:#f2dfbe}
+#pEmergency{position:absolute;top:60%;left:10%;right:10%;color:inherit}
+@media(orientation:portrait){#prologue{background-size:auto 100%}#progressBox{bottom:max(13%,calc(env(safe-area-inset-bottom) + 62px))}#prologue h1{top:16%}#pChoice{top:73%}}
+@media(max-height:560px){#prologue h1{top:4%;font-size:11vh}#progressBox{bottom:46px}#pChoice{top:57%}.pChoices{bottom:0}#prologue button{min-height:38px}#track{margin:4px 0}#pInfo{bottom:100%;padding:5px}}
+</style>
 </head>
 <body style="margin:0;background:#040d1c;color:white">
 <main id="stage"></main>
-<div id="load" role="status">NOËL</div>
+<div id="load" style="opacity:0" role="status"></div>
+<section id="prologue" aria-labelledby="pTitle">
+  <h1 id="pTitle">NOËL<small>THE SILENT NIGHT</small></h1>
+  <canvas id="pLights" aria-hidden="true"></canvas>
+  <div class="pTools" hidden><button id="pSound">Sound off</button><button id="pLang">中文</button></div>
+  <div id="pChoice"></div>
+  <div id="progressBox">
+    <div id="track" role="progressbar" aria-labelledby="pStage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0"></i></div>
+    <div id="pReadout"><span id="pStage" role="status">Establishing the night</span><span id="pNum">0%</span></div>
+    <div id="pInfo" hidden></div>
+  </div>
+  <div class="pChoices" hidden>
+    <button id="pQuick"></button><button id="pSave"></button><button id="pRetry" hidden></button>
+    <button id="pAuto" aria-pressed="true"></button><button id="pEnter" hidden></button>
+    <button id="pDetail" aria-expanded="false" aria-controls="pInfo"></button>
+  </div>
+  <a id="pEmergency" href="">Reload · 重新加载</a>
+  <noscript>Enable JavaScript to enter NOËL · 请启用 JavaScript</noscript>
+</section>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

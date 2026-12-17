@@ -1,5 +1,6 @@
 import * as T from 'three/webgpu'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
+import { imageFile, sceneFile, decoded, plan } from '../loading/assets'
 import { uniform } from 'three/tsl'
 
 export const V = T.Vector3,
@@ -13,8 +14,7 @@ export function random(seed: number) {
 export const polar = (a: number, r: number, y: number) => new V(Math.sin(a) * r, y, Math.cos(a) * r)
 export async function heightField() {
   const img = new Image()
-  img.src = './elevations.png'
-  await img.decode()
+  await imageFile('elevations.png',url=>{img.src=url;return img.decode()})
   const canvas = document.createElement('canvas')
   canvas.width = img.width
   canvas.height = img.height
@@ -55,15 +55,24 @@ export function signals() {
 export type Signals = ReturnType<typeof signals>
 export async function textures() {
   const loader = new T.TextureLoader()
+  const texture = (path:string)=>imageFile(path,url=>loader.loadAsync(url))
   const [fir, sky, stars, powder, bark, water, shore, env] = await Promise.all([
-    loader.loadAsync('./spruce.webp'),
-    loader.loadAsync('./night.webp'),
-    loader.loadAsync('./stars.webp'),
-    loader.loadAsync('./powder.webp'),
-    loader.loadAsync('./bark.webp'),
-    loader.loadAsync('./water.webp'),
-    loader.loadAsync('./shore.png'),
-    new HDRLoader().loadAsync('./moon.hdr'),
+    texture(sceneFile('spruce.webp')),
+    texture(sceneFile('night.webp')),
+    texture(sceneFile('stars.webp')),
+    texture(sceneFile('powder.webp')),
+    texture(sceneFile('bark.webp')),
+    texture('water.webp'),
+    texture('shore.png'),
+    decoded(plan.profile==='light'?'intro/moon128.hdr':'moon.hdr',async data=>{
+      const source=new HDRLoader().parse(data)
+      const env=new T.DataTexture(source.data,source.width,source.height,T.RGBAFormat,source.type)
+      env.flipY=true
+      env.minFilter=env.magFilter=T.LinearFilter
+      env.colorSpace=T.LinearSRGBColorSpace
+      env.needsUpdate=true
+      return env
+    }),
   ])
   for (const t of [fir, sky]) t.colorSpace = T.SRGBColorSpace
   for (const t of [powder, bark, water]) t.wrapS = t.wrapT = T.RepeatWrapping

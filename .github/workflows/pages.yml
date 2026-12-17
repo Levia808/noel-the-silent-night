@@ -28,10 +28,14 @@ jobs:
       - run: npm test
       - run: npm run atelier
       - run: npm run build
+      - id: release
+        run: |
+          BUILD_ID=$(node -p 'require("./dist/manifest.json").build')
+          echo "path=.work/publish-$BUILD_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
-          path: dist
+          path: ${{ steps.release.outputs.path }}
 
   publish:
     needs: build

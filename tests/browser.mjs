@@ -25,7 +25,7 @@ async function open(query = '', mobile = false, fail = false) {
   })
   if (fail) await page.route('**/spruce.webp', (r) => r.abort())
   await page.goto(url + query)
-  await page.waitForSelector(fail ? '#failure' : 'body[data-backend]')
+  await page.waitForSelector(fail ? '#pRetry' : 'body[data-backend]')
   return page
 }
 async function download(page, btn) {
@@ -214,7 +214,7 @@ try {
   await gl.close()
   const retry = await open('', false, true)
   await retry.unroute('**/spruce.webp')
-  await retry.click('#retry')
+  await retry.click('#pRetry')
   await retry.waitForSelector('body[data-backend]')
   await retry.close()
   const quiet = await browser.newPage({reducedMotion:'reduce'})

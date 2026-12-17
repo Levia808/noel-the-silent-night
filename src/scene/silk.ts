@@ -1,4 +1,5 @@
 import * as T from 'three/webgpu'
+import { decoded } from '../loading/assets'
 import { clamp } from '../story'
 import type { DetailCache } from './detail'
 
@@ -30,12 +31,11 @@ export function fabric(normal: T.Texture | null, rough: T.Texture | null, ivory:
   })
 }
 
-export async function ribbonCache() {
-  const response = await fetch('./detail/ribbon.bin')
-  if (!response.ok) throw Error('Silk cache HTTP ' + response.status)
-  if (!response.body) throw Error('Missing silk data')
-  const stream = response.body.pipeThrough(new DecompressionStream('gzip'))
-  const bytes = new Uint8Array(await new Response(stream).arrayBuffer())
+export async function ribbonCache(compact=false) {
+  const bytes=await decoded(compact?'intro/folds.bin':'detail/ribbon.bin', async data=>{
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return new Uint8Array(await new Response(stream).arrayBuffer())
+  })
   const header = new Uint16Array(bytes.buffer, bytes.byteOffset, 11)
   const [fps, frames, cols, count, ...rows] = header
   const stride = rows.reduce((sum, n) => sum + n, 0) * cols * 3
@@ -45,8 +45,8 @@ export async function ribbonCache() {
     (bytes.length - header.byteLength) / 2,
   )
   if (
-    fps !== 32 ||
-    frames !== 129 ||
+    fps !== (compact?4:32) ||
+    frames !== (compact?17:129) ||
     cols !== 9 ||
     count !== 7 ||
     stride !== 19629 ||
@@ -124,15 +124,30 @@ export async function ribbonCache() {
 }
 
 export async function silk(detail: DetailCache) {
-  const [create, maps] = await Promise.all([
-    ribbonCache(),
-    Promise.all([detail.map('silk'), detail.map('threads')]).catch((error) => {
-      console.warn('Using untextured silk', error)
-      return [null, null]
-    }),
-  ])
-  const materials = [false, true].map((ivory) => fabric(maps[0], maps[1], ivory))
+  const create = await ribbonCache(true)
+  const materials = [false, true].map((ivory) => fabric(null, null, ivory))
   const tied = create(2, materials[0]).mesh
   const release = create(1, materials[0])
-  return { materials, tied, release }
+  let lastPose=0
+  const sample=release.pose
+  release.pose=p=>{lastPose=p;sample(p)}
+  async function enhance(){
+    const [full,normal,rough]=await Promise.all([ribbonCache(),detail.map('silk'),detail.map('threads')])
+    for(const m of materials){
+      m.normalMap=normal
+      m.roughnessMap=rough
+      m.roughness=looks[1][0]*1.12
+      m.needsUpdate=true
+    }
+    // Keep the same mesh and UVs. Commit the full animation only between openings.
+    const fine=full(1,materials[0]), coarse=release.pose
+    function swap(){
+      release.mesh.geometry.dispose()
+      release.mesh.geometry=fine.mesh.geometry
+      release.pose=fine.pose
+    }
+    if(lastPose===0)swap()
+    else release.pose=p=>{if(p===0)swap();else coarse(p)}
+  }
+  return { materials, tied, release, enhance }
 }

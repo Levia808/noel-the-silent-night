@@ -1,4 +1,4 @@
-import {claim,saved,type GiftSource} from './transport'
+import {claim,saved,warmConnection,type GiftSource} from './transport'
 import {manualCode} from './schema'
 
 export function readSecret(){
@@ -8,6 +8,7 @@ export function readSecret(){
   return (match[1]?.length??0)>64?'':match[1]??''
 }
 export function entry(zh:boolean,prefill:string,begin:(source:GiftSource,abort:AbortController)=>void){
+  warmConnection()
   const text=(a:string,b:string)=>zh?a:b
   const modal=document.createElement('dialog');modal.id='privateEntry'
   modal.innerHTML='<small>✧　NOËL　✧</small><h2></h2><form><input maxlength="64" required autocomplete="off" spellcheck="false"><button type="submit"></button></form><output aria-live="polite"></output><div></div><button type="button"></button>'

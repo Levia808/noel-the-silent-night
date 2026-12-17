@@ -1,3 +1,4 @@
+import { decoded, imageFile, highDetail } from '../loading/assets'
 import * as T from 'three/webgpu'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
@@ -10,7 +11,7 @@ export function detailCache(renderer: T.WebGPURenderer, level: number) {
   function map(name: string, color = false) {
     let entry = pending.get(name)
     if (!entry) {
-      entry = loader.loadAsync('./detail/' + name + '.webp').then((texture) => {
+      entry = imageFile('detail/' + name + '.webp',url=>loader.loadAsync(url),2).then((texture) => {
         texture.wrapS = texture.wrapT = T.RepeatWrapping
         texture.anisotropy = Math.min(level < 2 ? 4 : 8, renderer.getMaxAnisotropy())
         if (color) texture.colorSpace = T.SRGBColorSpace
@@ -19,6 +20,7 @@ export function detailCache(renderer: T.WebGPURenderer, level: number) {
         return texture
       })
       pending.set(name, entry)
+      void entry.catch(()=>pending.delete(name))
     }
     return entry
   }
@@ -47,7 +49,7 @@ export async function bough(
 ) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   async function load(lite: boolean) {
-    const { scene: model } = await loader.loadAsync('./detail/bough' + (lite ? '-lite' : '') + '.glb')
+    const { scene: model } = await decoded('detail/bough' + (lite ? '-lite' : '') + '.glb',data=>loader.parseAsync(data,''))
     model.name = lite ? 'Balsam · distant' : 'Balsam · macro'
     model.position.copy(anchor)
     model.traverse((o) => {
@@ -116,7 +118,7 @@ export async function bough(
     ) {
       const z = offset.subVectors(anchor, camera.position).dot(camera.getWorldDirection(forward))
       const pixels = z > 0 ? (height * 0.17) / (2 * z * Math.tan((camera.fov * Math.PI) / 360)) : 0
-      if (level > 0 && !warming && (pixels > 21 || preload)) void prepare(camera)
+      if (highDetail() && level > 0 && !warming && (pixels > 21 || preload)) void prepare(camera)
       active = macro || pixels > (active ? 35 : 52)
       proxy.visible = !dissolved && !(active && hero)
       if (hero) hero.visible = !dissolved && active

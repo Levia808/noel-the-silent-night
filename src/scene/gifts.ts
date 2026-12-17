@@ -1,3 +1,4 @@
+import { decoded } from '../loading/assets'
 import { silk } from './silk'
 import type { DetailCache } from './detail'
 import { keepsake } from './keepsakes'
@@ -91,7 +92,7 @@ function closedModel(model: T.Object3D, paper: T.Texture, flat = false) {
 
 export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: DetailCache) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-  const [{ scene: assets }, cloth] = await Promise.all([loader.loadAsync('./gifts.glb'), silk(detail)])
+  const [{ scene: assets }, cloth] = await Promise.all([decoded('gifts.glb',data=>loader.parseAsync(data,'')), silk(detail)])
   const paper = maps.powder.clone()
   paper.repeat.set(2, 2)
   const contact = new T.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, color: 0x080c19 })
@@ -202,7 +203,7 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
       g.batches.push(batch)
     }
   }
-  void Promise.all([detail.map('paper'), detail.map('grain')])
+  const finish = () => Promise.all([detail.map('paper'), detail.map('grain')])
     .then(([source, rough]) => {
       // The gift faces occupy a quarter of the cube UV atlas. Preserve the envelope's UV scale.
       const normal = source.clone()
@@ -305,6 +306,7 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
   }
   return {
     entries, pads, bases, cloth,
+    enhance:()=>Promise.all([finish(),cloth.enhance()]),
     letter: find('letter').anchor,
     pick,
     update,

@@ -1,3 +1,4 @@
+import { decoded, highDetail } from '../loading/assets'
 import type { DetailCache } from './detail'
 import * as T from 'three/webgpu'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -7,7 +8,7 @@ import type { Visit } from '../visit'
 import { V, type Maps } from './common'
 
 export async function envelope(scene: T.Scene, maps: Maps, detail: DetailCache) {
-  const {scene: root} = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./envelope.glb')
+  const {scene: root} = await decoded('envelope.glb',data=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,''))
   const get = (name:string) => {
     const obj = root.getObjectByName(name)
     if (!obj) throw Error('Missing stationery node ' + name)
@@ -15,7 +16,7 @@ export async function envelope(scene: T.Scene, maps: Maps, detail: DetailCache) 
   }
   const flap = get('FlapPivot'), sleeve = get('Sleeve'), seal = get('WaxSealRoot')
   const book = get('CardRoot'), fold = get('FoldPivot')
-  const normal=await detail.map('paper').catch(error=>console.warn('Using base paper',error))
+  const normal=highDetail()?await detail.map('paper').catch(error=>console.warn('Using base paper',error)):null
   const paper = maps.powder.clone()
   paper.repeat.set(2,2)
   root.traverse(o => {

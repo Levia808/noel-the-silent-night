@@ -1,3 +1,4 @@
+import { decoded, plan, direct, highDetail } from '../loading/assets'
 import * as T from 'three/webgpu'
 import { reflector, mix, cameraPosition, equirectUV, vec2, positionWorld, positionLocal, vec3, sin, texture, uv } from 'three/tsl'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -97,12 +98,11 @@ function woods(scene: T.Scene, maps: Maps, s: Signals, level: number, ground: Gr
   )
 }
 
-async function mountains(scene: T.Scene, level: number) {
-  const detail = level < 2 ? 'low' : 'high'
+async function mountains(level: number, path:string) {
   const loader = new GLTFLoader()
   loader.setMeshoptDecoder(MeshoptDecoder)
-  const { scene: ranges } = await loader.loadAsync(`./alpine-ranges-${detail}.glb`)
-  ranges.name = 'Copernicus Mont Blanc alpine ranges'
+  const { scene: ranges } = await decoded(path,data=>loader.parseAsync(data,''))
+
   ranges.traverse((object) => {
     if (object instanceof T.Mesh) {
       object.castShadow = false
@@ -120,7 +120,7 @@ async function mountains(scene: T.Scene, level: number) {
       }
     }
   })
-  scene.add(ranges)
+
   ranges.updateMatrixWorld(true)
   return ranges
 }
@@ -223,10 +223,34 @@ export async function valley(scene: T.Scene, maps: Maps, s: Signals, level: numb
       scene.add(patch)
     }
   }
-  await mountains(scene, level)
+  const terrain=new T.Group()
+  terrain.name='Copernicus Mont Blanc alpine ranges'
+  scene.add(terrain)
+  const full='alpine-ranges-'+(level<2?'low':'high')+'.glb'
+  const ranges=await mountains(level,direct?full:plan.profile==='light'?'intro/pass.glb':'intro/alps.glb')
+  terrain.add(ranges)
+  let started=direct
+  function release(root:T.Group){
+    root.removeFromParent()
+    root.traverse(o=>{
+      if(o instanceof T.Mesh){
+        o.geometry.dispose()
+        for(const t of Object.values(o.material))if(t instanceof T.Texture)t.dispose()
+        o.material.dispose()
+      }
+    })
+  }
   woods(scene, maps, s, level, ground)
   lake(scene, maps, s, level, moonDir)
-  return (near:number) => {
+  return (near:number,upgrade:boolean) => {
+    if(upgrade && highDetail() && !started){
+      started=true
+      void mountains(level,full).then(model=>{
+        if(!terrain.parent)return release(model)
+        terrain.add(model)
+        release(ranges)
+      }).catch(()=>console.warn('Base Alps retained'))
+    }
     light.intensity = (1 - s.magic.value * 0.8) * s.lit.value * (114-73*near) + 32 * s.pulse.value
     spill.intensity = 4 + light.intensity * 0.063 + near*2
     rim.intensity = light.intensity * 0.78

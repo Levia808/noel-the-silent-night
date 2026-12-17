@@ -10,6 +10,15 @@ export interface GiftSource {
 }
 type Key={id:string,requestId:string,token:string,created:number,active:boolean}
 const origin=import.meta.env.DEV?'https://noel-atelier-staging.noel-the-silent-night.workers.dev':'https://noel-atelier.noel-the-silent-night.workers.dev'
+export function warmConnection(){
+  if(document.getElementById('recipientConnection') || !navigator.onLine)return
+  const link=document.createElement('link')
+  link.id='recipientConnection'
+  link.rel='preconnect'
+  link.crossOrigin='anonymous'
+  link.href=origin
+  document.head.append(link)
+}
 function base64(bytes:Uint8Array){
   return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 }
@@ -29,6 +38,7 @@ async function records<T>(job:(s:IDBObjectStore)=>IDBRequest<T>){
     })
   }finally{database.close()}
 }
+export const forget=()=>records(s=>s.clear())
 export const saved=()=>records<Key[]>(s=>s.getAll())
 async function reserve(code:string){
   const id=base64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code))))

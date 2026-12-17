@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --manifest && node scripts/release.mjs",
     "preview": "vite preview",
     "check": "tsc --noEmit && tsc -p service && tsc -p atelier",
     "lint": "eslint src service/*.ts atelier/*.ts",

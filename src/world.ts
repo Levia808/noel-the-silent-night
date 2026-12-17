@@ -1,3 +1,4 @@
+import { highDetail, direct, plan } from './loading/assets'
 import { ritual, type Frame } from './secret/ritual'
 import { bough, detailCache } from './scene/detail'
 import { envelope } from './scene/envelope'
@@ -21,6 +22,7 @@ export async function world(
   cameraView?: Director,
 ) {
   const renderer = await device(gl)
+  performance.mark('renderer-ready')
   const gpu = 'isWebGPUBackend' in renderer.backend
   const context = renderer.getContext() as WebGL2RenderingContext
   const limit = gpu
@@ -43,11 +45,10 @@ export async function world(
   const environment = await valley(scene, maps, s, level, ground)
   const { tree, lights, macro, samples } = fir(scene, maps, s, level)
   macro.z += .91
-  const branch = await bough(renderer,scene,tree,macro,level,maps.powder).catch(error=>console.warn('Fir detail unavailable',error))
-  const presents = await gifts(scene, maps, ground, detailMaps).catch(error => {
-    console.warn('Gifts unavailable', error)
-    return null
-  })
+  const [branch,presents] = await Promise.all([
+    bough(renderer,scene,tree,macro,level,maps.powder), plan.withoutGifts ? null : gifts(scene, maps, ground, detailMaps)
+  ]).catch(error=>{renderer.dispose();throw error})
+  performance.mark('critical-decode-ready')
   const trunk = tree.getObjectByName('Bark') as T.Mesh<T.CylinderGeometry,T.MeshStandardNodeMaterial>
   const loadBark = async () => {
     const [color,normal,height] = await Promise.all([detailMaps.map('pine',true),detailMaps.map('pine-normal'),detailMaps.map('pine-height')])
@@ -62,7 +63,7 @@ export async function world(
     m.displacementBias=-.02
     m.needsUpdate=true
   }
-  void loadBark().catch(error=>console.warn('Base bark retained',error))
+  let barkStarted=false, giftStarted=false
   const camera = cameraView ?? new Director(story, macro, ground)
   camera.setMacro(macro)
   if(presents) camera.setGift(presents.entries[0].model.position)
@@ -112,6 +113,17 @@ export async function world(
       canvas.style.width = cssWidth + 'px'
       canvas.style.height = cssWidth / aspect + 'px'
     }
+    if(highDetail() && !document.hidden) {
+      const lead=plan.rate?Math.min(14,3000000/plan.rate):6
+      if(!barkStarted && (direct || story.t>=21-lead || !story.auto || visit.active)){
+        barkStarted=true
+        void loadBark().catch(()=>console.warn('Base bark retained'))
+      }
+      if(presents && !giftStarted && (direct || secret || visit.active || !story.auto || story.t>=32-lead)){
+        giftStarted=true
+        void presents.enhance().then(()=>performance.mark('shot-hero-ready')).catch(()=>console.warn('Base silk retained'))
+      }
+    }
     if(secret&&presents)privateScene??=ritual(scene,camera.camera,presents,s,level,maps.powder)
     if(!secret) privateScene?.reset()
     const film=!secret && story.auto && !story.quiet && !visit.active && !card
@@ -144,7 +156,7 @@ export async function world(
     )
     post.focus.value = view.focus
     post.aperture.value = view.aperture??camera.aperture
-    environment(Math.min(1,Math.max(0,(10-camera.camera.position.length())/3)))
+    environment(Math.min(1,Math.max(0,(10-camera.camera.position.length())/3)),story.t>1 || !story.auto || !!secret)
     fx.update(renderer, camera.camera)
     post.render(view.depth && !visit.greeting, controls.glow && level > 0)
   }
@@ -210,6 +222,20 @@ export async function world(
     gpu,
     dispose,
     count: fx.count,
+    async refine(){
+      try{
+        const full=await textures()
+        for(const [key,map] of Object.entries(full)){
+          if(!disposed && !['water','shore'].includes(key)){
+            const old=maps[key as keyof typeof maps]
+            old.dispose()
+            old.image=map.image
+            old.needsUpdate=true
+          }
+          map.dispose()
+        }
+      }catch{console.warn('Keeping the lightweight sky and forest')}
+    },
   }
 }
 export type World = Awaited<ReturnType<typeof world>>

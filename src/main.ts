@@ -1,4 +1,7 @@
 import './style.css'
+import { prologue } from './loading/prologue'
+import { cacheSize, plan, publicMirror } from './loading/assets'
+import { forget } from './secret/transport'
 import { unwrapStart } from './shots'
 import { Story, duration, cuts } from './story'
 import { blank, decode, encode, greeting, type Language } from './card'
@@ -227,7 +230,7 @@ function refreshVisit() {
     if (!showing && !panel) el('gifts').focus()
   }
   el('gifts').hidden = !w?.presents
-  el('secretEntry').hidden = !w?.presents || location.hostname.endsWith('.github.io')
+  el('secretEntry').hidden = !w?.presents || publicMirror
   if (w && !w.presents && panel === 'gifts') panelView()
   if (sound.temporary && (!showing || !v?.playing)) {
     sound.temporary = sound.enabled = false
@@ -394,8 +397,9 @@ click('clear', () => {
   notify('cleared')
 })
 function enterPrivate(){
-  if(location.hostname.endsWith('.github.io')||!w?.presents||w.visit.active||stopRecording){notify('failed');return}
-  if(privateFilm||document.querySelector('#privateEntry'))return
+  if(publicMirror){location.assign('https://merrychristmas.cc.cd/#secret');return}
+  if(!w?.presents||w.visit.active||stopRecording){notify('failed');return}
+  if(openingScreen.active||privateFilm||document.querySelector('#privateEntry'))return
   panelView()
   entry(lang==='zh',prefill??'',(source,controller)=>{
     if(!w?.presents||w.visit.active||stopRecording)throw Error('UNAVAILABLE')
@@ -516,7 +520,7 @@ window.onkeydown = (e) => {
     e.preventDefault()
     return
   }
-  if(privateFilm||document.querySelector('#privateEntry'))return
+  if(openingScreen.active||privateFilm||document.querySelector('#privateEntry'))return
   if (w?.visit.active) {
     if (e.key === 'Escape') leave()
     return
@@ -599,6 +603,7 @@ let previous = 0,
   attempt = 0,
   warned = false
 function loading(done = false) {
+  if(done && !el('load').textContent)return
   el('load').style.opacity = done ? '0' : '1'
   el('load').innerHTML = 'NOËL<small>' + text('loading') + '</small>'
 }
@@ -713,7 +718,7 @@ function fallback() {
   refreshCard()
 }
 async function start(gl: boolean, prior?: World) {
-  loading()
+  if(!openingScreen.active)loading()
   const current = ++attempt
   try {
     const { world } = await import('./world')
@@ -729,7 +734,13 @@ async function start(gl: boolean, prior?: World) {
     w.canvas.role = 'img'
     w.canvas.ariaLabel = text('scene')
     unbind = navigation(w, explore, toggle, openGift)
+    if(openingScreen.active)await openingScreen.gpu()
     w.render(0)
+    if(openingScreen.active)await openingScreen.enter(w)
+    if(plan.profile==='light' && !plan.save){
+      plan.profile='normal'
+      void w.refine()
+    }
     if(prefill!==undefined)enterPrivate()
     if (location.hash && !panel && !w.visit.active) void readLetter()
     document.body.classList.remove('still')
@@ -737,13 +748,17 @@ async function start(gl: boolean, prior?: World) {
     el('failure').hidden = true
     document.body.dataset.backend = w.gpu ? 'webgpu' : 'webgl'
     loading(true)
+    performance.mark('interactive-ready')
     previous = windowStart = 0
     raf = requestAnimationFrame(animate)
   } catch (error) {
     console.error(error)
     cleanup()
     if (!gl) await start(true)
-    else fallback()
+    else {
+      if(openingScreen.active)openingScreen.close()
+      fallback()
+    }
   }
 }
 
@@ -795,6 +810,7 @@ async function changeQuality(level: number) {
     document.body.dataset.backend = w.gpu ? 'webgpu' : 'webgl'
     input('visitQuality').value = input('quality').value = String(level + 1)
     loading(true)
+    performance.mark('interactive-ready')
     previous = windowStart = 0
     raf = requestAnimationFrame(animate)
   } catch (error) {
@@ -836,4 +852,35 @@ void document.fonts.ready.then(() => {
 if (import.meta.env.DEV && params.has('review')) {
   Object.defineProperty(window, 'review', { get: () => ({ w, story }) })
 }
-void start(params.has('gl'))
+const openingScreen=prologue(story,sound,prefill!==undefined,()=>start(params.has('gl')))
+function storageOptions(){
+  const zh=lang==='zh'
+  el('clearMedia').textContent=zh?'清除公开资源缓存':'Clear public media'
+  el('forgetAccess').textContent=zh?'清除本机私人访问凭证':'Forget private gifts on this device'
+  el('enableHD').hidden=!plan.save
+  el('enableHD').textContent=zh?'加载高清细节':'Load HD details'
+  void cacheSize().then(n=>{el('clearMedia').textContent+=' · '+(n/1e6).toFixed(2)+' MB'}).catch(()=>{el('clearMedia').hidden=true})
+}
+el('settings').addEventListener('click',storageOptions)
+el('lang').addEventListener('click',()=>{if(panel==='settings')storageOptions()})
+click('clearMedia',async()=>{await cacheSize(true);storageOptions()})
+click('enableHD',()=>{
+  plan.save=false
+  plan.profile='normal'
+  try{localStorage.removeItem('noel.save')}catch{notify('failed')}
+  storageOptions()
+  void changeQuality(quality)
+})
+click('forgetAccess',async()=>{
+  if(!confirm(lang==='zh'?'这台设备将无法再打开已领取的私人礼物，兑换码不会恢复。确认清除？':'This device will lose access to claimed gifts. Codes cannot be reused. Continue?'))return
+  await forget()
+  notify('cleared')
+})
+if(import.meta.env.PROD && 'serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.data?.type==='noel-release' && navigator.serviceWorker.controller){
+      el('releaseNotice').textContent=lang==='zh'?'新版将在下次打开时生效。':'Update ready on your next visit.'
+    }
+  })
+  void navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>console.warn('Offline shell unavailable'))
+}

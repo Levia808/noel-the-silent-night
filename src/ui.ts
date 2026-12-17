@@ -67,10 +67,11 @@ export function mount() {
         <section id="collection">${button('stardust')}${button('letterGift')}${button('crystal')}${button('musicGift')}${button('celestial')}${button('wishGift')}${button('secret')}</section>
         <section id="prefs">
           ${select('quality', ['auto', 'low', 'medium', 'high', 'ultra', 'cinematic'])}
-          <small id="stats"></small><small class="credit">Music · Christmas List — Anson Seabra<br>Summit terrain from Copernicus DEM GLO-30. Rock and snow maps from Poly Haven and ambientCG, CC0. <a href="./licenses/Copernicus-DEM-Notice.txt" target="_blank" rel="noreferrer">Data license and attribution</a>.</small>
+          <small id="stats"></small><small id="releaseNotice"></small><small class="credit">Music · Christmas List — Anson Seabra<br>Summit terrain from Copernicus DEM GLO-30. Rock and snow maps from Poly Haven and ambientCG, CC0. <a href="./licenses/Copernicus-DEM-Notice.txt" target="_blank" rel="noreferrer">Data license and attribution</a>.</small>
           ${check('quiet')}${check('glow')}${range('music', 0, 1, 0.6)}${range('wind', 0, 1, 0.55)}
           ${check('gyro')}
-          ${button('miracle')}<p data-i="keys"></p>${button('clear')}
+          ${button('miracle')}<button id="enableHD" hidden></button><p data-i="keys"></p>${button('clear')}
+          <button id="clearMedia"></button><button id="forgetAccess"></button>
         </section>
         <section id="camera">
           <label>${span('format')}<select id="format"><option value="0" data-i="screen"></option><option value="1.7777778">16∶9</option><option value="1">1∶1</option><option value="0.5625">9∶16</option><option value="2.39">2.39∶1</option></select></label>
