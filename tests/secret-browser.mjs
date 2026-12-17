@@ -70,10 +70,11 @@ try {
   }
   await page.close()
   const mobile=!!process.env.MOBILE,fast=!!process.env.FAST
-  const size=mobile?{width:390,height:844}:{width:1280,height:720}
+  const size=mobile?{width:390,height:844}:process.env.UHD?{width:3840,height:2160}:{width:1280,height:720}
   const p=await pageFor({viewport:size,hasTouch:mobile,recordVideo:process.env.VIDEO?{dir:out,size}:undefined})
   const shot=async name=>p.screenshot({path:out+'/'+name+'.png',timeout:8000})
   const click=id=>p.locator('#'+id).click()
+  if(process.env.UHD)await p.addInitScript(()=>localStorage.setItem('noel.quality','4'))
   await p.goto(site+'/?review'+(mobile?'&gl':'')+'#secret='+code)
   await p.waitForSelector('#privateEntry')
   assert.equal(new URL(p.url()).hash,'')
@@ -81,13 +82,27 @@ try {
   await p.locator('#privateEntry button[type=submit]').click()
   await p.waitForSelector('#privateFilm')
   const begin=Date.now()
+  await p.evaluate(()=>{
+    const times=window.privateFrames=[]
+    function sample(t){
+      times.push(t)
+      if(document.querySelector('#privateFilm')?.dataset.phase==='film')requestAnimationFrame(sample)
+    }
+    requestAnimationFrame(sample)
+  })
   console.log('backend',await p.getAttribute('body','data-backend'))
   if(fast)await click('jump')
   else for(const t of [1,5,8,11,14,17,19,21,23,25]){
-    await p.waitForTimeout(Math.max(20,begin+t*1000-Date.now()));await shot('frame-'+t)
+    await p.waitForTimeout(Math.max(20,begin+t*1000-Date.now()));if(!process.env.UHD)await shot('frame-'+t)
   }
   await p.waitForSelector('#privateFilm[data-phase=ready]',{timeout:40000})
   console.log('ready seconds',(Date.now()-begin)/1000)
+  console.log(await p.evaluate(()=>{
+    const a=window.privateFrames
+    const durations=a.slice(1).map((x,i)=>x-a[i]).sort((x,y)=>x-y)
+    const c=document.querySelector('#stage canvas')
+    return {frames:a.length,width:c.width,height:c.height,average:(a.length-1)*1000/(a.at(-1)-a[0]),p95:durations[Math.floor(durations.length*.95)],over50:durations.filter(x=>x>50).length}
+  }))
   await p.waitForTimeout(450);await shot('ready')
   assert.equal(reveals,0)
   if(fast){
