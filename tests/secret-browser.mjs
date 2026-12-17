@@ -42,6 +42,11 @@ try {
       const res=await mf.dispatchFetch(req.url(),{method,headers,body:req.postDataBuffer()??undefined,redirect:'manual'})
       const body=Buffer.from(await res.arrayBuffer())
       if(req.url().includes('/api/v1/recipient/')&&!reveal)assert.ok(!body.includes('北极星'))
+      if(req.url().includes('auth/github/callback')&&res.status===303){
+        const [key,value]=res.headers.get('set-cookie').split(';')[0].split('=')
+        await page.context().addCookies([{name:key,value,url:origin,httpOnly:true,secure:true}])
+        return route.fulfill({status:200,contentType:'text/html',body:'<meta http-equiv="refresh" content="0;url=/admin/">'})
+      }
       await route.fulfill({status:res.status,body,headers:Object.fromEntries(res.headers)})
     })
     return page
@@ -68,7 +73,6 @@ try {
     await page.waitForTimeout(2500);await page.screenshot({path:out+'/studio-box.png'})
     assert.equal((await db.prepare('SELECT count(*) n FROM claims').first()).n,0)
   }
-  await page.close()
   const mobile=!!process.env.MOBILE,fast=!!process.env.FAST
   const size=mobile?{width:390,height:844}:process.env.UHD?{width:3840,height:2160}:{width:1280,height:720}
   const p=await pageFor({viewport:size,hasTouch:mobile,recordVideo:process.env.VIDEO?{dir:out,size}:undefined})
@@ -131,6 +135,17 @@ try {
   await click('leavePrivate')
   await p.waitForTimeout(850);await shot('return')
   assert.equal(await p.locator('#privateFilm').count(),0)
+  await page.goto(origin+'/admin/gifts')
+  await page.route('https://github.com/login/oauth/authorize?**',route=>{
+    const state=new URL(route.request().url()).searchParams.get('state')
+    assert.match(state,/^[a-zA-Z0-9_-]{43}$/)
+    return route.fulfill({status:200,contentType:'text/html',body:'<meta http-equiv="refresh" content="0;url='+origin+'/api/v1/auth/github/callback?code=fixture&amp;state='+state+'">'})
+  })
+  await button('重发')
+  await page.getByRole('button',{name:'确认执行'}).click()
+  await page.getByText(/已完成 · 立即撤销/).waitFor()
+  assert.equal((await db.prepare('SELECT count(revoked) n FROM claims').first()).n,1)
+  await page.close()
   const video=p.video()
   await p.close()
   if(video)console.log('movie',await video.path())

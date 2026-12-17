@@ -504,7 +504,18 @@ input('gyro').onchange = async () => {
     notify('failed')
   }
 }
+// Cancel browser zoom without stopping input from reaching the 3D scene.
+window.addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.metaKey) e.preventDefault()
+}, { passive: false })
+for (const type of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(type, (e) => e.preventDefault(), { passive: false })
+}
 window.onkeydown = (e) => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && ['+', '=', '-', '0'].includes(e.key)) {
+    e.preventDefault()
+    return
+  }
   if(privateFilm||document.querySelector('#privateEntry'))return
   if (w?.visit.active) {
     if (e.key === 'Escape') leave()

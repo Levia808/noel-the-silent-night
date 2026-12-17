@@ -15,7 +15,7 @@ async function open(query = '', mobile = false, fail = false) {
     viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 768 },
     hasTouch: mobile,
   })
-  page.setDefaultTimeout(23000)
+  page.setDefaultTimeout(process.env.NOEL_URL ? 90000 : 23000)
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
     if (!fail && m.type() === 'error') errors.push(m.text().slice(0, 200))
@@ -75,6 +75,20 @@ try {
   await p.mouse.move(700, 300, { steps: 5 })
   await p.mouse.up()
   await p.waitForSelector('#free.active')
+  const zoom = await p.evaluate(() => {
+    const send = (event) => !document.body.dispatchEvent(event)
+    const opts = { bubbles: true, cancelable: true }
+    return [
+      send(new WheelEvent('wheel', { ...opts, ctrlKey: true })),
+      send(new WheelEvent('wheel', opts)),
+      send(new KeyboardEvent('keydown', { ...opts, key: '+', ctrlKey: true })),
+      send(new KeyboardEvent('keydown', { ...opts, key: '-', metaKey: true })),
+      send(new KeyboardEvent('keydown', { ...opts, key: '0', ctrlKey: true })),
+      send(new Event('gesturestart', opts)),
+      getComputedStyle(document.querySelector('#stage')).touchAction,
+    ]
+  })
+  assert.deepEqual(zoom, [true, false, true, true, true, true, 'none'])
   await click('star')
   await p.waitForSelector('#star[aria-label="Gather"]')
   await p.waitForTimeout(800)
@@ -128,7 +142,7 @@ try {
   const link = await p.evaluate(() => navigator.clipboard.readText())
   assert.equal(decode(new URL(link).hash).message, message)
   await download(p, 'png')
-  await p.reload()
+  await p.reload({waitUntil:'domcontentloaded'})
   await p.waitForSelector('body[data-backend]')
   assert.equal(await p.inputValue('#message'), message)
   await click('lang')

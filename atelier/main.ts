@@ -61,8 +61,15 @@ async function sensitive(op:string,data?:Ref & {until?:number|null}){
   const labels:Record<string,string>={revoke:'撤销领取者的访问权',access:'修改领取后的访问期限',reissue:'立即撤销旧凭证和原码，签发新随机码',apply:'让领取者改读最新发布的版本',backup:'下载加密备份',restore:'追加恢复草稿和模板',validate:'校验备份'}
   if(data){
     const item=await api<Entry>('read',{id:data.id})
-    if(!confirm(item.draft.name+' · '+labels[op]+'？'+(op==='access'?(data.until?date(data.until):'长期有效'):'')))return
-    await api(op,data);user.purpose=null;notify('已完成 · '+labels[op]);await go('library')
+    const modal=dialog('确认操作')
+    add(modal,'h3',item.draft.name)
+    add(modal,'p',labels[op]+(op==='access'?' · '+(data.until?date(data.until):'长期有效'):''))
+    button(modal,'确认执行',async()=>{
+      try{
+        await api(op,data)
+        user.purpose=null;notify('已完成 · '+labels[op]);await go('library')
+      }finally{modal.close()}
+    },'primary')
   } else if(op==='backup'){
     if(!confirm(labels[op]+'？请妥善保管文件和独立密钥。'))return
     const {file}=await api<{file:string}>(op)
