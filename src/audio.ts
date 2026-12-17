@@ -73,17 +73,26 @@ export class Sound {
     if (active !== this.running) {
       this.running = active
       clearTimeout(this.stopTimer)
+      const initial = gain.value
       gain.cancelScheduledValues(time)
-      gain.setValueAtTime(gain.value, time)
+      gain.setValueAtTime(initial, time)
       if (active) {
-        gain.linearRampToValueAtTime(1, time + 1.8)
-        void track.play().catch((error) => {
-          if (error.name === 'AbortError' && !this.running) return
-          this.failed = true
-          this.running = false
-          console.warn('Soundtrack unavailable', error)
-          this.unavailable()
-        })
+        // Network buffering can exceed the entire fade. Wait for the media clock.
+        void track
+          .play()
+          .then(() => {
+            if (!this.running) return
+            const started = this.ctx!.currentTime
+            gain.setValueAtTime(initial, started)
+            gain.linearRampToValueAtTime(1, started + 1.8)
+          })
+          .catch((error) => {
+            if (error.name === 'AbortError' && !this.running) return
+            this.failed = true
+            this.running = false
+            console.warn('Soundtrack unavailable', error)
+            this.unavailable()
+          })
       } else {
         gain.linearRampToValueAtTime(0, time + 0.65)
         this.stopTimer = window.setTimeout(() => track.pause(), 680)
