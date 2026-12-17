@@ -4,3 +4,10 @@ dist/
 *.log
 *.blend1
 .env*
+.dev.vars*
+.wrangler/
+*.sqlite*
+*.db
+*.noel
+*.pem
+*.key

@@ -1,0 +1,94 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {Response as MFResponse,Miniflare,convertV4MiniflareOptions} from 'miniflare'
+import {build} from 'esbuild'
+import {generate,mac,seal,unseal,random,uuid} from '../service/core.ts'
+import {initial,manualCode} from '../src/secret/schema.ts'
+
+test('fresh keys, normalized codes, authenticated encryption and rotation', async()=>{
+  const set=new Set(Array.from({length:200},generate))
+  assert.equal(set.size,200)
+  for(const code of set) assert.equal(manualCode.parse(code.toLowerCase()),code)
+  const k=random(),e={DATA_ENCRYPTION_KEYRING:JSON.stringify([k])}
+  const a=await seal(e,'a','winter'),b=await seal(e,'a','winter')
+  assert.notEqual(a,b)
+  await assert.rejects(unseal(e,'b',a))
+  await assert.rejects(unseal({DATA_ENCRYPTION_KEYRING:JSON.stringify([random()])},'a',a))
+  e.DATA_ENCRYPTION_KEYRING=JSON.stringify([k,random()])
+  assert.equal(await unseal(e,'a',a),'winter')
+})
+test('D1 publication, single winner, retries, delayed content, versions and revocation',async t=>{
+  const origin='https://atelier.test',site='https://public.test'
+  const bindings={WORKER_ORIGIN:origin,PUBLIC_ORIGIN:site,OWNER_GITHUB_ID:'1',GITHUB_CLIENT_ID:'fixture',GITHUB_CLIENT_SECRET:random(),
+    CODE_HMAC_KEY:random(),CREDENTIAL_HMAC_KEYRING:JSON.stringify([random()]),DATA_ENCRYPTION_KEYRING:JSON.stringify([random()]),BACKUP_KEY:random()}
+  const js=await build({entryPoints:['service/index.ts'],bundle:true,write:false,format:'esm'})
+  const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:js.outputFiles[0].text,compatibilityDate:'2026-10-01',d1Databases:['DB'],bindings,
+    ratelimits:{LIMIT:{namespace_id:'1',simple:{limit:200,period:60}},CLAIM_LIMIT:{namespace_id:'2',simple:{limit:200,period:60}}},
+    outboundService:async request=>MFResponse.json(request.url.includes('access_token')?{access_token:random()}:{id:1})}))
+  t.after(()=>mf.dispose())
+  const db=await mf.getD1Database('DB')
+  await db.exec((await readFile('service/migrations/0001_atelier.sql','utf8')).replaceAll('\n',' ').replaceAll(';',';\n').trim())
+  const call=(path,init={})=>mf.dispatchFetch(origin+'/api/v1/'+path,{redirect:'manual',...init})
+  assert.equal((await call('auth/session')).status,401)
+  const start=await call('auth/github')
+  const state=new URL(start.headers.get('location')).searchParams.get('state')
+  const cb=()=>call('auth/github/callback?code=fixture&state='+state,{headers:{cookie:start.headers.get('set-cookie').split(';')[0]}})
+  const logged=await cb()
+  assert.equal(logged.headers.get('location'),'/admin/')
+  assert.match((await cb()).headers.get('location'),/error/)
+  const cookie=logged.headers.get('set-cookie').split(';')[0]
+  const {csrf}=await (await call('auth/session',{headers:{cookie}})).json()
+  const post=(path,headers,body)=>call(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)}).then(r=>r.json())
+  const admin=(op,data={})=>post('admin/'+op,{cookie,origin,'X-Noel-CSRF':csrf},data)
+  assert.equal((await post('admin/list',{cookie,origin},{})).error.code,'DENIED')
+  const d=initial()
+  d.letter.body='fictional first line'
+  const gift=await admin('create',d)
+  assert.equal(gift.revision,1)
+  const key=generate()
+  const credentials=Array.from({length:30},()=>({token:random(),requestId:uuid()}))
+  const visit=({token,requestId},op='redeem',body=op==='redeem'?{code:key}:{})=>post(op==='redeem'?op:'recipient/'+op,
+    {origin:site,Authorization:'Bearer '+token},{requestId,...body})
+  assert.equal((await visit(credentials[0])).error.code,'CODE_UNAVAILABLE')
+  const active=await admin('publish',{...gift,code:key})
+  assert.equal(active.revision,2)
+  assert.equal((await admin('save',{...gift,draft:d})).error.code,'CONFLICT')
+  const results=await Promise.all(credentials.map(x=>visit(x)))
+  assert.equal(results.filter(x=>x.visual).length,1)
+  const idx=results.findIndex(x=>x.visual),winner=credentials[idx]
+  assert.deepEqual(await visit(winner),results[idx])
+  assert.ok((await visit({...winner,token:random()})).error)
+  assert.ok(!(await visit(winner,'resume')).letter)
+  assert.equal((await visit(winner,'reveal')).error.code,'NOT_READY')
+  await visit(winner,'checkpoint')
+  d.letter.body='fictional update'
+  const saved=await admin('save',{...active,draft:d})
+  const published=await admin('publish',saved)
+  assert.equal((await visit(winner,'reveal')).letter.body,'fictional first line')
+  const eventId=uuid()
+  for(let i=0;i<2;i++)await visit(winner,'replay',{eventId})
+  assert.equal((await admin('records'))[0].replays,1)
+  assert.equal((await admin('reissue',published)).error.code,'REAUTH')
+  async function reauth(purpose) {
+    const digest=await mac(JSON.parse(bindings.CREDENTIAL_HMAC_KEYRING)[0],'admin',cookie.split('=')[1])
+    await db.prepare('UPDATE sessions SET purpose=?,until=? WHERE digest=?').bind(purpose,Date.now()+60000,digest).run()
+  }
+  await reauth('apply:'+gift.id)
+  const updated=await admin('apply',published)
+  assert.equal((await visit(winner,'reveal')).letter.body,d.letter.body)
+  await reauth('reissue:'+gift.id)
+  assert.equal((await admin('reissue',{...updated,code:key})).error.code,'CODE_USED')
+  assert.ok((await visit(winner,'resume')).visual)
+  await reauth('reissue:'+gift.id)
+  assert.ok((await admin('reissue',updated)).id)
+  assert.equal((await visit(winner,'resume')).error.code,'ACCESS_ENDED')
+  await reauth('backup')
+  const archive=await admin('backup')
+  assert.ok(archive.file && !archive.file.includes(d.letter.body))
+  await reauth('validate')
+  assert.equal((await admin('validate',archive)).claims,1)
+  await reauth('restore')
+  assert.equal((await admin('restore',archive)).gifts,1)
+  assert.equal((await visit(winner,'reveal')).error.code,'ACCESS_ENDED')
+})

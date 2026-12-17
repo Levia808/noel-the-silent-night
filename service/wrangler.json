@@ -1,0 +1,47 @@
+{
+  "name": "noel-atelier",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "assets": {
+    "directory": "../atelier/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "vars": {
+    "WORKER_ORIGIN": "https://noel-atelier.noel-the-silent-night.workers.dev",
+    "PUBLIC_ORIGIN": "https://merrychristmas.cc.cd",
+    "OWNER_GITHUB_ID": "102334949"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "noel-secret-gift-prod",
+      "database_id": "ca0cf061-5465-4953-9b63-e1642a276f78",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "2111",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    },
+    {
+      "name": "CLAIM_LIMIT",
+      "namespace_id": "2112",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}
