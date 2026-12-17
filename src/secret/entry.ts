@@ -5,7 +5,7 @@ export function readSecret(){
   const match=/^#secret(?:=(.*))?$/.exec(location.hash)
   if(!match)return
   history.replaceState(history.state,'',location.pathname+location.search)
-  return (match[1]??'').slice(0,64)
+  return (match[1]?.length??0)>64?'':match[1]??''
 }
 export function entry(zh:boolean,prefill:string,begin:(source:GiftSource,abort:AbortController)=>void){
   const text=(a:string,b:string)=>zh?a:b

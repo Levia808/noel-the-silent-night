@@ -24,8 +24,12 @@ export function check(condition:unknown, code='DENIED', status=403): asserts con
 }
 export const uuid = () => crypto.randomUUID()
 export const bytes = (n=32) => crypto.getRandomValues(new Uint8Array(n))
-export const enc = (data: ArrayBuffer | Uint8Array) =>
-  btoa(String.fromCharCode(...new Uint8Array(data))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+export function enc(data: ArrayBuffer | Uint8Array) {
+  const view=data instanceof Uint8Array?data:new Uint8Array(data)
+  let raw=''
+  for(let i=0;i<view.length;i+=8192)raw+=String.fromCharCode(...view.subarray(i,i+8192))
+  return btoa(raw).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
 export const random = () => enc(bytes())
 export const utf = (text:string) => new TextEncoder().encode(text)
 export function decode(s:string) {

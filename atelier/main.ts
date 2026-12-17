@@ -27,7 +27,7 @@ async function api<T>(op:string,body?:unknown):Promise<T>{
   if(res.status===401) location.assign('/admin/login')
   const result=await res.json()
   if(!res.ok){
-    const errors:Record<string,string>={CONFLICT:'其他窗口已修改此礼物。请先复制未保存内容，再刷新。',INVALID:'请检查必填内容、兑换码和时间范围',CODE_USED:'此码已签发过，请换一个',INCOMPLETE:'请填写正文并检查期限',REAUTH:'需要重新验证，请再次操作',WAIT:'请求较多，请稍后再试'}
+    const errors:Record<string,string>={BACKUP_INVALID:'备份无法验证，请核对文件和密钥。',TOO_LARGE:'备份超过在线处理限制，请使用离线恢复流程。',CONFLICT:'其他窗口已修改此礼物。请先复制未保存内容，再刷新。',INVALID:'请检查必填内容、兑换码和时间范围',CODE_USED:'此码已签发过，请换一个',INCOMPLETE:'请填写正文并检查期限',REAUTH:'需要重新验证，请再次操作',WAIT:'请求较多，请稍后再试'}
     throw Error(errors[result.error?.code]??'操作未完成，请检查权限及数据')
   }
   return result

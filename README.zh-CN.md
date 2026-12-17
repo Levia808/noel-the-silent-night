@@ -1,6 +1,8 @@
 # NOËL · 圣诞 · 寂静之夜
 
-[进入湖畔雪山](https://levia808.github.io/noel-the-silent-night/) · [English](README.md) · [实机短片](showcases/Noel.mp4) · [制作说明](docs/production.md) · [验收记录](docs/validation.md)
+[进入湖畔雪山](https://merrychristmas.cc.cd/) · [English](README.md) · [实机短片](showcases/Noel.mp4) · [制作说明](docs/production.md) · [验收记录](docs/validation.md)
+
+[私人礼物](https://merrychristmas.cc.cd/#secret) · [工作室使用说明](docs/atelier-guide.zh-CN.md) · [私人电影实录](showcases/atelier/secret-gift.mp4)
 
 ![勃朗峰前的金色圣诞树与冬夜湖面倒影](showcases/noel.jpg)
 

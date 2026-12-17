@@ -1,6 +1,6 @@
 import {z} from 'zod'
 import {draft,letter,visual,manualCode} from '../src/secret/schema.ts'
-import {type Env,check,sql,audit,mac,seal,unseal,uuid} from './core.ts'
+import {type Env,Fault,check,sql,audit,mac,seal,unseal,uuid} from './core.ts'
 import {confirmAction,type Session} from './auth.ts'
 
 const tables=['gifts','versions','codes','claims','replays','templates','audit'] as const
@@ -49,7 +49,7 @@ export async function backup(e:Env,s:Session,op:string,data:unknown) {
       changes.push(sql(e,'INSERT INTO templates VALUES(?,?,?)',id,await seal(e,'template:'+id,value),Date.now()))
     }
     result={created,gifts:gifts.length,templates:templates.length,versions:versions.length,claims:claims.length}
-  } catch { throw new Error('Invalid backup') }
+  } catch { throw new Fault('BACKUP_INVALID',400) }
   check(changes.length<=45,'TOO_LARGE',413)
   await e.DB.batch([...(op==='restore'?changes:[]),audit(e,op)])
   return result

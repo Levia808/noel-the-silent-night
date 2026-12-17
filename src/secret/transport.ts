@@ -52,7 +52,15 @@ export async function claim(value:string|Key,signal:AbortSignal):Promise<GiftSou
     if(!result.ok)throw Error(data.error?.code??'SERVICE')
     return data
   }
-  const data=code?await post('redeem',{code}):await post('recipient/resume')
+  let data
+  try {data=code?await post('redeem',{code}):await post('recipient/resume')}
+  catch(error){
+    // A timeout may be a committed redemption. Keep pending keys until a definitive refusal.
+    if(code&&!key.active&&error instanceof Error&&error.message==='CODE_UNAVAILABLE'){
+      await records(s=>s.delete(key.id))
+    }
+    throw error
+  }
   if(!key.active)await records(s=>s.put({...key,active:true}))
   return {visual:visual.parse(data.visual),ready:data.checkpoint!=='claimed',
     async checkpoint(){await post('recipient/checkpoint')},

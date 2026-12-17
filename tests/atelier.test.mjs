@@ -13,6 +13,8 @@ test('fresh keys, normalized codes, authenticated encryption and rotation', asyn
   const k=random(),e={DATA_ENCRYPTION_KEYRING:JSON.stringify([k])}
   const a=await seal(e,'a','winter'),b=await seal(e,'a','winter')
   assert.notEqual(a,b)
+  const long='雪'.repeat(70000)
+  assert.equal(await unseal(e,'bulk',await seal(e,'bulk',long)),long)
   await assert.rejects(unseal(e,'b',a))
   await assert.rejects(unseal({DATA_ENCRYPTION_KEYRING:JSON.stringify([random()])},'a',a))
   e.DATA_ENCRYPTION_KEYRING=JSON.stringify([k,random()])

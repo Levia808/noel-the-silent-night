@@ -1,6 +1,6 @@
 # NOËL — The Silent Night
 
-[Visit the alpine lake](https://levia808.github.io/noel-the-silent-night/) · [简体中文](README.zh-CN.md) · [Watch the film](showcases/Noel.mp4) · [Production notes](docs/production.md)
+[Visit the alpine lake](https://merrychristmas.cc.cd/) · [简体中文](README.zh-CN.md) · [Watch the film](showcases/Noel.mp4) · [Production notes](docs/production.md)
 
 ![A golden fir and its reflection beneath the Mont Blanc peaks](showcases/noel.jpg)
 
