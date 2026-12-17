@@ -94,4 +94,3 @@ export default {
     return new Response(res.body,{status:res.status,headers})
   }
 }
-

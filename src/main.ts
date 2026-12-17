@@ -11,6 +11,11 @@ import { openingTime, letterTime, foley } from './visit'
 import type { GiftId } from './scene/gifts'
 import type { World } from './world'
 
+import {entry,readSecret} from './secret/entry'
+import {play} from './secret/player'
+
+let prefill=readSecret()
+let privateFilm:ReturnType<typeof play>|undefined
 mount()
 const story = new Story(),
   sound = new Sound(() => notify('musicError'))
@@ -222,6 +227,7 @@ function refreshVisit() {
     if (!showing && !panel) el('gifts').focus()
   }
   el('gifts').hidden = !w?.presents
+  el('secretEntry').hidden = !w?.presents || location.hostname.endsWith('.github.io')
   if (w && !w.presents && panel === 'gifts') panelView()
   if (sound.temporary && (!showing || !v?.playing)) {
     sound.temporary = sound.enabled = false
@@ -387,7 +393,27 @@ click('clear', () => {
   read()
   notify('cleared')
 })
+function enterPrivate(){
+  if(location.hostname.endsWith('.github.io')||!w?.presents||w.visit.active||stopRecording){notify('failed');return}
+  if(privateFilm||document.querySelector('#privateEntry'))return
+  panelView()
+  entry(lang==='zh',prefill??'',(source,controller)=>{
+    if(!w?.presents||w.visit.active||stopRecording)throw Error('UNAVAILABLE')
+    document.body.classList.add('private')
+    privateFilm=play(source,story.quiet,()=>{
+      controller.abort()
+      privateFilm=undefined
+      document.body.classList.remove('private')
+      el('secretEntry').focus()
+    })
+  })
+  prefill=undefined
+}
+click('secretEntry',enterPrivate)
 window.onhashchange = () => {
+  prefill=readSecret()
+  if(privateFilm)return
+  if(prefill!==undefined){enterPrivate();return}
   read()
   localize(lang)
   void readLetter()
@@ -479,6 +505,7 @@ input('gyro').onchange = async () => {
   }
 }
 window.onkeydown = (e) => {
+  if(privateFilm||document.querySelector('#privateEntry'))return
   if (w?.visit.active) {
     if (e.key === 'Escape') leave()
     return
@@ -591,6 +618,15 @@ function animate(now: number) {
   const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0
   previous = now
   if (document.hidden) return
+  if(privateFilm){
+    const player=privateFilm, state=player.state, before=state.open
+    player.tick(dt)
+    const volume=state.visual.music==='quiet'||player.paused?0:+input('music').value*(state.open>5?.5:.72)
+    sound.update(story,volume,+input('wind').value*.45)
+    if(!story.quiet&&state.open-before<.2) for(const [at,cue,pan] of foley)if(before<at-2&&state.open>=at-2)sound.cue(cue,pan)
+    try{w.render(dt,false,0,state)}catch(error){console.error(error);player.destroy();void recover()}
+    return
+  }
   if (story.paused && !w.visit.active && !panel && now - lastDraw < 55 && !stopRecording) return
   lastDraw = now
   const priorLetter = w.visit.letter
@@ -683,6 +719,7 @@ async function start(gl: boolean, prior?: World) {
     w.canvas.ariaLabel = text('scene')
     unbind = navigation(w, explore, toggle, openGift)
     w.render(0)
+    if(prefill!==undefined)enterPrivate()
     if (location.hash && !panel && !w.visit.active) void readLetter()
     document.body.classList.remove('still')
     el('stage').style.backgroundImage = ''
@@ -775,6 +812,7 @@ document.onvisibilitychange = () => {
   previous = windowStart = 0
 }
 window.onpagehide = (e) => {
+  privateFilm?.destroy()
   if (!e.persisted) {
     cleanup()
     sound.dispose()

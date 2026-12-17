@@ -5,6 +5,7 @@ import type { Language } from './card'
 export const el = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
 export const input = (id: string) => el<HTMLInputElement>(id)
 const paths = {
+  key: 'M14 14a6 6 0 1 0-4-4l-8 8v4h4v-3h3v-3h2zM17 6v4M15 8h4',
   gifts: 'M4 10v11h16V10M2 6h20v4H2zM12 6v15M12 6Q10 0 7 2T12 6Q14 0 17 2T12 6',
   settings:
     'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
@@ -59,7 +60,7 @@ export function mount() {
           </div>
           ${button('skip', 'skip')}
         </div>
-        <nav>${button('gifts', 'gifts')}${button('star', 'star')}${button('photo', 'photo')}${button('card', 'card')}</nav>
+        <nav>${button('secretEntry','key')}${button('gifts', 'gifts')}${button('star', 'star')}${button('photo', 'photo')}${button('card', 'card')}</nav>
       </footer>
       <aside id="panel" hidden>
         <div class="row"><h3 id="heading"></h3>${button('close', 'close', true)}</div>

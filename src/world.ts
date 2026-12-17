@@ -1,3 +1,4 @@
+import { ritual, type Frame } from './secret/ritual'
 import { bough, detailCache } from './scene/detail'
 import { envelope } from './scene/envelope'
 import { Visit, openingTime } from './visit'
@@ -69,7 +70,7 @@ export async function world(
   demonstration.begin('stardust',false)
   const close = tree.getObjectByName('Close needles')!
   const sprays=tree.getObjectByName('Distant sprays')!
-  const fx = particles(scene, s, level, gpu, samples, lights)
+  const fx = particles(scene, s, level, gpu, samples, [(sprays as T.Mesh).geometry,...(presents?.entries[0].meshes.map(m=>m.geometry)??[])], lights)
   const post = cinema(renderer, scene, camera.camera)
   const visit = new Visit()
   let stationery: Awaited<ReturnType<typeof envelope>> | undefined
@@ -89,7 +90,8 @@ export async function world(
   const adaptive = new Adaptive()
   let previousAspect = 0
   const controls = { ratio: 0, exposure: 1, grade: 0, glow: true }
-  function render(dt: number, card = false, exportSize = 0) {
+  let privateScene:ReturnType<typeof ritual>|undefined
+  function render(dt: number, card = false, exportSize = 0, secret?:Frame) {
     const aspect = controls.ratio || innerWidth / innerHeight
     const maxLength = Math.min(limit, [1200, 1640, 2180, 2920, 4096][level])
     const cssWidth = Math.min(innerWidth, innerHeight * aspect)
@@ -110,24 +112,28 @@ export async function world(
       canvas.style.width = cssWidth + 'px'
       canvas.style.height = cssWidth / aspect + 'px'
     }
-    const film=story.auto && !story.quiet && !visit.active && !card
+    if(secret&&presents)privateScene??=ritual(scene,camera.camera,presents,s,level,maps.powder)
+    if(!secret) privateScene?.reset()
+    const film=!secret && story.auto && !story.quiet && !visit.active && !card
     const shot=shotAt(story.t)
     const unwrap=film && (shot.id==='unwrap'||shot.id==='satin'||upcoming(story.t,'gift'))
     demonstration.elapsed= Math.max(0,story.t-unwrapStart+1.45)
     demonstration.time=Math.min(openingTime,demonstration.elapsed)
-    const detail = presents?.update(unwrap?demonstration:visit, s, aspect)
+    const detail = secret?undefined:presents?.update(unwrap?demonstration:visit, s, aspect)
     const missing=film && ((!presents && shot.anchor==='gift') || (!branch && shot.anchor==='branch'))
-    const view = camera.frame(aspect, dt, previousAspect !== aspect || !!exportSize, card || missing, card || unwrap ? undefined : detail, visit.greeting)
+    const view = secret&&privateScene?privateScene.render(secret,aspect):camera.frame(aspect, dt, previousAspect !== aspect || !!exportSize, card || missing, card || unwrap ? undefined : detail, visit.greeting)
     stationery?.update(visit, camera.camera, presents?.letter)
-    if (branch) branch.update(camera.camera,height,story.auto && upcoming(story.t,'branch'),film && shot.anchor==='branch',story.magic>.21)
+    if (branch) branch.update(camera.camera,height,story.auto && upcoming(story.t,'branch'),film && shot.anchor==='branch',(secret?s.magic.value:story.magic)>.21)
     sprays.visible=!(film && shot.anchor==='branch' && branch)
     previousAspect = aspect
     close.visible = camera.camera.position.length() < 15 || level === 4
+    if(!secret){
     s.clock.value = story.clock + (story.quiet ? 0 : visit.elapsed)
     s.magic.value = story.magic * (1-visit.focus)
-    tree.visible = s.magic.value < 1
     s.lit.value = Math.max(story.light,visit.focus*.8)
     s.pulse.value = story.pulse + visit.pulse
+    }
+    tree.visible = s.magic.value < 1
     renderer.toneMappingExposure = controls.exposure
     post.tint.value.fromArray(
       [
@@ -178,6 +184,7 @@ export async function world(
   function dispose() {
     disposed = true
     if(branch) branch.dispose()
+    privateScene?.dispose()
     detailMaps.dispose()
     releaseScene()
     stationery?.dispose()

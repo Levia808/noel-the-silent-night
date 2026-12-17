@@ -38,6 +38,12 @@ export function signals() {
   return {
     clock: uniform(0),
     magic: uniform(0),
+    gather: uniform(0),
+    starY: uniform(13.08),
+    starPower: uniform(1),
+    dustPower: uniform(1),
+    vessel: uniform(new V()),
+    size: uniform(new V(1,1,1)),
     lit: uniform(1),
     giftOrigin: uniform(new V()),
     giftDust: uniform(0),

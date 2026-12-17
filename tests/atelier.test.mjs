@@ -22,15 +22,23 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   const origin='https://atelier.test',site='https://public.test'
   const bindings={WORKER_ORIGIN:origin,PUBLIC_ORIGIN:site,OWNER_GITHUB_ID:'1',GITHUB_CLIENT_ID:'fixture',GITHUB_CLIENT_SECRET:random(),
     CODE_HMAC_KEY:random(),CREDENTIAL_HMAC_KEYRING:JSON.stringify([random()]),DATA_ENCRYPTION_KEYRING:JSON.stringify([random()]),BACKUP_KEY:random()}
+  let identity=2
   const js=await build({entryPoints:['service/index.ts'],bundle:true,write:false,format:'esm'})
   const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:js.outputFiles[0].text,compatibilityDate:'2026-10-01',d1Databases:['DB'],bindings,
     ratelimits:{LIMIT:{namespace_id:'1',simple:{limit:200,period:60}},CLAIM_LIMIT:{namespace_id:'2',simple:{limit:200,period:60}}},
-    outboundService:async request=>MFResponse.json(request.url.includes('access_token')?{access_token:random()}:{id:1})}))
+    outboundService:async request=>MFResponse.json(request.url.includes('access_token')?{access_token:random()}:{id:identity})}))
   t.after(()=>mf.dispose())
   const db=await mf.getD1Database('DB')
   await db.exec((await readFile('service/migrations/0001_atelier.sql','utf8')).replaceAll('\n',' ').replaceAll(';',';\n').trim())
   const call=(path,init={})=>mf.dispatchFetch(origin+'/api/v1/'+path,{redirect:'manual',...init})
   assert.equal((await call('auth/session')).status,401)
+  const refused=await call('auth/github')
+  const nonce=new URL(refused.headers.get('location')).searchParams.get('state')
+  const denied=await call('auth/github/callback?code=fixture&state='+nonce,{headers:{cookie:refused.headers.get('set-cookie').split(';')[0]}})
+  assert.match(denied.headers.get('location'),/error/)
+  assert.ok(!denied.headers.has('set-cookie'))
+  assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM sessions').first('n'),0)
+  identity=1
   const start=await call('auth/github')
   const state=new URL(start.headers.get('location')).searchParams.get('state')
   const cb=()=>call('auth/github/callback?code=fixture&state='+state,{headers:{cookie:start.headers.get('set-cookie').split(';')[0]}})
@@ -51,6 +59,12 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   const visit=({token,requestId},op='redeem',body=op==='redeem'?{code:key}:{})=>post(op==='redeem'?op:'recipient/'+op,
     {origin:site,Authorization:'Bearer '+token},{requestId,...body})
   assert.equal((await visit(credentials[0])).error.code,'CODE_UNAVAILABLE')
+  const upcoming=await admin('create',{...d,starts:Date.now()+86400000})
+  const reserved=generate()
+  await admin('publish',{...upcoming,code:reserved})
+  assert.equal((await visit(credentials[0],'redeem',{code:reserved})).error.code,'CODE_UNAVAILABLE')
+  await db.prepare('UPDATE codes SET starts=0,expires=? WHERE gift=?').bind(Date.now()-1,upcoming.id).run()
+  assert.equal((await visit(credentials[0],'redeem',{code:reserved})).error.code,'CODE_UNAVAILABLE')
   const active=await admin('publish',{...gift,code:key})
   assert.equal(active.revision,2)
   assert.equal((await admin('save',{...gift,draft:d})).error.code,'CONFLICT')
@@ -89,6 +103,6 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   await reauth('validate')
   assert.equal((await admin('validate',archive)).claims,1)
   await reauth('restore')
-  assert.equal((await admin('restore',archive)).gifts,1)
+  assert.equal((await admin('restore',archive)).gifts,2)
   assert.equal((await visit(winner,'reveal')).error.code,'ACCESS_ENDED')
 })

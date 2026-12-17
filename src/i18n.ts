@@ -8,6 +8,7 @@ const copy = {
   musicGift: ['Music box', '八音盒'],
   celestial: ['Little star', '星光'],
   wishGift: ['A winter wish', '冬日祝福'],
+  secretEntry: ['Secret Gift', '私人礼物'],
   secret: ['Snow globe', '雪景球'],
   turn: ['Turn', '旋转'],
   lightUp: ['Light the tree', '点亮圣诞树'],

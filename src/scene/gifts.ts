@@ -99,6 +99,8 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
   const shadow = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)
   const floor = scene.getObjectByName('Copernicus Mont Blanc alpine ranges')!
 
+  const pads:T.Mesh[]=[]
+  const bases:{meshes:T.Mesh[],matrix:T.Matrix4}[]=[]
   const obstacles: T.Mesh[] = []
   const entries = giftIds.map((id) => {
     const model = part(assets, 'GiftRoot_' + id)
@@ -143,6 +145,7 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
       pad.position.y += 0.023
       pad.scale.set(width * 2.15 * scale, 1, depth * 2.15 * scale)
       pad.quaternion.copy(q)
+      pads.push(pad)
       scene.add(pad)
       return ground
     }
@@ -180,7 +183,9 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
     if (top) {
       const transform = g.places.pop()!
       const source = part(assets, 'Flat_' + id)
-      for (const mesh of closedModel(source, paper, true)) {
+      const meshes=closedModel(source, paper, true)
+      bases.push({meshes,matrix:transform})
+      for (const mesh of meshes) {
         mesh.applyMatrix4(transform)
         mesh.castShadow = mesh.receiveShadow = true
         scene.add(mesh)
@@ -299,7 +304,7 @@ export async function gifts(scene: T.Scene, maps: Maps, sample: Ground, detail: 
     return { target, position, focus, blend: v.focus, mm: 86 - wide * (width > 1.6 ? 42 : 38) }
   }
   return {
-    entries,
+    entries, pads, bases, cloth,
     letter: find('letter').anchor,
     pick,
     update,

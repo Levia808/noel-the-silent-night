@@ -23,6 +23,7 @@ export function particles(
   level: number,
   computeGPU: boolean,
   samples: T.Vector3[],
+  surfaces:T.BufferGeometry[],
   lights: T.Vector3[],
 ) {
   const rand = random(914)
@@ -99,11 +100,23 @@ export function particles(
     halo.mul(glowPower).mul(0.54),
   )
 
+  // Uniform barycentric coordinates on actual fir fans and the closed gift meshes.
+  const pointOn=(geo:T.BufferGeometry)=>{
+    const idx=geo.index, pos=geo.attributes.position
+    const a=3*Math.floor(rand(0,(idx?.count??pos.count)/3))
+    const vertex=(i:number)=>new V().fromBufferAttribute(pos,idx?idx.getX(a+i):a+i)
+    return vertex(0).lerp(vertex(1).lerp(vertex(2),rand()),Math.sqrt(rand()))
+  }
+  const destination=positions(dustCount,(i)=>{
+    if(surfaces.length<3)return new V()
+    const part=i%10<4?surfaces.length-1:1+i%(surfaces.length-2)
+    return pointOn(surfaces[part])
+  })
   // An analytic vector field. Both backends evaluate the same path from each original twig.
   const source = new Float32Array(dustCount * 4)
   for (let i = 0; i < dustCount; i++) {
     const a = 2 * Math.floor(rand(0, samples.length * 0.5))
-    const p = samples[a].clone().lerp(samples[a + 1], rand())
+    const p = i%5 && surfaces.length ? pointOn(surfaces[0]) : samples[a].clone().lerp(samples[a + 1], rand())
     source.set(
       [p.x + rand(-0.14, 0.14), p.y + rand(-0.13, 0.13), p.z + rand(-0.14, 0.14), rand(0, 64)],
       4 * i,
@@ -143,12 +156,18 @@ export function particles(
     .mul(0.48)
     .add(0.53)
   const fade = m.mul(15).sub(attr.y).smoothstep(-0.8, 1).max(pulse.mul(0.56))
+  // Lower paper faces arrive before the elevated bow. Vary arrival within each surface.
+  const build = s.gather.sub(destination.y.mul(.125)).sub(sin(attr.w).mul(.025)).smoothstep(.026,.76)
+  const winding = attr.w.add(s.gather.mul(7.4))
+  const radiusAt = build.mul(build.oneMinus()).mul(5)
+  const convergence=mix(dustPosition,s.vessel.add(destination.mul(s.size)),build)
+    .add(vec3(sin(winding),sin(attr.w.mul(3)).mul(.42),cos(winding)).mul(radiusAt))
   const dust = sprites(
     dustCount,
-    dustPosition,
+    convergence,
     twinkle.pow(3).mul(0.043).add(0.016),
     vec3(3.8, 1.54, 0.32).mul(twinkle),
-    disk.mul(fade),
+    disk.mul(fade).mul(s.dustPower),
   )
   const flowCount = 1200 + level * 550
   const tail = positions(flowCount, () => new V(rand(), rand(), rand()))
@@ -169,7 +188,7 @@ export function particles(
     spiral,
     tail.z.mul(0.047).add(0.012),
     vec3(4, 1.79, 0.4).mul(strength),
-    disk.mul(lit).mul(tail.y).mul(pulse.add(0.64)),
+    disk.mul(lit).mul(tail.y).mul(pulse.add(0.64)).mul(s.gather.oneMinus()),
   )
 
   const sparks = level < 2 ? 190 : 470
@@ -222,15 +241,15 @@ export function particles(
     new T.MeshBasicMaterial({ color: new T.Color(9, 7, 3) }),
   )
   crown.add(core)
-  const starlight = lit.mul(cameraPosition.sub(vec3(0,13.08,0)).length().smoothstep(4,18).mul(.88).add(.12)).mul(float(1).sub(m.mul(0.9))).mul(pulse.add(1))
-  sprites(1, vec3(0, 13.08, 0), float(5), vec3(1.17, 0.54, 0.11).mul(starlight), halo)
+  const starlight = lit.mul(s.starPower).mul(cameraPosition.sub(vec3(0,s.starY,0)).length().smoothstep(4,18).mul(.88).add(.12)).mul(float(1).sub(m.mul(0.9))).mul(pulse.add(1))
+  sprites(1, vec3(0, s.starY, 0), float(5), vec3(1.17, 0.54, 0.11).mul(starlight), halo)
   for (const size of [vec2(4.8, 0.11), vec2(0.1, 5.1)])
-    sprites(1, vec3(0, 13.08, 0), size, vec3(4, 2, 0.56).mul(starlight), halo)
+    sprites(1, vec3(0, s.starY, 0), size, vec3(4, 2, 0.56).mul(starlight), halo)
   const grain = positions(470, () => new V(rand(0, 6.28), rand(0.4, 1.5), rand(-0.66, 0.66)))
   const theta = grain.x.add(t.mul(0.49))
   sprites(
     470,
-    vec3(cos(theta).mul(grain.y), theta.sin().mul(grain.z).add(13.08), sin(theta).mul(grain.y)),
+    vec3(cos(theta).mul(grain.y), theta.sin().mul(grain.z).add(s.starY), sin(theta).mul(grain.y)),
     grain.y.mul(0.036),
     vec3(4, 2, 0.56).mul(starlight),
     disk,
@@ -239,12 +258,13 @@ export function particles(
     count: snowCount + dustCount + flowCount + lights.length + 471,
     update(r: T.WebGPURenderer, camera: T.Camera) {
       plume.visible = s.giftDust.value > 0
+      crown.position.y=s.starY.value
       crown.rotation.y =
         Math.atan2(camera.position.x, camera.position.z) + 0.38 * Math.sin(t.value * 0.52)
       crown.rotation.z = Math.sin(t.value * 0.34) * 0.14
-      crown.scale.setScalar(0.36 + 0.64 * lit.value * (1 - 0.82 * m.value))
+      crown.scale.setScalar((0.36 + 0.64 * lit.value * (1 - 0.82 * m.value))*Math.min(2.15,s.starPower.value))
       crystal.emissiveIntensity = lit.value * (2 + 3 * pulse.value)
-      dust.visible = m.value > 0.002 || pulse.value > 0.01
+      dust.visible = s.dustPower.value>0 && (m.value > 0.002 || pulse.value > 0.01)
       if (dust.visible && compute) r.compute(compute)
     },
     dispose() {
