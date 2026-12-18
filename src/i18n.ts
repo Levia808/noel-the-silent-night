@@ -25,6 +25,7 @@ const copy = {
   giftClose: ['Return', '返回'],
   free: ['Explore', '探索'],
   sound: ['Sound', '声音'],
+  unlockSound: ['Tap for sound', '点击播放声音'],
   off: ['Off', '关'],
   on: ['On', '开'],
   settings: ['Settings', '设置'],

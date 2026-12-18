@@ -570,7 +570,7 @@ function refresh() {
   el('seek').style.setProperty('--t', (story.t / duration) * 100 + '%')
   if (panel === 'photo' && w) input('distance').value = String(w.camera.distance)
   const skip = story.auto && story.t < duration && !story.quiet
-  const key = [lang, auto, story.act, story.scatter, story.paused, skip, sound.enabled].join()
+  const key = [lang, auto, story.act, story.scatter, story.paused, skip, sound.enabled, sound.waiting].join()
   if (key === lastUI) return
   lastUI = key
   el('film').classList.toggle('active', auto)
@@ -591,9 +591,12 @@ function refresh() {
       if (id === 'skip') node.querySelector('svg')!.outerHTML = icon(skip ? 'skip' : 'again')
     }
   }
-  el('sound').ariaPressed = String(sound.enabled)
-  el('sound').querySelector('span')!.textContent =
-    text('sound') + ' ' + text(sound.enabled ? 'on' : 'off').toLowerCase()
+  const audible = sound.enabled && !sound.waiting
+  el('sound').ariaPressed = String(audible)
+  el('sound').classList.toggle('active', audible)
+  el('sound').querySelector('span')!.textContent = sound.waiting
+    ? text('unlockSound')
+    : text('sound') + ' ' + text(sound.enabled ? 'on' : 'off').toLowerCase()
 }
 let previous = 0,
   frames = 0,
