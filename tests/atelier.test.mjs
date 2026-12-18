@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises'
 import {Response as MFResponse,Miniflare,convertV4MiniflareOptions} from 'miniflare'
 import {build} from 'esbuild'
 import {generate,mac,seal,unseal,random,uuid} from '../service/core.ts'
+import {defaults,titles} from '../src/unwrapping/config.ts'
 import {initial,manualCode} from '../src/secret/schema.ts'
 
 test('fresh keys, normalized codes, authenticated encryption and rotation', async()=>{
@@ -96,9 +97,11 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   assert.ok(!(await visit(winner,'resume')).letter)
   assert.equal((await visit(winner,'reveal')).error.code,'NOT_READY')
   await visit(winner,'checkpoint')
+  d.visual.experience=defaults('universe')
   d.letter.body='fictional update'
   const saved=await admin('save',{...active,draft:d})
   const published=await admin('publish',saved)
+  assert.equal((await visit(winner,'resume')).visual.experience,undefined)
   assert.equal((await visit(winner,'reveal')).letter.body,'fictional first line')
   assert.equal((await viaPages(winner,'recipient/reveal')).letter.body,'fictional first line')
   const eventId=uuid()
@@ -111,6 +114,7 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   }
   await reauth('apply:'+gift.id)
   const updated=await admin('apply',published)
+  assert.deepEqual((await visit(winner,'resume')).visual.experience,d.visual.experience)
   assert.equal((await visit(winner,'reveal')).letter.body,d.letter.body)
   await reauth('reissue:'+gift.id)
   assert.equal((await admin('reissue',{...updated,code:key})).error.code,'CODE_USED')
@@ -127,4 +131,20 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   await reauth('restore')
   assert.equal((await admin('restore',archive)).gifts,2)
   assert.equal((await visit(winner,'reveal')).error.code,'ACCESS_ENDED')
+  for(const id of Object.keys(titles)){
+    const fixture=initial()
+    fixture.visual.experience=defaults(id)
+    assert.ok(!(await admin('template',{name:id,kind:'opening',draft:fixture})).error)
+    fixture.letter.body='synthetic-'+id
+    assert.ok((await admin('template',{name:id,kind:'opening',draft:fixture})).error)
+    const ref=await admin('create',fixture),code=generate()
+    await admin('publish',{...ref,code})
+    const user={token:random(),requestId:uuid()}
+    const offer=await visit(user,'redeem',{code})
+    assert.deepEqual(offer.visual.experience,fixture.visual.experience)
+    assert.ok(!JSON.stringify(offer).includes(fixture.letter.body))
+    assert.equal((await visit(user,'reveal')).error.code,'NOT_READY')
+    await visit(user,'checkpoint')
+    assert.equal((await visit(user,'reveal')).letter.body,fixture.letter.body)
+  }
 })

@@ -5,7 +5,7 @@ import {type Env, sql, audit, check, seal, unseal, uuid, mac, generate, Fault} f
 
 const revision=z.int().positive()
 const mutation=z.strictObject({id:z.uuid(),revision})
-const template=z.strictObject({name:z.string().trim().min(1).max(60),kind:z.enum(['gift','paper','film','all']),draft})
+const template=z.strictObject({name:z.string().trim().min(1).max(60),kind:z.enum(['gift','paper','film','opening','all']),draft})
 const decodeDraft=async(e:Env,row:{id:string,draft:string})=>draft.parse(await unseal(e,'draft:'+row.id,row.draft))
 
 // NULL violates revision NOT NULL and rolls the entire D1 batch back on a stale edit.
@@ -50,6 +50,8 @@ export async function admin(e:Env,s:Session,op:string,data:unknown) {
   }
   if(op==='template'){
     const {id=uuid(),...value}=template.extend({id:z.uuid().optional()}).parse(data)
+    const l=value.draft.letter
+    check(!l.body&&!l.title&&!l.to&&!l.date&&!l.from,'INVALID',400)
     await e.DB.batch([sql(e,'INSERT OR REPLACE INTO templates VALUES(?,?,?)',id,await seal(e,'template:'+id,value),now),audit(e,op,id)])
     return {id}
   }

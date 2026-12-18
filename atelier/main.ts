@@ -1,4 +1,5 @@
 import './atelier.css'
+import {defaults,titles,type Id} from '../src/unwrapping/config'
 import { draft, initial, manualCode, type Draft } from '../src/secret/schema'
 import { typeset } from '../src/secret/paper'
 
@@ -11,7 +12,7 @@ const root=document.querySelector('main')!,nav=document.querySelector('nav')!,me
 let user:Login, timer=0, mode='', leave:(()=>Promise<void>)|undefined
 const date=(n:number)=>n?new Date(n).toLocaleString('zh-CN'):'—'
 const statuses:Record<string,string>={draft:'草稿',published:'已发布',disabled:'已停用',archived:'已归档'}
-const kinds:Record<string,string>={all:'完整礼物',gift:'礼盒',film:'电影',paper:'信纸'}
+const kinds:Record<string,string>={all:'完整礼物',gift:'礼盒',film:'汇聚序章',opening:'开盒动画',paper:'信纸'}
 function notify(text:string){
   clearTimeout(timer);message.textContent=text
   timer=window.setTimeout(()=>message.textContent='',5300)
@@ -208,6 +209,8 @@ async function editor(entry?:Entry){
   const view=add(right,'div','','bar'),stage=add(right,'div'),paper=add(stage,'article')
   let frame:HTMLIFrameElement|undefined,preview='',tab='信笺',dirty=false,timeout=0,serial=0,manual=''
   let pending:Promise<void>|undefined
+  const quality=select(view,{'-1':'自动画质','0':'低','1':'中','2':'高','3':'超高','4':'电影级'},'-1')
+  quality.onchange=()=>show(preview||'box')
   function paint(){
     if(!frame) typeset(paper,d,false)
     else frame.contentWindow?.postMessage({draft:d,preview},location.origin)
@@ -216,18 +219,21 @@ async function editor(entry?:Entry){
     preview=name;stage.replaceChildren();frame=undefined
     if(!name){stage.append(paper);paint()}
     else{
-      frame=add(stage,'iframe');frame.title='三维预览';frame.src='/preview.html'
+      frame=add(stage,'iframe');frame.title='三维预览';frame.src='/preview.html?quality='+quality.value
       frame.classList.toggle('phone',stage.classList.contains('phone'))
       frame.onload=paint
     }
   }
   button(view,'信纸',()=>show(''));button(view,'三维礼盒',()=>show('box'));button(view,'完整电影',()=>show('movie'))
+  for(const [part,title] of Object.entries({first:'首镜',middle:'中段',reading:'阅读',exit:'退场'}))
+    button(view,title,()=>show(part))
   button(view,'切换横竖屏',()=>{const mobile=stage.classList.toggle('phone');frame?.classList.toggle('phone',mobile)})
   async function save(){
     clearTimeout(timeout)
     if(pending)await pending
     if(!dirty&&entry)return
-    if(!draft.safeParse(d).success) throw Error('请检查名称、排版参数及预约时间')
+    const validation=draft.safeParse(d)
+    if(!validation.success) throw Error('请检查字段 '+validation.error.issues[0].path.join(' · '))
     const stamp=serial
     status.textContent='保存中…'
     pending=(async()=>{
@@ -279,7 +285,8 @@ async function editor(entry?:Entry){
     const kind=select(modal,kinds)
     const extract=(k:string)=>{
       const x=initial()
-      if(k==='all')return {...d,starts:null,expires:null,access:null}
+      if(k==='all')return {...d,letter:{...l,to:'',title:'',body:'',from:'',date:''},name:x.name,tags:'',starts:null,expires:null,access:null}
+      if(k==='opening')x.visual.experience=v.experience??defaults('classic')
       if(k==='gift'){const {box,paper,ribbon,ornament,glow,light}=v;Object.assign(x.visual,{box,paper,ribbon,ornament,glow,light})}
       if(k==='paper'){x.visual.theme=v.theme;x.letter={...l,to:'',body:'',title:'',from:'',date:''}}
       if(k==='film'){const {preset,duration,particles,vortex,sky,pace,music}=v;Object.assign(x.visual,{preset,duration,particles,vortex,sky,pace,music})}
@@ -293,7 +300,11 @@ async function editor(entry?:Entry){
       const row=add(modal,'div','','row');add(row,'div',kinds[t.kind]+' · '+t.name)
       button(row,'应用',()=>{
         const x=t.draft
-        if(t.kind==='all'){if(!confirm('以模板替换正文及样式？'))return;Object.assign(v,x.visual);Object.assign(l,x.letter)}
+        if(t.kind==='all'){
+          const {title,body,to,from,date}=l
+          Object.assign(v,x.visual,{experience:x.visual.experience});Object.assign(l,x.letter,{title,body,to,from,date})
+        }
+        if(t.kind==='opening')v.experience=x.visual.experience
         if(t.kind==='paper'){v.theme=x.visual.theme;const {title,body,to,from,date}=l;Object.assign(l,x.letter,{title,body,to,from,date})}
         const props=t.kind==='film'?['duration','vortex','pace','preset','sky','music','particles']:t.kind==='gift'?['box','paper','ribbon','light','glow','ornament']:[]
         for(const key of props)Object.assign(v,{[key]:Reflect.get(x.visual,key)})
@@ -315,7 +326,7 @@ async function editor(entry?:Entry){
   const flags={true:'开启',false:'关闭'}
   function draw(){
     tabs.replaceChildren();fields.replaceChildren()
-    for(const name of ['信笺','时间与兑换码','排版','礼盒','导演'])button(tabs,name,()=>{tab=name;draw();if(name==='礼盒')show('box');if(['信笺','排版'].includes(name))show('')},name===tab?'active':'')
+    for(const name of ['信笺','时间与兑换码','排版','礼盒','汇聚序章','开盒动画'])button(tabs,name,()=>{tab=name;draw();if(name==='礼盒'||name==='开盒动画')show('box');if(['信笺','排版'].includes(name))show('')},name===tab?'active':'')
     if(tab==='信笺'){
       field(d,'name','礼物名称');field(d,'tags','标签');field(l,'to','称呼');field(l,'title','标题')
       field(l,'body','正文 · 最多 8,000 字','area');field(l,'from','署名');field(l,'date','落款日期')
@@ -341,6 +352,51 @@ async function editor(entry?:Entry){
       const colors=add(fields,'div','','bar full')
       for(const [name,tint] of Object.entries({午夜:'#163456',象牙:'#ede3cc',酒红:'#7e2334',松青:'#154936',银灰:'#95a8bb'}))button(colors,name,()=>{v.paper=tint;draw();changed()})
       field(v,'paper','包装','color');field(v,'ribbon','绸缎','color');field(v,'light','光色','color');field(v,'glow','光强',[0,1.5,.05])
+    }else if(tab==='开盒动画'){
+      const active=v.experience??defaults('classic')
+      const row=add(fields,'div','','full bar')
+      for(const id of Object.keys(titles) as Id[])button(row,titles[id][0],()=>{
+        const drafts=(d.variations??[]).filter(x=>x.id!==active.id)
+        drafts.push(active);d.variations=drafts
+        v.experience=drafts.find(x=>x.id===id)??defaults(id)
+        draw();changed()
+      },id===active.id?'active':'')
+      add(fields,'h2',titles[active.id][0]+'　·　'+titles[active.id][1],'full')
+      const interactive=field(active.params,'allowInteractive','允许手动参与',flags,()=>v.experience=active)
+      interactive.setAttribute('aria-label','允许手动参与')
+      if(active.id==='classic'){
+        field(v,'ribbon','绸缎','color');field(v,'glow','局部星尘',[0,1.5,.05]);field(l,'grain','纸纤维',[0,1.5,.05])
+        add(fields,'p','经典开盒沿用原有解带时长。可配合三种盒型。','full')
+      }else{
+        field(active.params,'durationSec','开盒时长（秒）',[20,30])
+        field(active.params,'musicId','原创配乐',{score:'开启',silent:'关闭'})
+        const range=[0,1,.05]
+        if(active.id==='universe'){
+          const p=active.params
+          field(p,'cameraPreset','摄影',{orbit:'行星绕行',drift:'平缓漂移'})
+          field(p,'constellationPreset','星座',{crown:'北冕',swan:'天鹅'})
+          field(p,'nebulaDensity','星云密度',range);field(p,'orbitComplexity','轨道层次',range)
+          field(p,'constellationBrightness','星图亮度',range)
+        }else if(active.id==='celestial-clock'){
+          const p=active.params
+          field(p,'metalTheme','珐琅包边',{brass:'暖黄铜',silver:'铂银'})
+          field(p,'mechanismPreset','机关展开',{spiral:'螺旋',radial:'径向'})
+          field(p,'deploymentAmplitude','开合幅度',range);field(p,'drivePace','主轮转速',range)
+          field(p,'highlightStrength','表盘光泽',range)
+        }else if(active.id==='paper-messenger'){
+          const p=active.params
+          field(p,'paperTheme','金线棉纸',{ivory:'象牙白',rose:'玫瑰色'})
+          field(p,'foldPreset','折叠节奏',{soft:'舒缓',swift:'轻捷'})
+          field(p,'routePreset','航线',{tree:'掠树',lake:'环湖'})
+          field(p,'flightAmplitude','飞行高度',range);field(p,'wingMotion','翼振',range);field(p,'flexibility','转弯倾角',range)
+        }else{
+          const p=active.params
+          field(p,'crystalPreset','冰晶',{glacier:'冰川蓝',quartz:'紫水晶'})
+          field(p,'crystalCoverage','结霜',range);field(p,'refractionStrength','透射',range)
+          field(p,'warmLight','内层暖光',range);field(p,'meltStyle','消融',{snow:'落雪',mist:'上升冰雾'})
+        }
+        add(fields,'p','专属礼盒建议使用方盒比例。序章结束后须再次点击，才会进入开盒分镜。最终文字在「信笺」与「排版」中编辑。','full')
+      }
     }else{
       field(v,'preset','导演预设',{miracle:'奇迹',whisper:'低语',reverie:'幻梦'},()=>{
         const [duration,particles,vortex,sky,pace]={miracle:[26,1,1,1,1],whisper:[30,.6,.55,.5,.7],reverie:[24,1.35,1.3,1.2,1.2]}[v.preset]

@@ -61,6 +61,16 @@ try {
   await page.getByLabel('标题').fill('冬夜来信')
   await page.getByLabel('署名').fill('Noël')
   await page.screenshot({path:out+'/editor.png'})
+  const edition=process.env.EDITION
+  if(edition){
+    await button('开盒动画');await button(edition)
+    await page.frameLocator('iframe').locator('#unwrapPrivate').waitFor()
+    await page.waitForTimeout(500);await page.screenshot({path:out+'/director.png'})
+    await button('阅读')
+    await page.frameLocator('iframe').locator('#privateFilm[data-phase=reading]').waitFor()
+    assert.equal((await db.prepare('SELECT count(*) n FROM claims').first()).n,0)
+    await button('信笺')
+  }
   await button('时间与兑换码')
   await page.getByLabel('自定义码',{exact:false}).fill(code)
   page.on('dialog',d=>d.accept())
@@ -79,6 +89,11 @@ try {
   const shot=async name=>p.screenshot({path:out+'/'+name+'.png',timeout:8000})
   const click=id=>p.locator('#'+id).click()
   if(process.env.UHD)await p.addInitScript(()=>localStorage.setItem('noel.quality','4'))
+  if(process.env.VIDEO)await p.addInitScript(()=>{
+    document.addEventListener('DOMContentLoaded',()=>{
+      const style=document.createElement('style');style.textContent='#privateEntry input{visibility:hidden!important}';document.head.append(style)
+    })
+  })
   await p.goto(site+'/?review'+(mobile?'&gl':'')+'#secret='+code)
   await p.waitForSelector('#privateEntry')
   assert.equal(new URL(p.url()).hash,'')
@@ -86,6 +101,7 @@ try {
   await p.locator('#privateEntry button[type=submit]').click()
   await p.waitForSelector('#privateFilm')
   const begin=Date.now()
+  console.log('start',await p.evaluate(()=>performance.now()/1000))
   await p.evaluate(()=>{
     const times=window.privateFrames=[]
     function sample(t){
@@ -118,21 +134,32 @@ try {
     await click('unwrapPrivate')
     await p.waitForSelector('#unwrapPrivate')
   }
-  if(!fast)await p.mouse.click(size.width/2,size.height/2)
+  if(!fast&&!edition)await p.mouse.click(size.width/2,size.height/2)
   else await click('unwrapPrivate')
   if(fast)await click('jump')
   else{
     const start=Date.now()
-    for(const t of [1,2.5,4.5,5.5,6,7.5]){
+    if(edition&&edition!=='经典绸缎'){
+      await p.locator('.opening-actions button').first().click()
+      for(let i=0;i<6;i++)await p.locator('.opening-actions button').last().click()
+    }
+    for(const t of edition&&edition!=='经典绸缎'?[1,3,5,7,9,11,13,15,17,19,21,23]:[1,2.5,4.5,5.5,6,7.5]){
       await p.waitForTimeout(Math.max(30,start+t*1000-Date.now()));await shot('opening-'+t)
     }
   }
-  await p.waitForSelector('#privateFilm[data-phase=reading]')
+  await p.waitForSelector('#privateFilm[data-phase=reading]',{timeout:38000})
   await p.waitForTimeout(1700)
   assert.match(await p.locator('#privateFilm article').innerText(),/北极星/)
   await shot('reading')
-  await click('againPrivate')
+  if(fast||!edition){
+    const before=reveals
+    await click('againPrivate')
+    if(await p.isVisible('#jump'))await click('jump')
+    await p.waitForTimeout(120)
+    assert.equal(reveals,before)
+  }
   await click('leavePrivate')
+  await p.waitForSelector('#privateFilm',{state:'detached'})
   await p.waitForTimeout(850);await shot('return')
   assert.equal(await p.locator('#privateFilm').count(),0)
   await page.goto(origin+'/admin/gifts')

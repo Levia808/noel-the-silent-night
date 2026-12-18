@@ -8,6 +8,7 @@ const sha = data => createHash('sha256').update(data).digest('hex')
 const assets={},shell=[]
 const types={html:'text/html',js:'text/javascript application/javascript',css:'text/css',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2 application/font-woff2 application/octet-stream',woff:'font/woff application/font-woff application/octet-stream',jpg:'image/jpeg',glb:'model/gltf-binary application/octet-stream',hdr:'application/octet-stream image/vnd.radiance',png:'image/png',bin:'application/octet-stream',mp3:'audio/mpeg',txt:'text/plain',pdf:'application/pdf'}
 const chunks=Object.values(JSON.parse(readFileSync('dist/.vite/manifest.json')))
+const openings=new Set(chunks.filter(c=>c.src?.startsWith('src/unwrapping/')||['craft','geometry'].includes(c.name)).map(c=>c.file))
 const paths=new Set(['index.html',...chunks.flatMap(c=>[c.file,...(c.css??[]),...(c.assets??[])]),
   ...readdirSync('public',{recursive:true,withFileTypes:true}).filter(d=>d.isFile())
     .map(d=>(d.parentPath+'/'+d.name).replaceAll('\\','/').slice(7))])
@@ -21,7 +22,7 @@ for(const path of [...paths].sort()){
     mkdirSync(dirname('dist/'+url),{recursive:true})
     copyFileSync(f,'dist/'+url)
   } else if (/^(index.html|horizon.webp|star.svg|assets\/.+\.(js|css|woff2))$/.test(path)){
-    shell.push({path,integrity:Buffer.from(hash,'hex').toString('base64'),mime:types[ext].split(' ')})
+    shell.push({path,lazy:openings.has(path),integrity:Buffer.from(hash,'hex').toString('base64'),mime:types[ext].split(' ')})
   }
   assets[path]={url,sha:hash,size,type:types[ext].split(' ')[0]}
 }

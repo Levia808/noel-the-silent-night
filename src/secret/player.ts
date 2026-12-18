@@ -1,3 +1,4 @@
+import {reel} from '../unwrapping/reel'
 import {typeset} from './paper'
 import type {Frame} from './ritual'
 import type {GiftSource} from './transport'
@@ -14,6 +15,12 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   const [pause,skip,replay,close,unwrap]=Array.from(shell.querySelectorAll('button'))
   const scrub=shell.querySelector('input')!,paper=shell.querySelector('article')!,info=shell.querySelector('output')!
   const duration=state.visual.duration
+  const show=state.show=reel(source.visual.experience)
+  const length=show?.duration??8.5
+  const controls=show?.controls(shell,zh)
+  shell.dataset.edition=source.visual.experience?.id??'classic'
+  scrub.max=String(length)
+  let leaving=false
   let paused=false,opening=false,alive=true,reading=false,ready=false,pending=false,failed=false,generation=0
   let content:Letter|undefined,checkpoint:Promise<boolean>|undefined
   const loadReady=()=>source.checkpoint().then(()=>true,()=>false)
@@ -23,14 +30,18 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
     skip.textContent=label('跳过','Skip')
     replay.textContent=label('重播','Replay')
     unwrap.textContent=failed?label('重试','Try again'):label('打开礼物','Open your gift')
-    skip.hidden=ready&&!opening||reading||opening&&state.open>=8.5
+    controls?.update(!!show?.failed || opening&&!reading&&!quiet)
+    skip.hidden=ready&&!opening||reading||opening&&state.open>=length
     replay.hidden=!ready||pending
     pause.hidden=reading||ready&&!opening
-    unwrap.hidden=!ready||opening&&!failed
-    scrub.hidden=!opening||reading||quiet; scrub.ariaLabel=label('手动解带','Unwrap manually')
+    unwrap.hidden=!ready||opening&&!failed||!!show&&!show.make
+    scrub.hidden=!opening||reading||quiet||source.visual.experience?.params.allowInteractive===false
+    scrub.ariaLabel=show?label('开盒进度','Opening progress'):label('手动解带','Unwrap manually')
     shell.dataset.phase=reading?'reading':opening?'unwrapping':ready?'ready':'film'
   }
   function destroy(){
+    if(!alive)return
+    controls?.remove()
     alive=false;content=undefined;paper.replaceChildren();shell.close();shell.remove();exit()
   }
   function finish(){
@@ -38,10 +49,10 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
     checkpoint=loadReady();sync()
   }
   async function reveal(){
-    if(!ready||pending||reading)return
+    if(!ready||pending||reading||leaving||show&&!show.make)return
     const run=generation
     pending=opening=true;failed=paused=false;info.textContent=''
-    if(quiet)state.open=8.5
+    if(quiet)seek(length)
     sync()
     try{
       if(!await checkpoint)await source.checkpoint()
@@ -55,17 +66,38 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
       }
     }finally{if(run===generation){pending=false;sync()}}
   }
+  function seek(t:number){
+    if(show){show.manual=false;show.time=t}
+    state.open=t
+  }
+  function leave(){
+    if(!show||quiet||!opening||leaving)return destroy()
+    generation++;leaving=true;content=undefined;paper.replaceChildren();paper.hidden=true
+    shell.dataset.phase='returning';controls?.update(false)
+  }
   function tick(dt:number){
-    if(!alive||paused)return
+    if(!alive)return
+    if(show&&leaving){
+      show.exit=Math.min(1,show.exit+dt/2.5)
+      if(show.exit===1)destroy()
+      return
+    }
+    if(show){
+      controls?.update(show.failed||opening&&!reading&&!quiet)
+      if(ready&&!opening)unwrap.hidden=!show.make
+      if(!show.make&&state.film>=duration*.48)return
+    }
+    if(paused)return
     if(!quiet)state.time+=dt
     if(!ready){
       state.film+=dt
       if(state.film>=duration)finish()
     }
-    if(opening&&!reading&&(state.open<8.5||content||!info.textContent)){
-      state.open=Math.min(8.5,state.open+dt)
+    if(opening&&!reading&&(state.open<length||content||!info.textContent)){
+      if(show){show.advance(dt);state.open=show.time}
+      else state.open=Math.min(length,state.open+dt)
       scrub.value=String(state.open)
-      if(state.open>=8.5){
+      if(state.open>=length){
         if(content){
           typeset(paper,{visual:state.visual,letter:content},!quiet)
           paper.hidden=false;reading=true;info.textContent='';paper.focus()
@@ -74,10 +106,10 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
       }
     }
   }
-  scrub.oninput=()=>{state.open=+scrub.value;paused=state.open<8.5;sync()}
+  scrub.oninput=()=>{seek(+scrub.value);paused=state.open<length;sync()}
   pause.onclick=()=>{paused=!paused;sync()}
-  skip.onclick=()=>{if(opening){state.open=8.5;paused=false}else finish();sync()}
-  close.onclick=destroy;shell.oncancel=e=>{e.preventDefault();destroy()}
+  skip.onclick=()=>{if(opening){seek(length);paused=false}else finish();sync()}
+  close.onclick=leave;shell.oncancel=e=>{e.preventDefault();leave()}
   unwrap.onclick=()=>void reveal()
   shell.onclick=e=>{
     if(!ready||opening||e.target!==shell||dragged)return
@@ -91,6 +123,7 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
     shell.ondblclick=()=>{state.turn=0;state.zoom=1}
   }
   replay.onclick=()=>{
+    show?.reset()
     generation++;content=undefined;info.textContent='';paper.replaceChildren();paper.hidden=true
     ready=opening=reading=paused=failed=false;state.open=state.time=state.film=0
     if(quiet)finish()
@@ -99,5 +132,22 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   }
   document.body.append(shell);shell.showModal();sync()
   if(state.film>=duration)finish()
-  return {state,tick,destroy,get paused(){return paused}}
+  async function sample(part:string){
+    if(!preview||part==='box'||part==='movie'||!alive)return
+    if(show&&!show.make)return
+    if(!ready)finish()
+    opening=true
+    await reveal()
+    if(!alive)return
+    if(part==='reading'){
+      seek(length)
+      tick(0)
+    }else{
+      seek(length*(part==='first'?.07:part==='middle'?.55:1))
+      if(show)show.advance(0)
+    }
+    if(part==='exit')leave()
+    else if(!reading){paused=true;sync()}
+  }
+  return {state,tick,destroy,sample,get paused(){return paused}}
 }

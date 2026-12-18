@@ -28,6 +28,7 @@ export const letterTime = 6.5
 
 // The film is suspended while a visit is active. Only this timeline advances.
 export class Visit {
+  show?:import('./unwrapping/reel').Reel
   gift: GiftId | null = null
   time = 0
   elapsed = 0
@@ -62,6 +63,7 @@ export class Visit {
     return smooth((this.time - 7) / 1.1)
   }
   get ready() {
+    if(!this.greeting&&this.show)return !!this.show.make&&this.show.time>=this.show.duration&&!this.closing
     return (this.greeting ? this.letter >= letterTime : this.time >= openingTime) && !this.closing
   }
   begin(id: GiftId, quiet: boolean) {
@@ -76,6 +78,8 @@ export class Visit {
   replay(quiet: boolean) {
     if (this.greeting) return this.read(quiet)
     this.playing = this.paused = this.closing = false
+    this.show?.reset()
+    if(this.show&&quiet)this.show.time=this.show.duration
     this.time = quiet ? openingTime : 0
     this.elapsed = this.time
     this.spin = this.pulse = 0
@@ -89,6 +93,7 @@ export class Visit {
     } else this.reset()
   }
   reset() {
+    this.show=undefined
     this.gift = null
     this.letter = -1
     this.editing = false
@@ -96,6 +101,19 @@ export class Visit {
   }
   tick(dt: number) {
     if (!this.active) return
+    if(this.show&&!this.greeting){
+      if(this.closing){
+        this.show.exit=Math.min(1,this.show.exit+dt/2.5)
+        this.time=Math.max(0,1.12*(1-this.show.exit))
+        if(this.show.exit===1||!this.show.make)this.reset()
+      }else if(!this.paused){
+        this.show.advance(dt)
+        this.elapsed+=dt
+        this.time=Math.min(1.12,this.show.time)
+        this.pulse=Math.max(0,this.pulse-dt*.55)
+      }
+      return
+    }
     if (this.closing) {
       if (this.greeting) {
         this.letter = Math.max(0, this.letter - dt * 8)

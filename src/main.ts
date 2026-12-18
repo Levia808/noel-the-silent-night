@@ -128,6 +128,10 @@ function panelView(name = '') {
     el(a).classList.toggle('active', name === a)
   }
   if (name === 'gifts') {
+    const library=el('library') as HTMLSelectElement
+    const found=new Set([...opened].map(id=>assignments[id]))
+    library.replaceChildren(new Option(lang==='zh'?'原版开盒 · 已发现 '+found.size+'/5':'Original · Discovered '+found.size+'/5',''),
+      ...[...found].map(id=>new Option(titles[id][lang==='zh'?0:1],id)))
     for (const id of Object.keys(giftTitles) as GiftId[]) el(giftTitles[id]).classList.toggle('opened',opened.has(id))
   }
   if (name) {
@@ -186,9 +190,16 @@ const giftActions = {
   stardust:'giftAction', crystal:'turn', letter:'openLetter', celestial:'lightUp',
   music:'play', wish:'useWish', secret:'turn',
 } as const
+import {defaults,titles,type Id} from './unwrapping/config'
+import {assignments,hint,reel,type Reel} from './unwrapping/reel'
+let live:Reel|undefined,actions:ReturnType<Reel['controls']>|undefined
+function selection(id:GiftId){
+  return (el('library') as HTMLSelectElement).value as Id || assignments[id]
+}
 function openGift(id: GiftId) {
   if (!w?.presents || w.visit.active) return
   panelView()
+  w.visit.show=reel(defaults(selection(id)))
   w.visit.begin(id, story.quiet)
   if (id === 'letter') {
     const current = w
@@ -235,13 +246,17 @@ function refreshVisit() {
   if (sound.temporary && (!showing || !v?.playing)) {
     sound.temporary = sound.enabled = false
   }
+  if(live!==v?.show){
+    actions?.remove();live=v?.show;actions=live?.controls(el('visit'),lang==='zh')
+  }
+  actions?.update(!!showing&&!v?.ready&&!v?.greeting)
   if (!v || !showing) return
   if (v.ready && v.gift && !v.greeting && !opened.has(v.gift)) {
     opened.add(v.gift)
     try { localStorage.setItem('noel.gifts', JSON.stringify({version:1,openedGiftIds:[...opened]})) }
     catch { notify('failed') }
   }
-  const title = text(v.greeting || !v.gift ? 'card' : giftTitles[v.gift])
+  const title = live&&!v.greeting?titles[live.config.id][lang==='zh'?0:1]:text(v.greeting || !v.gift ? 'card' : giftTitles[v.gift])
   if (el('giftName').textContent !== title) el('giftName').textContent = title
   el('verse').hidden = v.gift !== 'wish' || !v.ready || v.greeting
   el('volume').hidden = v.gift !== 'music' || !v.ready
@@ -258,8 +273,8 @@ function refreshVisit() {
     hold.ariaLabel = hold.title = text(state)
     hold.innerHTML = icon(state)
   }
-  input('scrub').max = String(v.greeting ? letterTime : openingTime)
-  input('scrub').value = String(v.greeting ? v.letter : v.time)
+  input('scrub').max = String(v.greeting ? letterTime : v.show?.duration??openingTime)
+  input('scrub').value = String(v.greeting ? v.letter : v.show?.time??v.time)
   el('giftReplay').hidden = el('giftAction').hidden = !v.ready
   el('reading').hidden = !v.greeting || !v.ready
   if (!el('reading').hidden) {
@@ -275,7 +290,10 @@ function leave() {
   refreshVisit()
   if (w?.visit.active) el('giftClose').focus()
 }
-for (const id of Object.keys(giftTitles) as GiftId[]) click(giftTitles[id], () => openGift(id))
+for (const id of Object.keys(giftTitles) as GiftId[]) {
+  click(giftTitles[id], () => openGift(id))
+  el(giftTitles[id]).onpointerenter=el(giftTitles[id]).onfocus=()=>hint(selection(id))
+}
 click('giftClose', leave)
 click('giftReplay', () => w?.visit.replay(story.quiet))
 click('hold', () => { if (w) w.visit.paused = !w.visit.paused })
@@ -284,12 +302,14 @@ input('scrub').oninput = () => {
   const v = w.visit
   v.paused = true
   if (v.greeting) v.letter = input('scrub').valueAsNumber
+  else if(v.show){v.show.manual=false;v.show.time=input('scrub').valueAsNumber}
   else v.elapsed = v.time = input('scrub').valueAsNumber
 }
 click('giftSkip', () => {
   const v = w?.visit
   if (!v || v.closing) return
   if (v.greeting) v.letter = letterTime
+  else if(v.show)v.show.time=v.show.duration
   else v.elapsed = v.time = openingTime
   v.paused = false
 })
@@ -637,9 +657,10 @@ function animate(now: number) {
   if(privateFilm){
     const player=privateFilm, state=player.state, before=state.open
     player.tick(dt)
+    if(player!==privateFilm)return
     const volume=state.visual.music==='quiet'||player.paused?0:+input('music').value*(state.open>5?.5:.72)
-    sound.update(story,volume,+input('wind').value*.45)
-    if(!story.quiet&&state.open-before<.2) for(const [at,cue,pan] of foley)if(before<at-2&&state.open>=at-2)sound.cue(cue,pan)
+    sound.update(story,volume,+input('wind').value*.45,undefined,0,state.show)
+    if(!state.show&&!story.quiet&&state.open-before<.2) for(const [at,cue,pan] of foley)if(before<at-2&&state.open>=at-2)sound.cue(cue,pan)
     try{w.render(dt,false,0,state)}catch(error){console.error(error);player.destroy();void recover()}
     return
   }

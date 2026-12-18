@@ -107,11 +107,15 @@ export function particles(
     const vertex=(i:number)=>new V().fromBufferAttribute(pos,idx?idx.getX(a+i):a+i)
     return vertex(0).lerp(vertex(1).lerp(vertex(2),rand()),Math.sqrt(rand()))
   }
-  const destination=positions(dustCount,(i)=>{
-    if(surfaces.length<3)return new V()
+  const targetData=new Float32Array(dustCount*3)
+  const targetAttribute=new T.InstancedBufferAttribute(targetData,3)
+  const destination=instancedBufferAttribute<'vec3'>(targetAttribute,'vec3')
+  const original=targetData.slice()
+  for(let i=0;i<dustCount&&surfaces.length>=3;i++){
     const part=i%10<4?surfaces.length-1:1+i%(surfaces.length-2)
-    return pointOn(surfaces[part])
-  })
+    pointOn(surfaces[part]).toArray(original,i*3)
+  }
+  targetData.set(original)
   // An analytic vector field. Both backends evaluate the same path from each original twig.
   const source = new Float32Array(dustCount * 4)
   for (let i = 0; i < dustCount; i++) {
@@ -255,6 +259,17 @@ export function particles(
     disk,
   )
   return {
+    target(root?:T.Object3D){
+      const meshes:T.Mesh[]=[]
+      root?.updateMatrixWorld(true)
+      root?.traverseVisible(o=>{if(o instanceof T.Mesh&&!(o instanceof T.InstancedMesh)&&o.geometry.attributes.position?.count>=3)meshes.push(o)})
+      if(!meshes.length)targetData.set(original)
+      else for(let i=0;i<dustCount;i++){
+        const m=meshes[i%meshes.length]
+        pointOn(m.geometry).applyMatrix4(m.matrixWorld).toArray(targetData,i*3)
+      }
+      targetAttribute.needsUpdate=true
+    },
     count: snowCount + dustCount + flowCount + lights.length + 471,
     update(r: T.WebGPURenderer, camera: T.Camera) {
       plume.visible = s.giftDust.value > 0

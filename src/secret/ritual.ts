@@ -7,7 +7,7 @@ import { smooth } from '../story'
 import type { Visual } from './schema'
 
 type Presents=Awaited<ReturnType<typeof gifts>>
-export type Frame={visual:Visual,film:number,open:number,time:number,turn:number,zoom:number,hit?:(x:number,y:number)=>boolean}
+export type Frame={show?:import('../unwrapping/reel').Reel,visual:Visual,film:number,open:number,time:number,turn:number,zoom:number,hit?:(x:number,y:number)=>boolean}
 const ramp=(t:number,a:number,b:number)=>smooth((t-a)/(b-a))
 
 function flight(geometry:T.BufferGeometry[],matrix:T.Matrix4,i:number,level:number){
@@ -118,7 +118,8 @@ export function ritual(scene:T.Scene,camera:T.PerspectiveCamera,p:Presents,s:Sig
   function render(state:Frame,aspect:number){
     if(!active){active=true;original.copy(camera);layer.visible=true}
     state.hit=hit
-    const {visual:v,film,open,time,turn,zoom}=state
+    const {visual:v,film,time,turn,zoom}=state
+    const open=state.show?0:state.open
     const t=Math.min(28,film*28/v.duration)
     const settle=ramp(t,20.8,27.8),form=ramp(t,19.8,23.4),fall=ramp(t,23,27.9)
     const approach=ramp(t,18.4,24.6),reading=ramp(open,5.3,7.8)

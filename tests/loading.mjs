@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
-const out='artifacts/performance'
+const out=process.env.OUT||'artifacts/performance'
 await mkdir(out,{recursive:true})
 const release=JSON.parse(await readFile('dist/manifest.json'))
 const server=await preview({base:'/noel/',build:{outDir:'.work/publish-'+release.build},preview:{host:'127.0.0.1',port:5176,strictPort:true}})
@@ -83,9 +83,24 @@ try{
  await a.reload()
  await a.waitForSelector(ready)
  assert(await a.evaluate(()=>!!navigator.serviceWorker.controller))
+ const openings=async()=>a.evaluate(async()=>{
+   const entries=await Promise.all((await caches.keys()).filter(k=>k.startsWith('noel-shell-')).map(async key=>(await (await caches.open(key)).keys()).map(r=>r.url)))
+   return entries.flat().filter(u=>/\/(clock|paper|universe|frozen)-/.test(u))
+ })
+ assert.deepEqual(await openings(),[])
+ await a.click('#gifts');await a.click('#celestial')
+ await a.waitForSelector('.opening-actions button:enabled')
+ assert.equal((await openings()).length,1)
  await a.context().setOffline(true)
  await a.reload()
  await a.waitForSelector(ready)
+ await a.click('#gifts')
+ await a.click('#celestial')
+ await a.waitForSelector('.opening-actions button:enabled')
+ await a.click('#giftSkip')
+ await a.waitForSelector('#giftAction')
+ await a.click('#giftClose')
+ await a.waitForSelector('#visit',{state:'hidden'})
  await a.click('#gifts')
  await a.click('#stardust')
  await a.waitForSelector('#visit')

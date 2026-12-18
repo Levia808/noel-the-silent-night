@@ -1,4 +1,5 @@
 import { highDetail, direct, plan } from './loading/assets'
+import { stage } from './unwrapping/stage'
 import { ritual, type Frame } from './secret/ritual'
 import { bough, detailCache } from './scene/detail'
 import { envelope } from './scene/envelope'
@@ -72,6 +73,7 @@ export async function world(
   const close = tree.getObjectByName('Close needles')!
   const sprays=tree.getObjectByName('Distant sprays')!
   const fx = particles(scene, s, level, gpu, samples, [(sprays as T.Mesh).geometry,...(presents?.entries[0].meshes.map(m=>m.geometry)??[])], lights)
+  const opening=stage(scene,camera.camera,renderer,level,fx)
   const post = cinema(renderer, scene, camera.camera)
   const visit = new Visit()
   let stationery: Awaited<ReturnType<typeof envelope>> | undefined
@@ -131,9 +133,13 @@ export async function world(
     const unwrap=film && (shot.id==='unwrap'||shot.id==='satin'||upcoming(story.t,'gift'))
     demonstration.elapsed= Math.max(0,story.t-unwrapStart+1.45)
     demonstration.time=Math.min(openingTime,demonstration.elapsed)
+    if(!(secret?secret.show:!visit.greeting&&visit.show))opening.stop()
     const detail = secret?undefined:presents?.update(unwrap?demonstration:visit, s, aspect)
     const missing=film && ((!presents && shot.anchor==='gift') || (!branch && shot.anchor==='branch'))
     const view = secret&&privateScene?privateScene.render(secret,aspect):camera.frame(aspect, dt, previousAspect !== aspect || !!exportSize, card || missing, card || unwrap ? undefined : detail, visit.greeting)
+    const shotView=opening.draw(visit,secret,secret?presents?.entries[0].model:presents?.entries.find(g=>g.id===visit.gift)?.model)
+    if(shotView?.direct)return
+    if(shotView){s.giftDust.value=0;view.depth=false}
     stationery?.update(visit, camera.camera, presents?.letter)
     if (branch) branch.update(camera.camera,height,story.auto && upcoming(story.t,'branch'),film && shot.anchor==='branch',(secret?s.magic.value:story.magic)>.21)
     sprays.visible=!(film && shot.anchor==='branch' && branch)
@@ -196,6 +202,7 @@ export async function world(
   function dispose() {
     disposed = true
     if(branch) branch.dispose()
+    opening.stop()
     privateScene?.dispose()
     detailMaps.dispose()
     releaseScene()

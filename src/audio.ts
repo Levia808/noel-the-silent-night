@@ -2,6 +2,13 @@ import { smooth } from './story'
 import type { Visit } from './visit'
 import type { Story } from './story'
 
+import type {Reel} from './unwrapping/reel'
+const scores={
+  universe:{base:146.83,notes:[0,7,14,19,23,14,12,19],beat:1.55,decay:3.4,marks:[.2,3,6,9,13,16,16.55,17.1,17.65,18.2,18.75,19.3,21]},
+  'celestial-clock':{base:246.94,notes:[0,12,7,14,3,12,7,19],beat:.5,decay:.64,marks:[3,4,7,9,12,13,14,15,16,17,20,22,23.5]},
+  'paper-messenger':{base:220,notes:[3,7,10,14,15,10,7,5],beat:.86,decay:1.24,marks:[.3,1.8,3,4.2,5.4,6.6,8,10,13,16,18,20,22]},
+  'frozen-memory':{base:174.61,notes:[19,15,12,7,0,4,7,12],beat:1.75,decay:2.7,marks:[.2,4,7.9,9,10.2,12,13.3,14,16,17,19,21,24]}
+}
 export class Sound {
   ctx?: AudioContext
   stream?: MediaStreamAudioDestinationNode
@@ -151,14 +158,48 @@ export class Sound {
     source.connect(filter).connect(position).connect(this.master!)
     source.start()
   }
-  update(story: Story, volume: number, ambient: number, visit?: Visit, boxVolume = 0) {
+  private score?:{show:Reel,bus:GainNode,t:number}
+  private conduct(show:Reel|undefined,volume:number){
+    const ctx=this.ctx!,now=ctx.currentTime,prior=this.score,t=show?.clock??0
+    const active=show?.active&&show.config.params.musicId==='score'&&t>0&&volume>0
+    if(prior&&(!active||prior.show!==show||t<prior.t||t-prior.t>.26)){
+      prior.bus.gain.setTargetAtTime(0,now,.04)
+      window.setTimeout(()=>prior.bus.disconnect(),250)
+      this.score=undefined
+    }
+    if(!active)return
+    if(!this.score){
+      const bus=ctx.createGain();bus.gain.value=0;bus.connect(this.master!)
+      this.score={show,bus,t:t<.25?-.01:t}
+    }
+    const s=this.score,m=scores[show.config.id]
+    s.bus.gain.setTargetAtTime(volume,now,.08)
+    const beat=Math.floor(t/m.beat)
+    if(beat!==Math.floor(s.t/m.beat)){
+      const freq=m.base*2**(m.notes[beat%8]/12)
+      this.tone(freq,m.decay,.09,Math.sin(beat)*.35,0,s.bus)
+      this.tone(freq*1.501,m.decay,.028,-.22,0,s.bus)
+    }
+    m.marks.forEach((at,i)=>{
+      if(s.t<at&&at<=t){
+        const note=m.base*2**(m.notes[i%8]/12)
+        this.tone(note*2,.38,.045,.36*Math.cos(i),0,s.bus)
+        if(show.config.id==='celestial-clock')this.tone(1380,.073,.028,-.2,0,s.bus)
+        if(show.config.id==='paper-messenger')this.cue(.65+i%4*.25,Math.sin(i)*.27)
+      }
+    })
+    s.t=t
+  }
+  update(story: Story, volume: number, ambient: number, visit?: Visit, boxVolume = 0,
+    show:Reel|undefined=visit?.greeting?undefined:visit?.show) {
     const ctx = this.ctx
     if (!ctx) return
     const time = ctx.currentTime
     const playing = visit?.playing && visit.ready
     this.box!.gain.setTargetAtTime(playing ? boxVolume : 0, time, 0.12)
     const audible = this.enabled && !document.hidden && (visit?.active ? !visit.paused : !story.paused)
-    this.soundtrack(audible && !story.quiet && !playing && !this.temporary && !this.failed, volume)
+    this.conduct(show,audible&&!story.quiet?volume:0)
+    this.soundtrack(audible && !story.quiet && !playing && !this.temporary && !this.failed, this.score?volume*.24:volume)
     this.master!.gain.setTargetAtTime(audible ? 0.74 : 0, time, audible ? 0.14 : 0.22)
     if (!audible) return
     if (playing) {

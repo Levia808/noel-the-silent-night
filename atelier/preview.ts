@@ -5,7 +5,8 @@ import {draft} from '../src/secret/schema'
 
 const message=document.querySelector('p')!
 let player:ReturnType<typeof play>|undefined
-const scene=world(new Story(),innerWidth<500?1:2,false,()=>location.reload()).then(w=>{
+const quality=Number(new URLSearchParams(location.search).get('quality')??-1)
+const scene=world(new Story(),Number.isInteger(quality)&&quality>=0&&quality<=4?quality:-1,false,()=>location.reload()).then(w=>{
   if(!w.presents)throw Error('asset')
   document.body.prepend(w.canvas);message.hidden=true
   let last=0
@@ -27,7 +28,14 @@ window.onmessage=async e=>{
   await scene
   const d=result.data
   player?.destroy()
-  player=play({visual:{...d.visual,lang:'zh'},ready:e.data.preview==='box',
+  player=play({visual:{...d.visual,lang:'zh'},ready:e.data.preview!=='movie',
     checkpoint:async()=>undefined,replay:async()=>undefined,reveal:async()=>d.letter},
     false,()=>{player=undefined;message.hidden=false;message.textContent='预览结束'},true)
+  const current=player
+  function sample(){
+    if(current!==player)return
+    if(current.state.show&&!current.state.show.make&&!current.state.show.failed)requestAnimationFrame(sample)
+    else void current.sample(e.data.preview)
+  }
+  sample()
 }

@@ -8,6 +8,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(name)
     for (const [url, item] of shell) {
+      if(item.lazy)continue
       const source=item.path==='index.html'?base:url
       const options={credentials:'omit',redirect:'error',integrity:'sha256-'+item.integrity}
       const r=await fetch(source,{...options,cache:'force-cache'}).catch(()=>fetch(source,{...options,cache:'reload'}))
@@ -35,6 +36,16 @@ self.addEventListener('fetch', event => {
       return response
     }).catch(async()=> (await caches.match(home,{cacheName:name}))||Response.error()))
   } else if (shell.has(r.url) && r.url!==home) {
-    event.respondWith(caches.match(r.url,{cacheName:name}).then(hit=>hit||fetch(r)))
+    event.respondWith(caches.match(r.url,{cacheName:name}).then(async hit=>{
+      const item=shell.get(r.url)
+      if(hit || !item.lazy)return hit||fetch(r)
+      const res=await fetch(r,{integrity:'sha256-'+item.integrity})
+      if(res.status===200 && !/private|no-store/i.test(res.headers.get('cache-control')||'') &&
+        item.mime.includes(res.headers.get('content-type')?.split(';')[0])){
+        const cache=await caches.open(name)
+        await cache.put(r.url,res.clone()).catch(()=>console.warn('Opening cache unavailable'))
+      }
+      return res
+    }))
   }
 })

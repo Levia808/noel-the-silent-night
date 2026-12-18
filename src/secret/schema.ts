@@ -1,9 +1,11 @@
 import { z } from 'zod'
+import {experience} from '../unwrapping/config.ts'
 
 const tint = z.string().regex(/^#[0-9a-fA-F]{6}$/)
 const short = z.string().max(100)
 const intensity = z.number().min(0).max(1.5)
 export const visual = z.strictObject({
+  experience:experience.optional(),
   v: z.literal(1), lang: z.enum(['zh','en']),
   box: z.enum(['square','wide','jewel']), paper: tint, ribbon: tint,
   ornament: z.enum(['star','snow','noel','plain']), glow: intensity, light: tint,
@@ -22,6 +24,7 @@ export const letter = z.strictObject({
 })
 export const date = z.int().min(0).max(8640000000000000).nullable()
 export const draft = z.strictObject({
+  variations:z.array(experience).max(5).optional(),
   name: short.trim().min(1), tags: short, starts: date, expires: date, access: date, visual, letter
 }).refine(x => (!x.expires || x.expires > (x.starts ?? 0)) && (!x.access || x.access > (x.starts ?? 0)))
 export const manualCode = z.string().trim().regex(/^[A-Za-z0-9-]{12,64}$/).toUpperCase()

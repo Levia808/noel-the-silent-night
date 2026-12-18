@@ -64,7 +64,7 @@ export function mount() {
       </footer>
       <aside id="panel" hidden>
         <div class="row"><h3 id="heading"></h3>${button('close', 'close', true)}</div>
-        <section id="collection">${button('stardust')}${button('letterGift')}${button('crystal')}${button('musicGift')}${button('celestial')}${button('wishGift')}${button('secret')}</section>
+        <section id="collection"><select id="library"></select>${button('stardust')}${button('letterGift')}${button('crystal')}${button('musicGift')}${button('celestial')}${button('wishGift')}${button('secret')}</section>
         <section id="prefs">
           ${select('quality', ['auto', 'low', 'medium', 'high', 'ultra', 'cinematic'])}
           <small id="stats"></small><small id="releaseNotice"></small><small class="credit">Music · Christmas List — Anson Seabra<br>Summit terrain from Copernicus DEM GLO-30. Rock and snow maps from Poly Haven and ambientCG, CC0. <a href="./licenses/Copernicus-DEM-Notice.txt" target="_blank" rel="noreferrer">Data license and attribution</a>.</small>
