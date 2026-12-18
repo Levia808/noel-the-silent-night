@@ -1,4 +1,5 @@
 import test from 'node:test'
+import relay from '../edge/recipient.js'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {Response as MFResponse,Miniflare,convertV4MiniflareOptions} from 'miniflare'
@@ -70,10 +71,27 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   const active=await admin('publish',{...gift,code:key})
   assert.equal(active.revision,2)
   assert.equal((await admin('save',{...gift,draft:d})).error.code,'CONFLICT')
-  const results=await Promise.all(credentials.map(x=>visit(x)))
+  // Both transports terminate in the same isolated Miniflare DB, never a public endpoint.
+  const viaPages=async({token,requestId},op='redeem')=>{
+    const r=new Request('https://noel-silent-night.pages.dev/api/v1/'+op,{
+      method:'POST',headers:{Origin:'https://merrychristmas.cc.cd','Content-Type':'application/json',
+      Authorization:'Bearer '+token},body:JSON.stringify(op==='redeem'?{requestId,code:key}:{requestId})})
+    const reply=await relay.fetch(r,{RECIPIENT:{fetch:async request=>{
+      assert.equal(new URL(request.url).origin,'https://noel-atelier.noel-the-silent-night.workers.dev')
+      const headers=Object.fromEntries(request.headers)
+      headers.origin=site
+      const upstream=await call(op,{method:'POST',headers,body:await request.text()})
+      return new Response(await upstream.text(),{status:upstream.status,headers:upstream.headers})
+    }}})
+    assert.equal(reply.headers.get('Cache-Control'),'private, no-store')
+    return reply.json()
+  }
+  const results=await Promise.all(credentials.map((x,i)=>i%2?viaPages(x):visit(x)))
   assert.equal(results.filter(x=>x.visual).length,1)
   const idx=results.findIndex(x=>x.visual),winner=credentials[idx]
   assert.deepEqual(await visit(winner),results[idx])
+  assert.deepEqual(await viaPages(winner),results[idx])
+  assert.equal((await viaPages(winner,'recipient/reveal')).error.code,'NOT_READY')
   assert.ok((await visit({...winner,token:random()})).error)
   assert.ok(!(await visit(winner,'resume')).letter)
   assert.equal((await visit(winner,'reveal')).error.code,'NOT_READY')
@@ -82,6 +100,7 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   const saved=await admin('save',{...active,draft:d})
   const published=await admin('publish',saved)
   assert.equal((await visit(winner,'reveal')).letter.body,'fictional first line')
+  assert.equal((await viaPages(winner,'recipient/reveal')).letter.body,'fictional first line')
   const eventId=uuid()
   for(let i=0;i<2;i++)await visit(winner,'replay',{eventId})
   assert.equal((await admin('records'))[0].replays,1)
@@ -99,6 +118,7 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   await reauth('reissue:'+gift.id)
   assert.ok((await admin('reissue',updated)).id)
   assert.equal((await visit(winner,'resume')).error.code,'ACCESS_ENDED')
+  assert.equal((await viaPages(winner,'recipient/resume')).error.code,'ACCESS_ENDED')
   await reauth('backup')
   const archive=await admin('backup')
   assert.ok(archive.file && !archive.file.includes(d.letter.body))

@@ -5,7 +5,7 @@ import {mkdir,readFile} from 'node:fs/promises'
 const out='artifacts/performance'
 await mkdir(out,{recursive:true})
 const release=JSON.parse(await readFile('dist/manifest.json'))
-const server=await preview({base:'/noel/',preview:{outDir:'.work/publish-'+release.build,host:'127.0.0.1',port:5176,strictPort:true}})
+const server=await preview({base:'/noel/',build:{outDir:'.work/publish-'+release.build},preview:{host:'127.0.0.1',port:5176,strictPort:true}})
 const base='http://127.0.0.1:5176/noel/'
 const browser=await chromium.launch({channel:'chrome'})
 const errors=[]

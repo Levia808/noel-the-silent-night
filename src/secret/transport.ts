@@ -10,13 +10,16 @@ export interface GiftSource {
 }
 type Key={id:string,requestId:string,token:string,created:number,active:boolean}
 const origin=import.meta.env.DEV?'https://noel-atelier-staging.noel-the-silent-night.workers.dev':'https://noel-atelier.noel-the-silent-night.workers.dev'
+const relay='https://noel-silent-night.pages.dev'
+const useRelay=import.meta.env.PROD && location.origin==='https://merrychristmas.cc.cd'
+let preferred=useRelay?relay:origin
 export function warmConnection(){
   if(document.getElementById('recipientConnection') || !navigator.onLine)return
   const link=document.createElement('link')
   link.id='recipientConnection'
   link.rel='preconnect'
   link.crossOrigin='anonymous'
-  link.href=origin
+  link.href=preferred
   document.head.append(link)
 }
 function base64(bytes:Uint8Array){
@@ -55,11 +58,26 @@ export async function claim(value:string|Key,signal:AbortSignal):Promise<GiftSou
   const code=typeof value==='string'?manualCode.parse(value):undefined
   const key=typeof value==='string'?await reserve(code!):value
   async function post(op:string,body:object={}){
-    const result=await fetch(origin+'/api/v1/'+op,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',
-      headers:{Authorization:'Bearer '+key.token,'Content-Type':'application/json'},
-      signal:AbortSignal.any([signal,AbortSignal.timeout(15000)]),body:JSON.stringify({...body,requestId:key.requestId})})
-    const data=await result.json()
-    if(!result.ok)throw Error(data.error?.code??'SERVICE')
+    const payload=JSON.stringify({...body,requestId:key.requestId})
+    const first=preferred
+    const send=async(host:string,timeout:number)=>{
+      const result=await fetch(host+'/api/v1/'+op,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',
+        headers:{Authorization:'Bearer '+key.token,'Content-Type':'application/json'},
+        signal:AbortSignal.any([signal,AbortSignal.timeout(timeout)]),body:payload})
+      if(result.status>=500 || (result.ok && !result.headers.get('Content-Type')?.startsWith('application/json')))throw Error('SERVICE')
+      if(!result.ok)return {result,data:await result.json().catch(()=>null)}
+      return {result,data:await result.json()}
+    }
+    // A lost response may follow a committed claim. Both paths share the original
+    // credential, request ID and replay event ID. Never retry a business refusal.
+    const {result,data}=await send(first,useRelay?8500:15000).catch(async error=>{
+      if(!useRelay || signal.aborted || !navigator.onLine)throw error
+      const alternate=first===relay?origin:relay
+      const response=await send(alternate,12000)
+      if(response.result.ok)preferred=alternate
+      return response
+    })
+    if(!result.ok)throw Error(data?.error?.code??'SERVICE')
     return data
   }
   let data

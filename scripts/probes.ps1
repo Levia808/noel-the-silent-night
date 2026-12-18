@@ -1,4 +1,4 @@
-param([string]$Tag='live',[int]$Rounds=3)
+param([string]$Tag='live',[int]$Rounds=3,[switch]$Health)
 $ErrorActionPreference='Stop'
 $api='https://api.globalping.io/v1/measurements'
 $spots=@(
@@ -10,8 +10,10 @@ $spots=@(
 $records=@()
 foreach($round in 1..$Rounds){
   $jobs=@()
-  foreach($target in 'merrychristmas.cc.cd','noel-silent-night.pages.dev'){
-    $payload=@{type='http';target=$target;locations=$spots;measurementOptions=@{protocol='HTTPS';request=@{method='GET';path='/'}}}|ConvertTo-Json -Depth 6 -Compress
+  $first=if($Health){'noel-atelier.noel-the-silent-night.workers.dev'}else{'merrychristmas.cc.cd'}
+  $path=if($Health){'/api/v1/health'}else{'/'}
+  foreach($target in $first,'noel-silent-night.pages.dev'){
+    $payload=@{type='http';target=$target;locations=$spots;measurementOptions=@{protocol='HTTPS';request=@{method='GET';path=$path}}}|ConvertTo-Json -Depth 6 -Compress
     $jobs+=Invoke-RestMethod $api -Method Post -ContentType 'application/json' -Body $payload -TimeoutSec 15
   }
   Start-Sleep -Seconds 18
