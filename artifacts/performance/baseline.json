@@ -1,0 +1,2293 @@
+{
+  "url": "https://merrychristmas.cc.cd/",
+  "chrome": "158.0.8127.108",
+  "rows": [
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 352,
+      "tls": 352,
+      "ttfb": 673,
+      "paint": 1060,
+      "ready": 8220,
+      "interactive": 8220,
+      "bytes": 13672880,
+      "requests": 27,
+      "sw": false,
+      "marks": {
+        "backend": 8220
+      },
+      "long": [
+        64,
+        109,
+        911
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          111434,
+          385496,
+          684,
+          611
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          684,
+          347
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          1035,
+          431
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          1317,
+          314
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          219520,
+          768313,
+          1317,
+          658
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          1318,
+          376
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          23960,
+          23660,
+          1318,
+          376
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          1700,
+          0
+        ],
+        [
+          "/moon.hdr",
+          1474289,
+          1723744,
+          2067,
+          1511
+        ],
+        [
+          "/night.webp",
+          153642,
+          153342,
+          2067,
+          734
+        ],
+        [
+          "/stars.webp",
+          758508,
+          758208,
+          2067,
+          1032
+        ],
+        [
+          "/spruce.webp",
+          556270,
+          555970,
+          2067,
+          1810
+        ],
+        [
+          "/powder.webp",
+          134800,
+          134500,
+          2067,
+          465
+        ],
+        [
+          "/bark.webp",
+          134578,
+          134278,
+          2067,
+          581
+        ],
+        [
+          "/water.webp",
+          2512,
+          2212,
+          2067,
+          1511
+        ],
+        [
+          "/shore.png",
+          237686,
+          237386,
+          2067,
+          1587
+        ],
+        [
+          "/elevations.png",
+          373646,
+          373346,
+          2067,
+          1665
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          4494679,
+          5496756,
+          3911,
+          1597
+        ],
+        [
+          "/detail/bough-lite.glb",
+          217960,
+          325992,
+          5735,
+          418
+        ],
+        [
+          "/gifts.glb",
+          262705,
+          787528,
+          6159,
+          510
+        ],
+        [
+          "/detail/ribbon.bin",
+          1604215,
+          1613742,
+          6160,
+          791
+        ],
+        [
+          "/detail/silk.webp",
+          1487718,
+          1487418,
+          6160,
+          1147
+        ],
+        [
+          "/detail/threads.webp",
+          487308,
+          487008,
+          6160,
+          873
+        ],
+        [
+          "/detail/grain.webp",
+          407994,
+          407694,
+          7513,
+          488
+        ],
+        [
+          "/detail/pine.webp",
+          347632,
+          347332,
+          7557,
+          475
+        ],
+        [
+          "/detail/pine-height.webp",
+          137670,
+          137370,
+          7557,
+          479
+        ]
+      ],
+      "headers": {
+        "/": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/ada7a181-3bdc-4356-a89d-2a659712e261": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/568674cb-9e56-41e6-be6a-097ed867f3ec": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0f9221ab-3305-4b34-b2c4-4af55cc4c23c": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 1,
+      "paint": 112,
+      "ready": 1306,
+      "interactive": 1306,
+      "bytes": 0,
+      "requests": 29,
+      "sw": false,
+      "marks": {
+        "backend": 1306
+      },
+      "long": [
+        75,
+        107,
+        669,
+        164,
+        147
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          0,
+          385496,
+          69,
+          0
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          69,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          78,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          0,
+          23660,
+          78,
+          0
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          78,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          79,
+          1
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          0,
+          768313,
+          80,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          142,
+          1
+        ],
+        [
+          "/spruce.webp",
+          0,
+          555970,
+          176,
+          0
+        ],
+        [
+          "/night.webp",
+          0,
+          153342,
+          176,
+          0
+        ],
+        [
+          "/stars.webp",
+          0,
+          758208,
+          176,
+          0
+        ],
+        [
+          "/powder.webp",
+          0,
+          134500,
+          176,
+          0
+        ],
+        [
+          "/bark.webp",
+          0,
+          134278,
+          177,
+          0
+        ],
+        [
+          "/water.webp",
+          0,
+          2212,
+          177,
+          0
+        ],
+        [
+          "/shore.png",
+          0,
+          237386,
+          177,
+          0
+        ],
+        [
+          "/moon.hdr",
+          0,
+          1723744,
+          177,
+          6
+        ],
+        [
+          "/elevations.png",
+          0,
+          373346,
+          177,
+          0
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          0,
+          5496756,
+          246,
+          20
+        ],
+        [
+          "/detail/bough-lite.glb",
+          0,
+          325992,
+          421,
+          2
+        ],
+        [
+          "/gifts.glb",
+          0,
+          787528,
+          446,
+          2
+        ],
+        [
+          "/detail/ribbon.bin",
+          0,
+          1613742,
+          446,
+          7
+        ],
+        [
+          "/detail/silk.webp",
+          0,
+          1487418,
+          446,
+          0
+        ],
+        [
+          "/detail/threads.webp",
+          0,
+          487008,
+          447,
+          0
+        ],
+        [
+          "/detail/paper.webp",
+          0,
+          2602260,
+          676,
+          0
+        ],
+        [
+          "/detail/grain.webp",
+          0,
+          407694,
+          676,
+          0
+        ],
+        [
+          "/detail/pine.webp",
+          0,
+          347332,
+          676,
+          0
+        ],
+        [
+          "/detail/pine-normal.webp",
+          0,
+          2314804,
+          677,
+          0
+        ],
+        [
+          "/detail/pine-height.webp",
+          0,
+          137370,
+          677,
+          0
+        ]
+      ],
+      "headers": {
+        "/": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/ada7a181-3bdc-4356-a89d-2a659712e261": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/568674cb-9e56-41e6-be6a-097ed867f3ec": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0f9221ab-3305-4b34-b2c4-4af55cc4c23c": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "MISS",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "/detail/paper.webp": [
+          "MISS",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/5c05da79-d90f-4423-b23d-87b7ada3d0e7": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/c0ce0251-5067-4a80-80b2-dc05815bb62b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/22388327-4a9c-4891-83ad-d412a1bc245f": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 47,
+      "tls": 47,
+      "ttfb": 88,
+      "paint": 256,
+      "ready": 2438,
+      "interactive": 2438,
+      "bytes": 13672880,
+      "requests": 27,
+      "sw": false,
+      "marks": {
+        "backend": 2438
+      },
+      "long": [
+        68,
+        463,
+        109,
+        98
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          111434,
+          385496,
+          93,
+          183
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          93,
+          139
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          238,
+          57
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          299,
+          40
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          219520,
+          768313,
+          299,
+          132
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          300,
+          133
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          23960,
+          23660,
+          300,
+          157
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          460,
+          0
+        ],
+        [
+          "/moon.hdr",
+          1474289,
+          1723744,
+          551,
+          414
+        ],
+        [
+          "/powder.webp",
+          134800,
+          134500,
+          552,
+          88
+        ],
+        [
+          "/night.webp",
+          153642,
+          153342,
+          552,
+          126
+        ],
+        [
+          "/spruce.webp",
+          556270,
+          555970,
+          552,
+          297
+        ],
+        [
+          "/stars.webp",
+          758508,
+          758208,
+          552,
+          416
+        ],
+        [
+          "/bark.webp",
+          134578,
+          134278,
+          552,
+          266
+        ],
+        [
+          "/water.webp",
+          2512,
+          2212,
+          552,
+          415
+        ],
+        [
+          "/shore.png",
+          237686,
+          237386,
+          552,
+          437
+        ],
+        [
+          "/elevations.png",
+          373646,
+          373346,
+          552,
+          439
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          4494679,
+          5496756,
+          1005,
+          380
+        ],
+        [
+          "/detail/bough-lite.glb",
+          217960,
+          325992,
+          1495,
+          159
+        ],
+        [
+          "/gifts.glb",
+          262705,
+          787528,
+          1658,
+          59
+        ],
+        [
+          "/detail/ribbon.bin",
+          1604215,
+          1613742,
+          1658,
+          136
+        ],
+        [
+          "/detail/threads.webp",
+          487308,
+          487008,
+          1658,
+          228
+        ],
+        [
+          "/detail/silk.webp",
+          1487718,
+          1487418,
+          1658,
+          314
+        ],
+        [
+          "/detail/grain.webp",
+          407994,
+          407694,
+          2063,
+          131
+        ],
+        [
+          "/detail/pine-height.webp",
+          137670,
+          137370,
+          2088,
+          265
+        ],
+        [
+          "/detail/pine.webp",
+          347632,
+          347332,
+          2088,
+          266
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/a67e0a92-6b6e-4fb1-9f28-f4e3d1d0e443": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b653b5fc-4a3c-4895-b5f9-714a4a521f91": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/5aafaf13-7a87-438c-ac45-2bb62797f301": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/paper.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 1,
+      "paint": 2576,
+      "ready": 3704,
+      "interactive": 3704,
+      "bytes": 0,
+      "requests": 27,
+      "sw": false,
+      "marks": {
+        "backend": 3704
+      },
+      "long": [
+        69,
+        101,
+        660
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          0,
+          385496,
+          2565,
+          0
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          2566,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          2566,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          0,
+          23660,
+          2566,
+          0
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          2567,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          2576,
+          1
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          0,
+          768313,
+          2577,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          2622,
+          1
+        ],
+        [
+          "/spruce.webp",
+          0,
+          555970,
+          2652,
+          0
+        ],
+        [
+          "/night.webp",
+          0,
+          153342,
+          2652,
+          0
+        ],
+        [
+          "/stars.webp",
+          0,
+          758208,
+          2652,
+          0
+        ],
+        [
+          "/powder.webp",
+          0,
+          134500,
+          2652,
+          0
+        ],
+        [
+          "/bark.webp",
+          0,
+          134278,
+          2652,
+          0
+        ],
+        [
+          "/water.webp",
+          0,
+          2212,
+          2653,
+          0
+        ],
+        [
+          "/shore.png",
+          0,
+          237386,
+          2653,
+          0
+        ],
+        [
+          "/moon.hdr",
+          0,
+          1723744,
+          2653,
+          6
+        ],
+        [
+          "/elevations.png",
+          0,
+          373346,
+          2653,
+          0
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          0,
+          5496756,
+          2710,
+          24
+        ],
+        [
+          "/detail/bough-lite.glb",
+          0,
+          325992,
+          2859,
+          2
+        ],
+        [
+          "/gifts.glb",
+          0,
+          787528,
+          2865,
+          2
+        ],
+        [
+          "/detail/ribbon.bin",
+          0,
+          1613742,
+          2865,
+          5
+        ],
+        [
+          "/detail/silk.webp",
+          0,
+          1487418,
+          2865,
+          8
+        ],
+        [
+          "/detail/threads.webp",
+          0,
+          487008,
+          2865,
+          7
+        ],
+        [
+          "/detail/grain.webp",
+          0,
+          407694,
+          3086,
+          2
+        ],
+        [
+          "/detail/pine.webp",
+          0,
+          347332,
+          3124,
+          1
+        ],
+        [
+          "/detail/pine-height.webp",
+          0,
+          137370,
+          3124,
+          2
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/a67e0a92-6b6e-4fb1-9f28-f4e3d1d0e443": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b653b5fc-4a3c-4895-b5f9-714a4a521f91": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/5aafaf13-7a87-438c-ac45-2bb62797f301": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/paper.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/951b3955-c3bf-4f80-8b85-f312302d7ce8": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/6e96d775-2bab-4ae7-82bc-b4af29dd693c": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/c2cb8a63-4ecb-42a5-a4d1-768210218f41": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 43,
+      "tls": 43,
+      "ttfb": 84,
+      "paint": 172,
+      "ready": 24487,
+      "interactive": 24487,
+      "bytes": 13672880,
+      "requests": 27,
+      "sw": false,
+      "marks": {
+        "backend": 24487
+      },
+      "long": [
+        97,
+        105,
+        760,
+        168
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          111434,
+          385496,
+          97,
+          57
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          98,
+          49
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          157,
+          19756
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          178,
+          19597
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          219520,
+          768313,
+          178,
+          19731
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          179,
+          19594
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          23960,
+          23660,
+          179,
+          19731
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          19923,
+          1
+        ],
+        [
+          "/moon.hdr",
+          1474289,
+          1723744,
+          20047,
+          1264
+        ],
+        [
+          "/spruce.webp",
+          556270,
+          555970,
+          20047,
+          1326
+        ],
+        [
+          "/night.webp",
+          153642,
+          153342,
+          20047,
+          850
+        ],
+        [
+          "/powder.webp",
+          134800,
+          134500,
+          20047,
+          382
+        ],
+        [
+          "/stars.webp",
+          758508,
+          758208,
+          20047,
+          686
+        ],
+        [
+          "/shore.png",
+          237686,
+          237386,
+          20047,
+          763
+        ],
+        [
+          "/bark.webp",
+          134578,
+          134278,
+          20047,
+          801
+        ],
+        [
+          "/water.webp",
+          2512,
+          2212,
+          20047,
+          1264
+        ],
+        [
+          "/elevations.png",
+          373646,
+          373346,
+          20047,
+          1158
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          4494679,
+          5496756,
+          21384,
+          1008
+        ],
+        [
+          "/detail/bough-lite.glb",
+          217960,
+          325992,
+          22557,
+          355
+        ],
+        [
+          "/gifts.glb",
+          262705,
+          787528,
+          22917,
+          401
+        ],
+        [
+          "/detail/ribbon.bin",
+          1604215,
+          1613742,
+          22917,
+          782
+        ],
+        [
+          "/detail/threads.webp",
+          487308,
+          487008,
+          22918,
+          422
+        ],
+        [
+          "/detail/silk.webp",
+          1487718,
+          1487418,
+          22918,
+          578
+        ],
+        [
+          "/detail/grain.webp",
+          407994,
+          407694,
+          23801,
+          351
+        ],
+        [
+          "/detail/pine.webp",
+          347632,
+          347332,
+          23842,
+          604
+        ],
+        [
+          "/detail/pine-height.webp",
+          137670,
+          137370,
+          23842,
+          608
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/51e64370-5f75-471e-8f1f-3b4f3d3fed8b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/ad626f1e-5387-46a0-a8f6-e91b25026945": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/c56ce683-bf0d-4d23-9ae2-0bb59f2ed505": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/paper.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        1562,
+        936
+      ],
+      "quality": "3",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 2,
+      "paint": 1240,
+      "ready": 1908,
+      "interactive": 1908,
+      "bytes": 0,
+      "requests": 29,
+      "sw": false,
+      "marks": {
+        "backend": 1908
+      },
+      "long": [
+        68,
+        372,
+        111,
+        99
+      ],
+      "assets": [
+        [
+          "/assets/index-D0LOjk-V.js",
+          0,
+          385496,
+          1230,
+          0
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          1230,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          1235,
+          0
+        ],
+        [
+          "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+          0,
+          23660,
+          1235,
+          0
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          1235,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          1236,
+          0
+        ],
+        [
+          "/assets/world-CGQlKO34.js",
+          0,
+          768313,
+          1236,
+          0
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          1263,
+          0
+        ],
+        [
+          "/spruce.webp",
+          0,
+          555970,
+          1292,
+          0
+        ],
+        [
+          "/night.webp",
+          0,
+          153342,
+          1292,
+          0
+        ],
+        [
+          "/stars.webp",
+          0,
+          758208,
+          1292,
+          0
+        ],
+        [
+          "/powder.webp",
+          0,
+          134500,
+          1292,
+          0
+        ],
+        [
+          "/bark.webp",
+          0,
+          134278,
+          1292,
+          0
+        ],
+        [
+          "/water.webp",
+          0,
+          2212,
+          1292,
+          0
+        ],
+        [
+          "/shore.png",
+          0,
+          237386,
+          1292,
+          0
+        ],
+        [
+          "/moon.hdr",
+          0,
+          1723744,
+          1292,
+          4
+        ],
+        [
+          "/elevations.png",
+          0,
+          373346,
+          1292,
+          0
+        ],
+        [
+          "/alpine-ranges-high.glb",
+          0,
+          5496756,
+          1327,
+          12
+        ],
+        [
+          "/detail/bough-lite.glb",
+          0,
+          325992,
+          1420,
+          1
+        ],
+        [
+          "/gifts.glb",
+          0,
+          787528,
+          1423,
+          1
+        ],
+        [
+          "/detail/ribbon.bin",
+          0,
+          1613742,
+          1424,
+          3
+        ],
+        [
+          "/detail/silk.webp",
+          0,
+          1487418,
+          1424,
+          0
+        ],
+        [
+          "/detail/threads.webp",
+          0,
+          487008,
+          1424,
+          0
+        ],
+        [
+          "/detail/paper.webp",
+          0,
+          2602260,
+          1556,
+          0
+        ],
+        [
+          "/detail/grain.webp",
+          0,
+          407694,
+          1556,
+          0
+        ],
+        [
+          "/detail/pine.webp",
+          0,
+          347332,
+          1556,
+          0
+        ],
+        [
+          "/detail/pine-normal.webp",
+          0,
+          2314804,
+          1556,
+          0
+        ],
+        [
+          "/detail/pine-height.webp",
+          0,
+          137370,
+          1556,
+          0
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-D0LOjk-V.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-CGQlKO34.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/alpine-ranges-high.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/51e64370-5f75-471e-8f1f-3b4f3d3fed8b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/ad626f1e-5387-46a0-a8f6-e91b25026945": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/c56ce683-bf0d-4d23-9ae2-0bb59f2ed505": [
+          "",
+          "",
+          ""
+        ],
+        "/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/threads.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/silk.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/ribbon.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/detail/grain.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/paper.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-height.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/detail/pine-normal.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/11d900ac-2629-43e5-885b-0a962dbc01b2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b13ce287-e80d-4a8a-a799-e0f4e299b625": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b2dbaedb-dc12-4c0c-95bf-11652f250759": [
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

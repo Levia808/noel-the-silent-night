@@ -1,0 +1,1978 @@
+{
+  "url": "https://merrychristmas.cc.cd/",
+  "chrome": "158.0.8127.108",
+  "rows": [
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 43,
+      "tls": 43,
+      "ttfb": 84,
+      "paint": 300,
+      "ready": 4952,
+      "interactive": 5439,
+      "bytes": 6395799,
+      "requests": 22,
+      "sw": false,
+      "marks": {
+        "shell-visible": 300,
+        "bootstrap-ready": 408,
+        "critical-download-ready": 3108,
+        "renderer-ready": 3183,
+        "critical-decode-ready": 3360,
+        "first-frame-submitted": 3706,
+        "scene-ready": 4952,
+        "transition-finished": 5439,
+        "interactive-ready": 5439,
+        "backend": 5440
+      },
+      "long": [
+        80,
+        335
+      ],
+      "assets": [
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          90,
+          126
+        ],
+        [
+          "/assets/index-BpPbhWO-.js",
+          120281,
+          404336,
+          90,
+          299
+        ],
+        [
+          "/horizon.webp",
+          33720,
+          33420,
+          96,
+          300
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          217,
+          184
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          217,
+          212
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          417,
+          38
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          220270,
+          769947,
+          419,
+          516
+        ],
+        [
+          "/media/7ef7e14f6c0b6f10/moon.hdr",
+          1474289,
+          1723744,
+          435,
+          1766
+        ],
+        [
+          "/media/5a4fcf4f7c49eb52/intro/alps.glb",
+          1359117,
+          1627832,
+          436,
+          2066
+        ],
+        [
+          "/media/514ceaadf5df058f/gifts.glb",
+          262705,
+          787528,
+          436,
+          883
+        ],
+        [
+          "/media/ba5dca27c6a9b0da/stars.webp",
+          758508,
+          758208,
+          436,
+          2162
+        ],
+        [
+          "/media/1e1935004033ed42/spruce.webp",
+          556270,
+          555970,
+          436,
+          2186
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          457,
+          0
+        ],
+        [
+          "/media/0d0845dcfab6dba6/elevations.png",
+          373646,
+          373346,
+          1321,
+          1372
+        ],
+        [
+          "/media/55ae8f6a4c820a49/detail/bough-lite.glb",
+          217960,
+          325992,
+          2209,
+          541
+        ],
+        [
+          "/media/1e22291d78cc1948/intro/folds.bin",
+          310192,
+          312016,
+          2506,
+          347
+        ],
+        [
+          "/media/0afab2511047168b/shore.png",
+          237686,
+          237386,
+          2602,
+          312
+        ],
+        [
+          "/media/86e1936cbd07f768/night.webp",
+          153642,
+          153342,
+          2624,
+          317
+        ],
+        [
+          "/media/687274ea7f81613c/powder.webp",
+          134800,
+          134500,
+          2696,
+          342
+        ],
+        [
+          "/media/1510f632c17de1ba/bark.webp",
+          134578,
+          134278,
+          2753,
+          350
+        ],
+        [
+          "/media/6e3a14aff24f66b1/water.webp",
+          2512,
+          2212,
+          2857,
+          248
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/46c68c3e-1479-4239-b252-aa544e868099": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/d074d94f-4010-4385-bbd4-4ed3cc40f7d1": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/85e9a4ce-31b6-4713-a058-08d20b82248e": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/84b598c7-4672-464e-b21e-d0e97b625283": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/67e5d7cd-70d5-46e8-9907-28eca4fc52a0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/5639b153-3bc0-4653-b92e-f05462f2a62e": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/a4d2ea32-1daa-488d-9e68-efa6e2c359e6": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0366eb68-7399-439f-a779-b96786fcac4d": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b937a528-8ebd-45c2-83f5-dcb899211743": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/9e1c2558-0042-4042-8a34-2eea8a2c0a9b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b495cf91-082e-4cd9-894b-ae3db7b17d4b": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 2,
+      "paint": 40,
+      "ready": 1825,
+      "interactive": 1922,
+      "bytes": 0,
+      "requests": 9,
+      "sw": true,
+      "marks": {
+        "shell-visible": 40,
+        "bootstrap-ready": 46,
+        "critical-download-ready": 95,
+        "renderer-ready": 132,
+        "critical-decode-ready": 263,
+        "first-frame-submitted": 573,
+        "scene-ready": 1825,
+        "transition-finished": 1922,
+        "interactive-ready": 1922,
+        "backend": 1922
+      },
+      "long": [
+        302
+      ],
+      "assets": [
+        [
+          "/assets/index-BpPbhWO-.js",
+          0,
+          404336,
+          31,
+          2
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          31,
+          2
+        ],
+        [
+          "/horizon.webp",
+          0,
+          33420,
+          34,
+          1
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          34,
+          1
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          34,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          48,
+          1
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          0,
+          769947,
+          48,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          64,
+          1
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/46c68c3e-1479-4239-b252-aa544e868099": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/d074d94f-4010-4385-bbd4-4ed3cc40f7d1": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/85e9a4ce-31b6-4713-a058-08d20b82248e": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/84b598c7-4672-464e-b21e-d0e97b625283": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/67e5d7cd-70d5-46e8-9907-28eca4fc52a0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/5639b153-3bc0-4653-b92e-f05462f2a62e": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/a4d2ea32-1daa-488d-9e68-efa6e2c359e6": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0366eb68-7399-439f-a779-b96786fcac4d": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b937a528-8ebd-45c2-83f5-dcb899211743": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/9e1c2558-0042-4042-8a34-2eea8a2c0a9b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b495cf91-082e-4cd9-894b-ae3db7b17d4b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/ee2d067c-6610-44d8-bfa5-c70c9e1134e9": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/682487f6-9d06-482a-b7bf-4421ef360640": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0b171d14-156f-4760-8ea7-d7f1b1801d38": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/ecc6d09d-35c4-44c4-9349-df7cc9776000": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3ca4c05e-f6ab-436e-8407-8e9fce6618f4": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/f40104de-de3a-4801-909a-7571eb66b7bc": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/bb400476-2d82-4dfc-89dd-15ad917c4695": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/1cb60bb9-8b25-45dd-b4de-1173de3f4afb": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/e2d7a676-847a-4fce-a8e9-270cd49e3734": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/e96c1156-3622-48b6-b210-4c88b849fd5a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3063e2b4-cc5b-4f1c-bb62-9dfcc80d9c96": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 43,
+      "tls": 43,
+      "ttfb": 361,
+      "paint": 720,
+      "ready": 5411,
+      "interactive": 5899,
+      "bytes": 6395799,
+      "requests": 22,
+      "sw": false,
+      "marks": {
+        "shell-visible": 720,
+        "bootstrap-ready": 824,
+        "critical-download-ready": 3609,
+        "renderer-ready": 3684,
+        "critical-decode-ready": 3841,
+        "first-frame-submitted": 4194,
+        "scene-ready": 5411,
+        "transition-finished": 5899,
+        "interactive-ready": 5899,
+        "backend": 5899
+      },
+      "long": [
+        78,
+        343
+      ],
+      "assets": [
+        [
+          "/assets/index-BpPbhWO-.js",
+          120281,
+          404336,
+          366,
+          437
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          366,
+          314
+        ],
+        [
+          "/horizon.webp",
+          33720,
+          33420,
+          681,
+          366
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          682,
+          388
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          682,
+          366
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          833,
+          452
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          220270,
+          769947,
+          835,
+          450
+        ],
+        [
+          "/media/7ef7e14f6c0b6f10/moon.hdr",
+          1474289,
+          1723744,
+          848,
+          1845
+        ],
+        [
+          "/media/5a4fcf4f7c49eb52/intro/alps.glb",
+          1359117,
+          1627832,
+          848,
+          864
+        ],
+        [
+          "/media/ba5dca27c6a9b0da/stars.webp",
+          758508,
+          758208,
+          848,
+          1311
+        ],
+        [
+          "/media/514ceaadf5df058f/gifts.glb",
+          262705,
+          787528,
+          848,
+          1580
+        ],
+        [
+          "/media/1e1935004033ed42/spruce.webp",
+          556270,
+          555970,
+          849,
+          1063
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          1288,
+          1
+        ],
+        [
+          "/media/0d0845dcfab6dba6/elevations.png",
+          373646,
+          373346,
+          1716,
+          1078
+        ],
+        [
+          "/media/55ae8f6a4c820a49/detail/bough-lite.glb",
+          217960,
+          325992,
+          1915,
+          933
+        ],
+        [
+          "/media/1e22291d78cc1948/intro/folds.bin",
+          310192,
+          312016,
+          2162,
+          778
+        ],
+        [
+          "/media/0afab2511047168b/shore.png",
+          237686,
+          237386,
+          2431,
+          565
+        ],
+        [
+          "/media/86e1936cbd07f768/night.webp",
+          153642,
+          153342,
+          2700,
+          398
+        ],
+        [
+          "/media/687274ea7f81613c/powder.webp",
+          134800,
+          134500,
+          2796,
+          408
+        ],
+        [
+          "/media/1510f632c17de1ba/bark.webp",
+          134578,
+          134278,
+          2850,
+          402
+        ],
+        [
+          "/media/6e3a14aff24f66b1/water.webp",
+          2512,
+          2212,
+          2942,
+          666
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/53f1e77c-6510-419c-9efa-46da6bd60d36": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/f5eb13ce-e1c1-4346-bf4b-e1c2d86e30a1": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/819a2d69-b80a-4d14-9a33-823efbb5c32a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/50dd0c4d-e38d-47f3-84dd-97c51a39cbba": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/a9b6ce86-8466-4ffc-a6f3-a12e65336e3a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/9ab07890-bb34-4aeb-8347-ee44d327084b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/6940ecc0-77cf-42ee-b01b-1f40836880c0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/98c659cc-80a0-4edc-81ad-bf0ba7324759": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/efdd81ef-03a3-45ab-ae63-376c361575d0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/07a4f7f3-9cbf-420f-966b-c71553909e6d": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/423881b6-aeb5-46a4-90ab-4fcca2fee992": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 2,
+      "paint": 40,
+      "ready": 1766,
+      "interactive": 1857,
+      "bytes": 0,
+      "requests": 9,
+      "sw": true,
+      "marks": {
+        "shell-visible": 40,
+        "bootstrap-ready": 47,
+        "critical-download-ready": 86,
+        "renderer-ready": 121,
+        "critical-decode-ready": 243,
+        "first-frame-submitted": 550,
+        "scene-ready": 1766,
+        "transition-finished": 1857,
+        "interactive-ready": 1857,
+        "backend": 1857
+      },
+      "long": [
+        299
+      ],
+      "assets": [
+        [
+          "/assets/index-BpPbhWO-.js",
+          0,
+          404336,
+          33,
+          1
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          33,
+          1
+        ],
+        [
+          "/horizon.webp",
+          0,
+          33420,
+          35,
+          1
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          35,
+          0
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          35,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          48,
+          0
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          0,
+          769947,
+          48,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          60,
+          1
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/53f1e77c-6510-419c-9efa-46da6bd60d36": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/f5eb13ce-e1c1-4346-bf4b-e1c2d86e30a1": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/819a2d69-b80a-4d14-9a33-823efbb5c32a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/50dd0c4d-e38d-47f3-84dd-97c51a39cbba": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/a9b6ce86-8466-4ffc-a6f3-a12e65336e3a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/9ab07890-bb34-4aeb-8347-ee44d327084b": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/6940ecc0-77cf-42ee-b01b-1f40836880c0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/98c659cc-80a0-4edc-81ad-bf0ba7324759": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/efdd81ef-03a3-45ab-ae63-376c361575d0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/07a4f7f3-9cbf-420f-966b-c71553909e6d": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/423881b6-aeb5-46a4-90ab-4fcca2fee992": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/405d6e66-e18d-4015-9b9a-47a47855f08f": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/384f29ee-469b-40af-88f6-81632f1fbfad": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/2924772c-c475-49fa-8c13-eb8e8ab6a96f": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/7e91bbe0-2776-4e1c-bd3c-a533d7990112": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/50a830bc-046c-49a8-9496-26c4e3fb60d0": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/81d3e941-13cb-4fa5-aa0b-6bd72dfd108f": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/aa5b02a5-edf3-4835-8d36-55384f1b1e78": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/f09de12e-71fc-4901-98aa-b67b807f8896": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/9f1f1cf9-627b-4507-8d1e-a12038b514b2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/59f648e6-7838-46a4-bb26-ebef00c18724": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/2c78a09c-a39a-48c8-8ac0-94765d2f73fd": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "cold",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "h2",
+      "dns": 0,
+      "tcp": 51,
+      "tls": 51,
+      "ttfb": 98,
+      "paint": 440,
+      "ready": 8130,
+      "interactive": 8612,
+      "bytes": 6395799,
+      "requests": 22,
+      "sw": false,
+      "marks": {
+        "shell-visible": 440,
+        "bootstrap-ready": 448,
+        "critical-download-ready": 6308,
+        "renderer-ready": 6385,
+        "critical-decode-ready": 6544,
+        "first-frame-submitted": 6896,
+        "scene-ready": 8130,
+        "transition-finished": 8612,
+        "interactive-ready": 8612,
+        "backend": 8612
+      },
+      "long": [
+        78,
+        342
+      ],
+      "assets": [
+        [
+          "/assets/index-BpPbhWO-.js",
+          120281,
+          404336,
+          108,
+          297
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          5667,
+          16867,
+          108,
+          298
+        ],
+        [
+          "/horizon.webp",
+          33720,
+          33420,
+          409,
+          130
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          22208,
+          21908,
+          410,
+          191
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          14636,
+          14336,
+          410,
+          191
+        ],
+        [
+          "/star.svg",
+          523,
+          290,
+          457,
+          144
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          220270,
+          769947,
+          460,
+          482
+        ],
+        [
+          "/media/7ef7e14f6c0b6f10/moon.hdr",
+          1474289,
+          1723744,
+          472,
+          4994
+        ],
+        [
+          "/media/5a4fcf4f7c49eb52/intro/alps.glb",
+          1359117,
+          1627832,
+          472,
+          5320
+        ],
+        [
+          "/media/514ceaadf5df058f/gifts.glb",
+          262705,
+          787528,
+          472,
+          4330
+        ],
+        [
+          "/media/1e1935004033ed42/spruce.webp",
+          556270,
+          555970,
+          472,
+          4995
+        ],
+        [
+          "/media/ba5dca27c6a9b0da/stars.webp",
+          758508,
+          758208,
+          472,
+          5387
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          606,
+          0
+        ],
+        [
+          "/media/0d0845dcfab6dba6/elevations.png",
+          373646,
+          373346,
+          5477,
+          485
+        ],
+        [
+          "/media/55ae8f6a4c820a49/detail/bough-lite.glb",
+          217960,
+          325992,
+          5797,
+          277
+        ],
+        [
+          "/media/1e22291d78cc1948/intro/folds.bin",
+          310192,
+          312016,
+          5863,
+          301
+        ],
+        [
+          "/media/0afab2511047168b/shore.png",
+          237686,
+          237386,
+          5964,
+          228
+        ],
+        [
+          "/media/687274ea7f81613c/powder.webp",
+          134800,
+          134500,
+          5965,
+          297
+        ],
+        [
+          "/media/86e1936cbd07f768/night.webp",
+          153642,
+          153342,
+          5965,
+          304
+        ],
+        [
+          "/media/1510f632c17de1ba/bark.webp",
+          134578,
+          134278,
+          6076,
+          228
+        ],
+        [
+          "/media/6e3a14aff24f66b1/water.webp",
+          2512,
+          2212,
+          6166,
+          139
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/8a10481f-c602-4459-8665-25fadd802a34": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/343ebda8-39bb-46d4-b716-59671c4d4ea2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/7669dc6c-6d91-4e89-af39-1b88e0e31557": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/247b69d5-0809-41a7-b586-1bb28a746423": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/78694752-7862-44c2-813d-a2e72ae56ba7": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/2b063849-5a47-4350-839e-256ca94e7fd2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3a08e820-5ce7-4066-86ec-018a724ef4d3": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/80f5bf31-3007-4b98-ac21-e43c9604db32": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/4df883d0-0f1d-41f7-83ac-20341cb65104": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/027d7e8f-15ea-44b3-8687-ef4194761224": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3116514d-dcbe-496f-8b18-c8ddcc66a737": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "cache": "warm",
+      "backend": "webgpu",
+      "res": [
+        390,
+        844
+      ],
+      "quality": "1",
+      "proto": "",
+      "dns": 0,
+      "tcp": 0,
+      "tls": 0,
+      "ttfb": 2,
+      "paint": 40,
+      "ready": 1831,
+      "interactive": 1922,
+      "bytes": 0,
+      "requests": 9,
+      "sw": true,
+      "marks": {
+        "shell-visible": 40,
+        "bootstrap-ready": 45,
+        "critical-download-ready": 86,
+        "renderer-ready": 123,
+        "critical-decode-ready": 261,
+        "first-frame-submitted": 609,
+        "scene-ready": 1831,
+        "transition-finished": 1922,
+        "interactive-ready": 1922,
+        "backend": 1922
+      },
+      "long": [
+        59,
+        338
+      ],
+      "assets": [
+        [
+          "/assets/index-BpPbhWO-.js",
+          0,
+          404336,
+          31,
+          1
+        ],
+        [
+          "/assets/index-CQ-dI_Go.css",
+          0,
+          16867,
+          32,
+          1
+        ],
+        [
+          "/horizon.webp",
+          0,
+          33420,
+          33,
+          1
+        ],
+        [
+          "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+          0,
+          21908,
+          33,
+          1
+        ],
+        [
+          "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2",
+          0,
+          14336,
+          33,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          46,
+          1
+        ],
+        [
+          "/assets/world-C_YUnNFL.js",
+          0,
+          769947,
+          47,
+          1
+        ],
+        [
+          "/star.svg",
+          0,
+          290,
+          61,
+          1
+        ]
+      ],
+      "headers": {
+        "/": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-CQ-dI_Go.css": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/index-BpPbhWO-.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/horizon.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/star.svg": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/assets/manrope-latin-500-normal-oWi-1Cqs.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/assets/world-C_YUnNFL.js": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e1935004033ed42/spruce.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/514ceaadf5df058f/gifts.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/ba5dca27c6a9b0da/stars.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/7ef7e14f6c0b6f10/moon.hdr": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/5a4fcf4f7c49eb52/intro/alps.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0d0845dcfab6dba6/elevations.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/55ae8f6a4c820a49/detail/bough-lite.glb": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/1e22291d78cc1948/intro/folds.bin": [
+          "HIT",
+          "gzip",
+          "max-age=600"
+        ],
+        "/media/0afab2511047168b/shore.png": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/687274ea7f81613c/powder.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/86e1936cbd07f768/night.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/1510f632c17de1ba/bark.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "/media/6e3a14aff24f66b1/water.webp": [
+          "HIT",
+          "",
+          "max-age=600"
+        ],
+        "https://merrychristmas.cc.cd/8a10481f-c602-4459-8665-25fadd802a34": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/343ebda8-39bb-46d4-b716-59671c4d4ea2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/7669dc6c-6d91-4e89-af39-1b88e0e31557": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/247b69d5-0809-41a7-b586-1bb28a746423": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/78694752-7862-44c2-813d-a2e72ae56ba7": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/2b063849-5a47-4350-839e-256ca94e7fd2": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3a08e820-5ce7-4066-86ec-018a724ef4d3": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/80f5bf31-3007-4b98-ac21-e43c9604db32": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/4df883d0-0f1d-41f7-83ac-20341cb65104": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/027d7e8f-15ea-44b3-8687-ef4194761224": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/3116514d-dcbe-496f-8b18-c8ddcc66a737": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/175707d0-2ca0-4251-a81f-f83d470bef03": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/7c70438b-a48a-4bb8-9874-0400b4fc0e52": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/218affee-ade5-44ba-900a-3d449133ba27": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/7b1e0baa-0cc8-468a-8c44-0db892e4c100": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/91bc58e2-651c-4108-9672-57a6049b7dc4": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/8450a28b-4fa5-432a-8ea7-f2631f8d212a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/0ad38ca1-bd8a-4fa5-957d-bf98a8572efc": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/2d93b7ed-6911-4259-a7ec-d890ea818691": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/b7c3792a-62b5-4218-b00d-4e85c6532c13": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/f9158430-4791-42e4-b37d-ac2454c5240a": [
+          "",
+          "",
+          ""
+        ],
+        "https://merrychristmas.cc.cd/16a33c8f-9690-4002-a386-e5cec12c0d42": [
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+path,bytes,sha256,mime,format,phase,requestedAt,cache,estimatedRGBA8,source,visibility
+_headers,350,30c64733eb3a70d6388fff377314b40a2b3010678408a3a404bf8fdf33f5ba51,,,optional,,,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-300-normal-BuXLI6C0.woff,29960,7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77,,.woff,shell,,,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2,21908,8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7,font/woff2,.woff2,shell,2026-12-17T17:03:49.922Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff,32888,337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1,,.woff,shell,,,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2,23660,e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2,font/woff2,.woff2,shell,2026-12-17T17:03:50.020Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/index-CQ-dI_Go.css,16867,429c1754093c564072e944fdb1dcac417e2e67c7e5b3b0094fe643ba4e833df0,text/css; charset=utf-8,.css,shell,2026-12-17T17:03:49.606Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/index-DhdTV_jL.js,403851,a97801560abc44fc5c9138a63447cad07e1de49cadc679f83c5f55688bf1edf1,application/javascript; charset=utf-8,.js,shell,2026-12-17T17:03:49.606Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/manrope-latin-500-normal-D1DvzhCK.woff,18436,1232e308e6a045f93ec4f6226e1591caf5a0283e120b573e6c1c6b0b2a859752,,.woff,shell,,,,THIRD_PARTY_NOTICES.md,public
+assets/manrope-latin-500-normal-oWi-1Cqs.woff2,14336,cd98ce1a554099df550ee3dc19f2919b405c3257c378b9787fd8fd99829f2ab5,font/woff2,.woff2,shell,2026-12-17T17:03:49.922Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/world-C9Fy5-rv.js,769947,721bc3fc8524372993d083c6b6cb81143a2c474e28658645146a488f9b28130c,application/javascript; charset=utf-8,.js,shell,2026-12-17T17:03:50.019Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+christmas-list.mp3,8053122,f1e90c79bac7b3b91b6a5be040bc3f5c20f022d3c3edff300a74d182be8e0631,audio/mpeg,.mp3,optional,,,,licenses/Soundtrack.txt,public
+cover.jpg,194109,b12fc3164e289aa0d7c3e8b199ca4a1a3de4e447139b473cbd97f758a2e2da2c,image/jpeg,.jpg,optional,,,3024000,THIRD_PARTY_NOTICES.md,public
+horizon.webp,33420,bb31ee1874aca211de4d3069cb85847fdb448fe013f85f2bf5c18aa20f18b02f,image/webp,.webp,shell,2026-12-17T17:03:49.607Z,max-age=600,8294400,THIRD_PARTY_NOTICES.md,public
+index.html,5288,c3245af46c585ed758f27b24f2cfc9ff81576e2bd2b9411ef4303e3e55b1699d,text/html; charset=utf-8,.html,shell,2026-12-17T17:03:49.180Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+licenses/Copernicus-DEM-Notice.txt,1076,c294d5c6451ff242cfe35f0638d8f691bca2f2e2c9bd2299911416fd1e6e07a0,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Copernicus-WorldDEM-30-License.pdf,113786,9cd37d37ea654bbcaf0a2e059e6a3a5b5f76072824d8dd860ccf274ada8951bd,application/pdf,.pdf,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Cormorant.txt,4504,732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Manrope.txt,4386,638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/meshoptimizer.txt,1079,f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Soundtrack.txt,373,92b4dee19fa1d30062ea98bb031957251f7a76652b2c48c4455733f62af8fd14,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+licenses/three.txt,1081,8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc,text/plain,.txt,optional,,,,THIRD_PARTY_NOTICES.md,public
+manifest.json,10258,ebdbf56b8a18d98d0ed23371f89ce81b85e34b784fc8ce3f4e947b711ece9544,application/json,.json,optional,,,,THIRD_PARTY_NOTICES.md,public
+shore.png,237386,0afab2511047168b982ed05a66266e3cc62128c3351e78f6e464b84cc3255103,image/png,.png,normal + light,2026-12-17T17:03:50.846Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+elevations.png,373346,0d0845dcfab6dba6d22a0b59bbc07888c4e8c70f4e8cc7acde97c05f75d1b7ae,image/png,.png,normal + light,2026-12-17T17:03:50.720Z,max-age=600,1179648,THIRD_PARTY_NOTICES.md,public
+alpine-ranges-high.glb,5496756,1245576b955cecf62de061700ce04880c79e8b639a5ee137efd3d93fa156543e,,.glb,optional,,,,Copernicus DEM; CC0 maps,public
+bark.webp,134278,1510f632c17de1bac53131991a71edd578457b4a3ae00d946a47792817c1f2c8,image/webp,.webp,normal,2026-12-17T17:03:51.181Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
+spruce.webp,555970,1e1935004033ed424555cb916d7ba97cf304f453ab1f85608d80eba92c702555,image/webp,.webp,normal,2026-12-17T17:03:50.044Z,max-age=600,9437184,THIRD_PARTY_NOTICES.md,public
+intro/folds.bin,312016,1e22291d78cc19481017c696ad200b18e066f03dee79c429c6c0fb01a30eda7f,application/octet-stream,.bin,normal + light,2026-12-17T17:03:50.839Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+intro/moon128.hdr,27910,2a3a5a94654414b2ed0cf2e60f9792090cb42e5cdaa9f61fe14c22e323c986b9,,.hdr,light,,,,THIRD_PARTY_NOTICES.md,public
+alpine-ranges-low.glb,3699052,2cb714ca915d8bfa2d71ea169218112a26beb457cb774a8da6e67e356d4c5c03,,.glb,optional,,,,Copernicus DEM; CC0 maps,public
+detail/grain.webp,407694,3a6fbbb01d6704a95d98d74ac21cf42c2193e002914d2b96f884e881efbf613b,image/webp,.webp,optional,,,4194304,THIRD_PARTY_NOTICES.md,public
+detail/paper.webp,2602260,434a476f0d15a04eb42bc39f4f6a745ef464cc4a1026fe69cf079eef6f8cb8f0,image/webp,.webp,optional,,,16777216,THIRD_PARTY_NOTICES.md,public
+detail/ribbon.bin,1613742,4bad0d698620ddc901877a4b8b5a189ffdfabf4656bcdb47584aac37e7828abb,application/octet-stream,.bin,optional,,,,THIRD_PARTY_NOTICES.md,public
+gifts.glb,787528,514ceaadf5df058fa0c6d81f8712cddac8555621c6a1b09f7302f306bccfbee9,model/gltf-binary,.glb,normal + light,2026-12-17T17:03:50.044Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+detail/bough-lite.glb,325992,55ae8f6a4c820a4905e1010e41d347ec6da387ef6a0c09239326576d2ede198e,model/gltf-binary,.glb,normal + light,2026-12-17T17:03:50.726Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+intro/alps.glb,1627832,5a4fcf4f7c49eb52db9cbf041a29297644dae9fc97de512fa2030b026bd10bb3,model/gltf-binary,.glb,normal,2026-12-17T17:03:50.044Z,max-age=600,,Copernicus DEM; CC0 maps,public
+intro/powder.webp,24380,63955b74681aa070be9f611655f438cf389726329ad276df21c327c60ee2fc8c,image/webp,.webp,light,,,262144,THIRD_PARTY_NOTICES.md,public
+powder.webp,134500,687274ea7f81613c359b3b8d73d11cf9b0b9c41cb631be540e3d3965e9dde480,image/webp,.webp,normal,2026-12-17T17:03:51.162Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
+water.webp,2212,6e3a14aff24f66b16514b1335f0f4f216f3e1660a58ce79a57450dbd46505166,image/webp,.webp,normal + light,2026-12-17T17:03:51.403Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
+moon.hdr,1723744,7ef7e14f6c0b6f1065ddd31b0abc0aaa719df9f5b858912108a4c0c6ec219dc8,application/octet-stream,.hdr,normal,2026-12-17T17:03:50.044Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+night.webp,153342,86e1936cbd07f768bb22a14be5994f1b5bdecd2e1f77798bb9eef950abc5ff71,image/webp,.webp,normal,2026-12-17T17:03:51.061Z,max-age=600,16777216,THIRD_PARTY_NOTICES.md,public
+intro/bark.webp,10048,8a3629621111c6c2698f4086d6587578c5a2a541780c38af6f0a0460873acd0b,image/webp,.webp,light,,,147456,THIRD_PARTY_NOTICES.md,public
+detail/silk.webp,1487418,8c6a876f7132e1d4cf0bc043cae5effd95d0c1161ef4810bada0bdfdbbfde07a,image/webp,.webp,optional,,,16777216,THIRD_PARTY_NOTICES.md,public
+detail/bough.glb,881180,ab57837bb485013b302f898e5389ac1bdd0458dc03020e7915e39381da20f211,,.glb,optional,,,,THIRD_PARTY_NOTICES.md,public
+intro/spruce.webp,131494,ac7c54f7e08696604e815430ceb74922d13f3c2feca5ab826710b37acd556889,image/webp,.webp,light,,,1638400,THIRD_PARTY_NOTICES.md,public
+detail/pine.webp,347332,ad1a353bf429a2b4e93b3f4cdf7e8be08bd5a9272f774e2ade6ae48009764011,image/webp,.webp,optional,,,4194304,THIRD_PARTY_NOTICES.md,public
+stars.webp,758208,ba5dca27c6a9b0da5fd9d9cec4a0da135b8955c4960a9d83f1e1216f8a9e29c7,image/webp,.webp,normal,2026-12-17T17:03:50.044Z,max-age=600,33554432,THIRD_PARTY_NOTICES.md,public
+intro/night.webp,17664,bce4d106d7f885ab48d9d1a8ec7e8e274351031eab0b99450de2b153cd8a62f2,image/webp,.webp,light,,,2359296,THIRD_PARTY_NOTICES.md,public
+intro/stars.webp,39700,c6f6d1d5a7be70b9423d958a8a3e1848eb42ebf62f82b0c9bb7ee92dc7c78a6d,image/webp,.webp,light,,,4718592,THIRD_PARTY_NOTICES.md,public
+detail/pine-height.webp,137370,d2882f74aa96b057fcf1275ce0ce63d75ed8c814a426f3f387ac14785b2b2350,image/webp,.webp,optional,,,4194304,THIRD_PARTY_NOTICES.md,public
+detail/pine-normal.webp,2314804,dbcb4df2a62115a94a5dc8412a4f363b83718c92924756d70bbab39dfdd61481,image/webp,.webp,optional,,,16777216,THIRD_PARTY_NOTICES.md,public
+intro/pass.glb,676712,e28baea52326fc18773fd0fd6f1cc35d90acdd53f6b765a776abfffa9f6458f4,,.glb,light,,,,Copernicus DEM; CC0 maps,public
+envelope.glb,364208,e5007fa0445d66cd8ebb912e5ba15dff17db20c1a62bfbc299beb4a3a1856331,,.glb,optional,,,,THIRD_PARTY_NOTICES.md,public
+detail/threads.webp,487008,f93885016891749023889c76ea87013785d8abf82f187a0df9c227324571b96c,image/webp,.webp,optional,,,4194304,THIRD_PARTY_NOTICES.md,public
+reflection.webp,62378,1b4ec08e12d03aaa519c30c0b75687384609727f16a09118d13f42f027968d0f,image/webp,.webp,optional,,,2097152,THIRD_PARTY_NOTICES.md,public
+star.svg,290,9eea68053dfa2192e126ed23f57ab82a4be23954309cdeaace71e76946fc1fa8,image/svg+xml,.svg,shell,2026-12-17T17:03:50.018Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+still.jpg,219742,4c1d88bdbdc1174dc8ece2751e6ca24999ba43554e278dbffa0b0a4727a0ef67,image/jpeg,.jpg,optional,,,4665600,THIRD_PARTY_NOTICES.md,public
+sw.js,3294,c936b5be40251d2c9570c4cf6bb5e963774cd7a3a8ca18ec221bfdc778e371df,application/javascript; charset=utf-8,.js,optional,2026-12-17T17:03:50.021Z,max-age=600,,THIRD_PARTY_NOTICES.md,public

@@ -1,0 +1,46 @@
+path,bytes,sha256,mime,format,phase,requestedAt,cache,estimatedRGBA8,source,visibility
+alpine-ranges-high.glb,5496756,1245576b955cecf62de061700ce04880c79e8b639a5ee137efd3d93fa156543e,model/gltf-binary,.glb,observed,2026-12-17T16:33:25.095Z,max-age=600,,Copernicus DEM; CC0 maps,public
+alpine-ranges-low.glb,3699052,2cb714ca915d8bfa2d71ea169218112a26beb457cb774a8da6e67e356d4c5c03,,.glb,not observed,,,,Copernicus DEM; CC0 maps,public
+assets/cormorant-garamond-latin-300-normal-BuXLI6C0.woff,29960,7e0ceef064d516c531f4634b93ccd035bfefec833f7c03c500c284f12c777d77,,.woff,not observed,,,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2,21908,8973d65ce70fb03cee5788acbcc36bc9e74bda2227bbef99f26c826514cc79f7,font/woff2,.woff2,observed,2026-12-17T16:33:22.218Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff,32888,337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1,,.woff,not observed,,,,THIRD_PARTY_NOTICES.md,public
+assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2,23660,e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2,font/woff2,.woff2,observed,2026-12-17T16:33:22.502Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/index-CQ-dI_Go.css,16867,429c1754093c564072e944fdb1dcac417e2e67c7e5b3b0094fe643ba4e833df0,text/css; charset=utf-8,.css,observed,2026-12-17T16:33:21.868Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/index-D6-LvDSA.js,385496,b33f3fe7eb7ceebe5780c5fef2f8ae05b7365acfff5ca5f5e587b42fe19f191a,application/javascript,.js,not observed,,,,THIRD_PARTY_NOTICES.md,public
+assets/manrope-latin-500-normal-D1DvzhCK.woff,18436,1232e308e6a045f93ec4f6226e1591caf5a0283e120b573e6c1c6b0b2a859752,,.woff,not observed,,,,THIRD_PARTY_NOTICES.md,public
+assets/manrope-latin-500-normal-oWi-1Cqs.woff2,14336,cd98ce1a554099df550ee3dc19f2919b405c3257c378b9787fd8fd99829f2ab5,font/woff2,.woff2,observed,2026-12-17T16:33:22.502Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+assets/world-JlPuKbHh.js,768313,f09aa8b1feaadc0684b772894bc9b079ae65cebd3fa0835143fd26ecfa3132ca,application/javascript,.js,not observed,,,,THIRD_PARTY_NOTICES.md,public
+bark.webp,134278,1510f632c17de1bac53131991a71edd578457b4a3ae00d946a47792817c1f2c8,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
+christmas-list.mp3,8053122,f1e90c79bac7b3b91b6a5be040bc3f5c20f022d3c3edff300a74d182be8e0631,audio/mpeg,.mp3,not observed,,,,licenses/Soundtrack.txt,public
+cover.jpg,194109,b12fc3164e289aa0d7c3e8b199ca4a1a3de4e447139b473cbd97f758a2e2da2c,image/jpeg,.jpg,not observed,,,3024000,THIRD_PARTY_NOTICES.md,public
+detail/bough-lite.glb,325992,55ae8f6a4c820a4905e1010e41d347ec6da387ef6a0c09239326576d2ede198e,model/gltf-binary,.glb,observed,2026-12-17T16:33:26.919Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+detail/bough.glb,881180,ab57837bb485013b302f898e5389ac1bdd0458dc03020e7915e39381da20f211,,.glb,not observed,,,,THIRD_PARTY_NOTICES.md,public
+detail/grain.webp,407694,3a6fbbb01d6704a95d98d74ac21cf42c2193e002914d2b96f884e881efbf613b,image/webp,.webp,observed,2026-12-17T16:33:28.697Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+detail/paper.webp,2602260,434a476f0d15a04eb42bc39f4f6a745ef464cc4a1026fe69cf079eef6f8cb8f0,image/webp,.webp,observed,2026-12-17T16:33:28.697Z,max-age=600,16777216,THIRD_PARTY_NOTICES.md,public
+detail/pine-height.webp,137370,d2882f74aa96b057fcf1275ce0ce63d75ed8c814a426f3f387ac14785b2b2350,image/webp,.webp,observed,2026-12-17T16:33:28.741Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+detail/pine-normal.webp,2314804,dbcb4df2a62115a94a5dc8412a4f363b83718c92924756d70bbab39dfdd61481,image/webp,.webp,observed,2026-12-17T16:33:28.741Z,max-age=600,16777216,THIRD_PARTY_NOTICES.md,public
+detail/pine.webp,347332,ad1a353bf429a2b4e93b3f4cdf7e8be08bd5a9272f774e2ade6ae48009764011,image/webp,.webp,observed,2026-12-17T16:33:28.741Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+detail/ribbon.bin,1613742,4bad0d698620ddc901877a4b8b5a189ffdfabf4656bcdb47584aac37e7828abb,application/octet-stream,.bin,observed,2026-12-17T16:33:27.344Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+detail/silk.webp,1487418,8c6a876f7132e1d4cf0bc043cae5effd95d0c1161ef4810bada0bdfdbbfde07a,image/webp,.webp,observed,2026-12-17T16:33:27.344Z,max-age=600,16777216,THIRD_PARTY_NOTICES.md,public
+detail/threads.webp,487008,f93885016891749023889c76ea87013785d8abf82f187a0df9c227324571b96c,image/webp,.webp,observed,2026-12-17T16:33:27.344Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+elevations.png,373346,0d0845dcfab6dba6d22a0b59bbc07888c4e8c70f4e8cc7acde97c05f75d1b7ae,image/png,.png,observed,2026-12-17T16:33:23.251Z,max-age=600,1179648,THIRD_PARTY_NOTICES.md,public
+envelope.glb,364208,e5007fa0445d66cd8ebb912e5ba15dff17db20c1a62bfbc299beb4a3a1856331,,.glb,not observed,,,,THIRD_PARTY_NOTICES.md,public
+gifts.glb,787528,514ceaadf5df058fa0c6d81f8712cddac8555621c6a1b09f7302f306bccfbee9,model/gltf-binary,.glb,observed,2026-12-17T16:33:27.343Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+index.html,1768,e03e23448163de4abf36ba73b150c061a1d4ff123d8f6c533e1aa3671542eb2a,text/html; charset=utf-8,.html,observed,2026-12-17T16:33:21.184Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+licenses/Copernicus-DEM-Notice.txt,1087,724403a9107f5ee0b8b079cbbb8836c704512cac29d64cb3b2f144137a444529,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Copernicus-WorldDEM-30-License.pdf,113786,9cd37d37ea654bbcaf0a2e059e6a3a5b5f76072824d8dd860ccf274ada8951bd,application/pdf,.pdf,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Cormorant.txt,4597,d62dec50aacf341ca79b40f1b4142b3d21321c3b12217e7f63c21e0ee11422bf,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Manrope.txt,4479,206d1ed3dcbba4de31869b7349e07751b72cae7e2c4739f02982d705dcf1a1f3,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/meshoptimizer.txt,1100,2c420c79ff65dea863ce1990a173ebd1e6e5778116d498e54738ae5002799509,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/Soundtrack.txt,377,bc351e1344b2561871126933239730c625db0e79854073e5031edf5415ea44ff,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+licenses/three.txt,1102,5d5dad8147523d59bc15cca838ae0bdaae7075230ec49132c551a1d18e7b3412,text/plain,.txt,not observed,,,,THIRD_PARTY_NOTICES.md,public
+moon.hdr,1723744,7ef7e14f6c0b6f1065ddd31b0abc0aaa719df9f5b858912108a4c0c6ec219dc8,application/octet-stream,.hdr,observed,2026-12-17T16:33:23.251Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+night.webp,153342,86e1936cbd07f768bb22a14be5994f1b5bdecd2e1f77798bb9eef950abc5ff71,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,16777216,THIRD_PARTY_NOTICES.md,public
+powder.webp,134500,687274ea7f81613c359b3b8d73d11cf9b0b9c41cb631be540e3d3965e9dde480,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
+reflection.webp,62378,1b4ec08e12d03aaa519c30c0b75687384609727f16a09118d13f42f027968d0f,image/webp,.webp,not observed,,,2097152,THIRD_PARTY_NOTICES.md,public
+shore.png,237386,0afab2511047168b982ed05a66266e3cc62128c3351e78f6e464b84cc3255103,image/png,.png,observed,2026-12-17T16:33:23.251Z,max-age=600,4194304,THIRD_PARTY_NOTICES.md,public
+spruce.webp,555970,1e1935004033ed424555cb916d7ba97cf304f453ab1f85608d80eba92c702555,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,9437184,THIRD_PARTY_NOTICES.md,public
+star.svg,293,f7fc65f4c75ac5969cfa40ba660691d252122736798a3c1e6793185bc3e97692,image/svg+xml,.svg,observed,2026-12-17T16:33:22.501Z,max-age=600,,THIRD_PARTY_NOTICES.md,public
+stars.webp,758208,ba5dca27c6a9b0da5fd9d9cec4a0da135b8955c4960a9d83f1e1216f8a9e29c7,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,33554432,THIRD_PARTY_NOTICES.md,public
+still.jpg,219742,4c1d88bdbdc1174dc8ece2751e6ca24999ba43554e278dbffa0b0a4727a0ef67,image/jpeg,.jpg,not observed,,,4665600,THIRD_PARTY_NOTICES.md,public
+water.webp,2212,6e3a14aff24f66b16514b1335f0f4f216f3e1660a58ce79a57450dbd46505166,image/webp,.webp,observed,2026-12-17T16:33:23.251Z,max-age=600,1048576,THIRD_PARTY_NOTICES.md,public
