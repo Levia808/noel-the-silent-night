@@ -39,7 +39,7 @@ Each MP4 is a real browser recording of the staging fixture, including the share
 ## Build and test results
 
 - `npm run check`, `npm run lint`, and `npm test` passed. The test suite reported 19 passing tests.
-- `npm run atelier` and `npm run build` passed. Build `eaa51b11037630af` reports 7,126,354 bytes for the standard profile and 2,966,388 bytes for the low-data profile. The four edition modules are lazy chunks, separate from the initial renderer chunk.
+- `npm run atelier` and `npm run build` passed. Reproducible release build `99a31a483b0e75f7` reports 7,126,354 bytes for the standard profile and 2,966,388 bytes for the low-data profile. The four edition modules are lazy chunks, separate from the initial renderer chunk.
 - `node tests/openings.mjs` passed in desktop WebGPU and mobile-sized WebGL 2 modes. `STRESS=3 node tests/openings.mjs` passed after restricting the discovered-edition assertion to the full-coverage run.
 - `node tests/production.mjs --owner-check` passed after the owner signed in. The first attempt did not count the Pages relay's reveal request and stopped at its test assertion. The test now counts both the Pages relay and Worker endpoints. No production business-flow defect was found.
 - `node tests/secret-browser.mjs` passed for all four selected editions in isolated staging, including the full reveal and reading flow. The WebGL 2 mobile-sized Universe run also passed.
