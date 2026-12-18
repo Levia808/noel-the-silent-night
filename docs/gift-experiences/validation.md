@@ -17,6 +17,8 @@ For each experience, browser automation redeemed an isolated staging fixture, wa
 
 The standard gift-world browser pass exercised all four editions in desktop WebGPU and checked the discovered-edition picker. A three-round visit stress pass ended with stable geometry count after the first visits and no page errors. The mobile viewport test used WebGL 2 emulation in desktop Chrome. It does not establish performance on a physical phone.
 
+After publication, the same ordinary-gift browser pass also succeeded on both `https://merrychristmas.cc.cd/` and the Cloudflare Pages mirror. Both reported WebGPU, loaded the four edition chunks on demand, and finished with no page errors. The Pages mirror's manifest exactly matches the GitHub Pages manifest for build `99a31a483b0e75f7` and all 62 assets. The mirror health endpoint returned 200, its visitor preflight returned 204 for the official site's exact origin, and an unauthenticated visitor request returned 401 with `private, no-store`. The direct production Worker health endpoint returned 200. DNS was unchanged.
+
 ## Evidence
 
 Each MP4 is a real browser recording of the staging fixture, including the shared prologue, its selected opening, and the reading view. The original higher-resolution WebM recordings remain in the ignored `.work/private/video-*` folders. These compact copies are 960×540, 20 fps, without audio. Still images are sampled from the same runs.
@@ -43,5 +45,6 @@ Each MP4 is a real browser recording of the staging fixture, including the share
 - `node tests/openings.mjs` passed in desktop WebGPU and mobile-sized WebGL 2 modes. `STRESS=3 node tests/openings.mjs` passed after restricting the discovered-edition assertion to the full-coverage run.
 - `node tests/production.mjs --owner-check` passed after the owner signed in. The first attempt did not count the Pages relay's reveal request and stopped at its test assertion. The test now counts both the Pages relay and Worker endpoints. No production business-flow defect was found.
 - `node tests/secret-browser.mjs` passed for all four selected editions in isolated staging, including the full reveal and reading flow. The WebGL 2 mobile-sized Universe run also passed.
+- `npm run e2e`, `node tests/audio.mjs`, `node tests/loading.mjs`, and `node tests/offline.mjs` passed. Sound playback continued beyond the film and looped. GitHub Pages deployment run 50276648936 passed build and publish. HTTP on the official domain redirects to HTTPS, and both official Pages and the mirror returned 200.
 
 The texture memory figure in `renderer.info.memory` is a browser estimate of allocated texture bytes, not downloaded bytes or measured physical VRAM. FPS and 4K/60 guarantees are not inferred from the automated desktop or emulated mobile runs.
