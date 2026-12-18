@@ -8,7 +8,7 @@ test('each release is strict, bounded and has no content fields',()=>{
   for(const id of Object.keys(titles)){
     const config=defaults(id)
     assert.deepEqual(experience.parse(config),config)
-    for(const bad of [{assetRelease:'external'},{implementationVersion:2},{params:{...config.params,body:'unsafe'}},
+    for(const bad of [{assetRelease:'external'},{implementationVersion:3},{params:{...config.params,body:'unsafe'}},
       {params:{...config.params,durationSec:31}},{params:{...config.params,musicId:'https://example.org'}}])
       assert.equal(experience.safeParse({...config,...bad}).success,false)
   }

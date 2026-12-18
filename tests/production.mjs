@@ -1,5 +1,6 @@
 // Explicit opt-in only. Manual sign-in stays in an isolated Chrome window.
 // No tracing, screenshots, stored sessions or output of gift material.
+import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { generate } from '../service/core.ts'
@@ -18,10 +19,41 @@ try{
   if(owner.url().endsWith('/admin/login'))await owner.getByRole('link',{name:'通过 GitHub 登录'}).click()
   console.log('Awaiting owner login in the separate Chrome window')
   await owner.getByRole('button',{name:'＋ 新建礼物'}).waitFor({timeout:900000})
+  if(process.env.WAIT_RELEASE){
+    assert.match(process.env.WAIT_RELEASE,/^[a-f0-9]{16}$/)
+    stage='encrypted backup'
+    const allow=async d=>{if(/^(此操作需通过 GitHub 重新验证|下载加密备份？|校验备份？)/.test(d.message()))await d.accept();else await d.dismiss()}
+    owner.on('dialog',allow)
+    const button=text=>owner.getByRole('button',{name:text,exact:true}).click()
+    await button('安全与备份')
+    const [download]=await Promise.all([owner.waitForEvent('download',{timeout:150000}),button('导出加密备份')])
+    await mkdir('.work/private',{recursive:true})
+    const path='.work/private/pre-cinema-'+Date.now()+'.noel'
+    await download.saveAs(path)
+    await button('安全与备份')
+    await button('校验备份')
+    const modal=owner.getByRole('dialog',{name:''}).filter({hasText:'校验备份'})
+    await modal.locator('input[type=file]').setInputFiles(path)
+    const [validation]=await Promise.all([owner.waitForResponse(r=>r.url()===origin+'/api/v1/admin/validate'),modal.getByRole('button',{name:'校验备份'}).click()])
+    assert.ok(validation.ok())
+    owner.off('dialog',allow)
+    console.log('Encrypted backup validation passed. Waiting for the published build.')
+    stage='release visibility'
+    const until=Date.now()+900000
+    for(;;){
+      const response=await fetch(site+'manifest.json',{cache:'no-store',signal:AbortSignal.timeout(18000)})
+      if(response.ok&&(await response.json()).build===process.env.WAIT_RELEASE)break
+      if(Date.now()>until)throw Error('Release not visible')
+      await new Promise(resolve=>setTimeout(resolve,15000))
+    }
+    await owner.goto(origin+'/admin/')
+  }
   stage='create'
   await owner.getByRole('button',{name:'＋ 新建礼物'}).click()
   await owner.getByLabel('礼物名称').fill(name)
   await owner.locator('textarea').fill(example)
+  await owner.getByRole('button',{name:'开盒动画',exact:true}).click()
+  await owner.getByRole('button',{name:'冬日圣殿',exact:true}).click()
   await owner.getByRole('button',{name:'时间与兑换码'}).click()
   const code=generate()
   await owner.getByLabel('自定义码').fill(code)
@@ -45,7 +77,7 @@ try{
   await visitor.goto(site+'#secret')
   await visitor.locator('#privateEntry input').fill(code)
   await visitor.locator('#privateEntry button[type=submit]').click()
-  await visitor.waitForSelector('#privateFilm[data-phase=ready]')
+  await visitor.waitForSelector('#privateFilm[data-edition=winter-cathedral][data-phase=ready]')
   assert.equal(requests,0)
   stage='reveal'
   await visitor.locator('#unwrapPrivate').click()
@@ -71,6 +103,7 @@ try{
   await modal.getByRole('button',{name:'确认执行'}).click({timeout:150000})
   await owner.getByText('已完成 · 立即撤销旧凭证和原码，签发新随机码').waitFor()
   await visitor.locator('#leavePrivate').click()
+  await visitor.waitForSelector('#privateFilm',{state:'detached'})
   await visitor.locator('#secretEntry').click()
   await visitor.locator('#privateEntry div button').first().click()
   await visitor.locator('#privateEntry output').filter({hasText:/联系赠送者|unavailable/i}).waitFor()

@@ -28,6 +28,9 @@ export const letterTime = 6.5
 
 // The film is suspended while a visit is active. Only this timeline advances.
 export class Visit {
+  original=false
+  unsealing=false
+  get length(){return this.original?26:this.show?.duration??openingTime}
   show?:import('./unwrapping/reel').Reel
   gift: GiftId | null = null
   time = 0
@@ -64,7 +67,7 @@ export class Visit {
   }
   get ready() {
     if(!this.greeting&&this.show)return !!this.show.make&&this.show.time>=this.show.duration&&!this.closing
-    return (this.greeting ? this.letter >= letterTime : this.time >= openingTime) && !this.closing
+    return (this.greeting ? this.letter >= letterTime : this.time >= this.length) && !this.closing
   }
   begin(id: GiftId, quiet: boolean) {
     if (this.active) return
@@ -72,15 +75,17 @@ export class Visit {
     this.replay(quiet)
   }
   read(quiet: boolean) {
+    this.unsealing=false
     this.letter = quiet ? letterTime : 0
     this.editing = this.paused = this.closing = false
   }
   replay(quiet: boolean) {
     if (this.greeting) return this.read(quiet)
     this.playing = this.paused = this.closing = false
+    this.unsealing=false
     this.show?.reset()
     if(this.show&&quiet)this.show.time=this.show.duration
-    this.time = quiet ? openingTime : 0
+    this.time = quiet ? this.length : 0
     this.elapsed = this.time
     this.spin = this.pulse = 0
   }
@@ -89,11 +94,13 @@ export class Visit {
     else if (!quiet && !this.closing) this.closing = true
     else if (this.greeting && this.gift) {
       this.letter = -1
+      if(this.show)this.show.opening=0
+      if(this.original)this.time=this.length
       this.closing = this.paused = false
     } else this.reset()
   }
   reset() {
-    this.show=undefined
+    this.show=undefined;this.original=false
     this.gift = null
     this.letter = -1
     this.editing = false
@@ -101,6 +108,11 @@ export class Visit {
   }
   tick(dt: number) {
     if (!this.active) return
+    if(this.unsealing&&!this.closing){
+      if(this.show)this.show.opening=Math.min(3.5,this.show.opening+dt)
+      else this.time=Math.min(this.length+8.5,this.time+dt)
+      return
+    }
     if(this.show&&!this.greeting){
       if(this.closing){
         this.show.exit=Math.min(1,this.show.exit+dt/2.5)
@@ -125,7 +137,7 @@ export class Visit {
     } else if (!this.paused) {
       this.elapsed += dt
       if (this.greeting) this.letter = clamp(this.letter + dt, 0, letterTime)
-      else this.time = clamp(this.time + dt, 0, openingTime)
+      else this.time = clamp(this.time + dt, 0, this.length)
       this.pulse = Math.max(0, this.pulse - dt * 0.55)
     }
   }

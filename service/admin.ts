@@ -1,4 +1,5 @@
 import {z} from 'zod'
+import {defaults,films} from '../src/unwrapping/config.ts'
 import {draft,date,manualCode,letter,visual} from '../src/secret/schema.ts'
 import {confirmAction,type Session} from './auth.ts'
 import {type Env, sql, audit, check, seal, unseal, uuid, mac, generate, Fault} from './core.ts'
@@ -64,6 +65,49 @@ export async function admin(e:Env,s:Session,op:string,data:unknown) {
     const value=draft.parse(data),id=uuid()
     await e.DB.batch([sql(e,'INSERT INTO gifts(id,draft,updated) VALUES(?,?,?)',id,await seal(e,'draft:'+id,value),now),audit(e,op,id)])
     return {id,revision:1}
+  }
+  if(op==='film-preview'||op==='film-apply'){
+    const {items,target}=z.strictObject({items:z.array(mutation).min(1).max(10),target:z.enum([...films,'rollback'])}).parse(data)
+    check(new Set(items.map(i=>i.id)).size===items.length,'INVALID',400)
+    // Migrate only the published visual. The encrypted draft and existing claims stay pinned.
+    const batch:D1PreparedStatement[]=[],summary=[]
+    for(const {id,revision} of items){
+      const row=await sql(e,`SELECT v.id,v.visual,v.letter,r.id AS claim FROM gifts g
+        JOIN versions v ON v.id=g.published LEFT JOIN claims r ON r.gift=g.id AND r.revoked IS NULL
+        WHERE g.id=? AND g.revision=? AND g.status='published'`,id,revision)
+        .first<{id:string,visual:string,letter:string,claim:string|null}>()
+      check(row,'CONFLICT',409)
+      const current=visual.parse(JSON.parse(row.visual))
+      let next:string
+      let movie
+      if(target==='rollback'){
+        const old=await sql(e,`SELECT v.id,v.visual FROM audit a JOIN versions v ON v.id=json_extract(a.target,'$.from')
+          WHERE a.action='film-publish' AND v.gift=? AND json_extract(a.target,'$.to')=? ORDER BY a.id DESC LIMIT 1`,id,row.id)
+          .first<{id:string,visual:string}>()
+        check(old,'NO_ROLLBACK',409)
+        next=old.id;movie=visual.parse(JSON.parse(old.visual)).experience
+      }else{
+        next=uuid();movie=defaults(target)
+      }
+      summary.push({id,revision,from:current.experience?.id??'classic',to:movie?.id??'classic',
+        asset:movie?.assetRelease??'noel-opening-1',published:row.id,claimed:!!row.claim})
+      if(op==='film-preview')continue
+      batch.push(sql(e,`UPDATE gifts SET revision=CASE WHEN revision=? AND published=? AND
+        (SELECT id FROM claims WHERE gift=? AND revoked IS NULL) IS ? THEN revision+1 END,updated=? WHERE id=?`,
+        revision,row.id,id,row.claim,now,id))
+      if(target!=='rollback'){
+        const content=letter.parse(await unseal(e,'letter:'+row.id,row.letter))
+        batch.push(sql(e,'INSERT INTO versions VALUES(?,?,?,?,?)',next,id,JSON.stringify({...current,experience:movie}),
+          await seal(e,'letter:'+next,content),now))
+      }
+      batch.push(sql(e,'UPDATE gifts SET published=? WHERE id=?',next,id),
+        audit(e,target==='rollback'?'film-rollback':'film-publish',JSON.stringify({from:row.id,to:next})))
+    }
+    const purpose='films:'+await mac(e.CODE_HMAC_KEY,'film-review',JSON.stringify({summary,target}))
+    if(op==='film-preview')return {summary,purpose}
+    await confirmAction(e,s,purpose)
+    await commit(e,batch)
+    return {count:summary.length}
   }
   if(op==='bulk-disable'){
     const items=z.array(mutation).min(1).max(30).parse(data)

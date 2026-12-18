@@ -10,7 +10,7 @@ import { el, input, mount, localize, icon } from './ui'
 import { Sound } from './audio'
 import { lettering, picture, record } from './capture'
 import { navigation } from './input'
-import { openingTime, letterTime, foley } from './visit'
+import { letterTime, foley } from './visit'
 import type { GiftId } from './scene/gifts'
 import type { World } from './world'
 
@@ -129,8 +129,8 @@ function panelView(name = '') {
   }
   if (name === 'gifts') {
     const library=el('library') as HTMLSelectElement
-    const found=new Set([...opened].map(id=>assignments[id]))
-    library.replaceChildren(new Option(lang==='zh'?'原版开盒 · 已发现 '+found.size+'/5':'Original · Discovered '+found.size+'/5',''),
+    const found=discovered
+    library.replaceChildren(new Option(lang==='zh'?'随礼物播放 · 已发现 '+found.size+'/5':'Gift default · Discovered '+found.size+'/5',''),
       ...[...found].map(id=>new Option(titles[id][lang==='zh'?0:1],id)))
     for (const id of Object.keys(giftTitles) as GiftId[]) el(giftTitles[id]).classList.toggle('opened',opened.has(id))
   }
@@ -180,9 +180,11 @@ const giftTitles = {
   music:'musicGift', wish:'wishGift', secret:'secret',
 } as const
 const opened = new Set<GiftId>()
+const discovered = new Set<Id>()
 try {
   const progress = JSON.parse(localStorage.getItem('noel.gifts') ?? 'null')
-  if (progress?.version === 1 && Array.isArray(progress.openedGiftIds)) {
+  if ([1,2].includes(progress?.version) && Array.isArray(progress.openedGiftIds)) {
+    if(progress.version===2&&Array.isArray(progress.films))for(const id of films)if(progress.films.includes(id))discovered.add(id)
     for (const id of progress.openedGiftIds) if (Object.hasOwn(giftTitles,id)) opened.add(id)
   }
 } catch { notify('invalid') }
@@ -190,7 +192,7 @@ const giftActions = {
   stardust:'giftAction', crystal:'turn', letter:'openLetter', celestial:'lightUp',
   music:'play', wish:'useWish', secret:'turn',
 } as const
-import {defaults,titles,type Id} from './unwrapping/config'
+import {defaults,titles,films,type Id} from './unwrapping/config'
 import {assignments,hint,reel,type Reel} from './unwrapping/reel'
 let live:Reel|undefined,actions:ReturnType<Reel['controls']>|undefined
 function selection(id:GiftId){
@@ -199,7 +201,9 @@ function selection(id:GiftId){
 function openGift(id: GiftId) {
   if (!w?.presents || w.visit.active) return
   panelView()
-  w.visit.show=reel(defaults(selection(id)))
+  const film=selection(id)
+  w.visit.original=film==='classic'&&(id==='stardust'||!!(el('library') as HTMLSelectElement).value)
+  w.visit.show=reel(defaults(film))
   w.visit.begin(id, story.quiet)
   if (id === 'letter') {
     const current = w
@@ -251,9 +255,11 @@ function refreshVisit() {
   }
   actions?.update(!!showing&&!v?.ready&&!v?.greeting)
   if (!v || !showing) return
-  if (v.ready && v.gift && !v.greeting && !opened.has(v.gift)) {
+  const edition=v.show?.config.id??'classic'
+  if (v.ready && v.gift && !v.greeting && (!opened.has(v.gift)||!discovered.has(edition))) {
+    discovered.add(edition)
     opened.add(v.gift)
-    try { localStorage.setItem('noel.gifts', JSON.stringify({version:1,openedGiftIds:[...opened]})) }
+    try { localStorage.setItem('noel.gifts', JSON.stringify({version:2,openedGiftIds:[...opened],films:[...discovered]})) }
     catch { notify('failed') }
   }
   const title = live&&!v.greeting?titles[live.config.id][lang==='zh'?0:1]:text(v.greeting || !v.gift ? 'card' : giftTitles[v.gift])
@@ -273,9 +279,12 @@ function refreshVisit() {
     hold.ariaLabel = hold.title = text(state)
     hold.innerHTML = icon(state)
   }
-  input('scrub').max = String(v.greeting ? letterTime : v.show?.duration??openingTime)
+  input('scrub').max = String(v.greeting ? letterTime : v.length)
   input('scrub').value = String(v.greeting ? v.letter : v.show?.time??v.time)
-  el('giftReplay').hidden = el('giftAction').hidden = !v.ready
+  el('openLetter').hidden = !v.ready || v.greeting || v.unsealing || !(v.original||v.show?.independent)
+  el('giftReplay').hidden = el('giftAction').hidden = !v.ready || v.unsealing
+  if(v.unsealing)el('giftSkip').hidden=v.closing
+  if(!el('openLetter').hidden&&v.gift==='letter')el('giftAction').hidden=true
   el('reading').hidden = !v.greeting || !v.ready
   if (!el('reading').hidden) {
     for (const [id,value] of Object.entries({ dear:card.to || text('wish'), prose:greeting(card), signature:card.from || '✦' })) {
@@ -308,10 +317,19 @@ input('scrub').oninput = () => {
 click('giftSkip', () => {
   const v = w?.visit
   if (!v || v.closing) return
+  if(v.unsealing)return readLetter()
   if (v.greeting) v.letter = letterTime
   else if(v.show)v.show.time=v.show.duration
-  else v.elapsed = v.time = openingTime
+  else v.elapsed = v.time = v.length
   v.paused = false
+})
+click('openLetter', () => {
+  const v=w?.visit
+  if(!v?.ready||v.greeting||v.unsealing)return
+  if(story.quiet)return readLetter()
+  v.unsealing=true
+  v.spin=0
+  v.paused=false
 })
 click('giftAction', async () => {
   const v = w?.visit
@@ -408,7 +426,7 @@ click('save', () => {
   notify('saved')
 })
 click('clear', () => {
-  opened.clear()
+  opened.clear();discovered.clear()
   for (const k of ['wish', 'lang', 'quality', 'gifts']) localStorage.removeItem('noel.' + k)
   history.replaceState(null, '', location.pathname)
   input('share').value = ''
@@ -671,16 +689,17 @@ function animate(now: number) {
   lastDraw = now
   const priorLetter = w.visit.letter
   const demo=story.auto && !story.quiet && !w.visit.active
-  const previousVisit = demo?story.t-unwrapStart+1.45:w.visit.time
+  const previousVisit = demo?story.t-unwrapStart+1.45:w.visit.time-(w.visit.original?24:0)
   if (w.visit.active) w.visit.tick(dt)
   else if (panel !== 'photo') story.tick(dt)
   else if (!story.paused) story.clock += dt
-  if (w.visit.gift === 'letter' && previousVisit < openingTime && w.visit.ready && !w.visit.greeting) void readLetter()
+  if(w.visit.unsealing&&!w.visit.closing&&(w.visit.show?w.visit.show.opening>=3.5:w.visit.time>=w.visit.length+8.5))void readLetter()
+  if (w.visit.gift === 'letter' && !w.visit.show && !w.visit.original && previousVisit < w.visit.length && w.visit.ready && !w.visit.greeting) void readLetter()
   if (priorLetter < 1.45 && w.visit.letter >= 1.45) sound.cue(.75)
   if (priorLetter < 3.2 && w.visit.letter >= 3.2) sound.cue(1.7)
   refreshVisit()
   sound.update(story, +input('music').value, +input('wind').value, w.visit, +input('volume').value)
-  const time=demo?story.t-unwrapStart+1.45:w.visit.time
+  const time=demo?story.t-unwrapStart+1.45:w.visit.time-(w.visit.original?24:0)
   if (!story.quiet && time > previousVisit && time-previousVisit < .2) {
     for (const [at,cue,pan] of foley) if (previousVisit < at && time >= at) sound.cue(cue,pan)
   }
@@ -704,7 +723,7 @@ function animate(now: number) {
       w.canvas.width + ' × ' + w.canvas.height,
       fps + ' fps',
     ].join(' · ')
-    if (quality >= 0 && !warned && !story.paused && fps < 19) {
+    if (quality >= 0 && !warned && !story.paused && !w.visit.paused && w.level>0 && fps < 19) {
       notify('slow')
       warned = true
     }

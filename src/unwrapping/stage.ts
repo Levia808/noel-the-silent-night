@@ -1,13 +1,16 @@
 import * as T from 'three/webgpu'
+import type {silk} from '../scene/silk'
 import {keepsake} from '../scene/keepsakes'
 import type {Reel} from './reel'
 import type {Frame} from '../secret/ritual'
 import type {Visit} from '../visit'
 import type {particles} from '../scene/particles'
 
+type Ribbon=Awaited<ReturnType<typeof silk>>['make']
 export type Studio={
-  root:T.Group,level:number,renderer:T.WebGPURenderer,camera:T.PerspectiveCamera,
-  reel:Reel,shot:(eye:T.Vector3,aim:T.Vector3,fov?:number)=>void
+  ribbon?:Ribbon,
+  scene:T.Scene,root:T.Group,level:number,renderer:T.WebGPURenderer,camera:T.PerspectiveCamera,
+  retained:Set<{dispose:()=>void}>,reel:Reel,shot:(eye:T.Vector3,aim:T.Vector3,fov?:number)=>void
 }
 export type Factory=(s:Studio)=>{pose:(t:number,exit:number)=>void,render?:()=>boolean,dispose?:()=>void}
 export function ease(t:number,a:number,b:number){
@@ -31,19 +34,22 @@ export function release(root:T.Object3D){
   root.removeFromParent()
 }
 const V=T.Vector3
-export function stage(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGPURenderer,level:number,fx:ReturnType<typeof particles>){
+export function stage(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGPURenderer,level:number,fx:ReturnType<typeof particles>,ribbon?:Ribbon){
+  const retained:Studio['retained']=new Set()
   let current:Reel|undefined,act:ReturnType<Factory>|undefined,selected:T.Object3D|undefined
   const root=new T.ClippingGroup(),cut=new T.Plane(new V(0,-1,0))
   root.clippingPlanes=[cut]
   const eye=new V(),aim=new V(),start=new V(),q=new T.Quaternion(),ray=new T.Raycaster()
   let relic:T.Group|undefined
   let lens=36
+  let snapshot:T.PerspectiveCamera|undefined
   function shot(position:T.Vector3,target:T.Vector3,fov=36){
     eye.copy(position);aim.copy(target);lens=fov
   }
   function stop(){
     if(!current)return
-    if(selected)selected.visible=true
+    if(snapshot){camera.copy(snapshot);snapshot=undefined}
+    if(selected&&!current.independent)selected.visible=true
     act?.dispose?.()
     release(root);root.clear();delete root.userData.carrier
     fx.target()
@@ -58,15 +64,43 @@ export function stage(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGPU
       current=show;selected=model
       root.position.set(0,0,0);root.rotation.set(0,0,0);root.scale.setScalar(1)
       scene.add(root)
-      act=show.make({root,level,renderer,camera,reel:show,shot})
+      act=show.make({scene,root,level,renderer,camera,reel:show,shot,retained,ribbon})
       act.pose(0,0)
-      if(secret){root.visible=true;fx.target(root)}
+      if(show.independent){root.enabled=false;snapshot=camera.clone()}
+      else if(secret){root.visible=true;fx.target(root)}
       else if(visit.gift){
         relic=keepsake(visit.gift)
         const carrier=root.userData.carrier as T.Group|undefined
         ;(carrier??root).add(relic)
         relic.position.set(0,carrier?-.18:1,carrier?.35:1)
       }
+    }
+    if(show.independent){
+      model.visible=false
+      root.visible=true
+      act.pose(show.clock,show.exit)
+      camera.position.copy(eye)
+      camera.lookAt(aim)
+      camera.fov=lens
+      if(snapshot&&show.exit>.6){
+        const fade=ease(show.exit,.6,1)
+        camera.position.lerp(snapshot.position,fade);camera.quaternion.slerp(snapshot.quaternion,fade)
+        camera.fov+=(snapshot.fov-lens)*fade
+      }
+      camera.clearViewOffset()
+      camera.near=.04
+      camera.updateProjectionMatrix();camera.updateMatrixWorld()
+      if(!secret&&visit.ready){
+        const carrier=root.userData.carrier
+        carrier.rotation.y+=visit.spin
+        carrier.scale.multiplyScalar(1+visit.pulse*.085)
+      }
+      if(secret)secret.hit=(a,b)=>{
+        const carrier=root.userData.carrier
+        ray.setFromCamera(new T.Vector2(a/innerWidth*2-1,1-b/innerHeight*2),camera)
+        return !!carrier&&ray.intersectObject(carrier,true).length>0
+      }
+      return {direct:!!act.render?.(),focus:camera.position.distanceTo(aim)}
     }
     root.visible=u>19.8
     if(!root.visible)return
@@ -104,5 +138,9 @@ export function stage(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGPU
     }
     return {direct:!!act.render?.(),focus:camera.position.distanceTo(aim)}
   }
-  return {draw,stop}
+  return {draw,stop,dispose(){
+    stop()
+    for(const resource of retained)resource.dispose()
+    retained.clear()
+  }}
 }

@@ -11,7 +11,7 @@ export function capture(id:'universe'|'celestial-clock'|'paper-messenger'|'froze
   camera.aspect=16/9
   const show=reel(defaults(id))!
   const act=({universe,'celestial-clock':clock,'paper-messenger':paper,'frozen-memory':frozen})[id]({
-    root,level:3,camera,renderer:{backend:{}} as T.WebGPURenderer,reel:show,
+    scene:new T.Scene(),retained:new Set(),root,level:3,camera,renderer:{backend:{}} as T.WebGPURenderer,reel:show,
     shot(eye,aim,fov=36){camera.position.copy(eye);camera.lookAt(aim);camera.fov=fov}
   })
   const objects:T.Object3D[]=[]

@@ -24,7 +24,7 @@ export const letter = z.strictObject({
 })
 export const date = z.int().min(0).max(8640000000000000).nullable()
 export const draft = z.strictObject({
-  variations:z.array(experience).max(5).optional(),
+  variations:z.array(experience).max(9).optional(),
   name: short.trim().min(1), tags: short, starts: date, expires: date, access: date, visual, letter
 }).refine(x => (!x.expires || x.expires > (x.starts ?? 0)) && (!x.access || x.access > (x.starts ?? 0)))
 export const manualCode = z.string().trim().regex(/^[A-Za-z0-9-]{12,64}$/).toUpperCase()

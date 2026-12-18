@@ -100,7 +100,7 @@ export function mount() {
         <div class="cue">
           <button id="hold" data-label="pause">${icon('pause')}</button>
           <input id="scrub" data-label="progress" type="range" min="0" max="6.5" step=".01">
-          <p id="verse" data-i="words" hidden></p><input id="volume" data-label="music" type="range" min="0" max="1" step=".01" value=".6" hidden>${button('giftSkip','skip')}${button('giftReplay','again')}${button('giftAction','star')}</div>
+          <p id="verse" data-i="words" hidden></p><input id="volume" data-label="music" type="range" min="0" max="1" step=".01" value=".6" hidden>${button('giftSkip','skip')}${button('giftReplay','again')}${button('openLetter','card')}${button('giftAction','star')}</div>
       </section>
       <div id="failure"  hidden>${span('fallback')}${button('retry')}</div>
     </div>

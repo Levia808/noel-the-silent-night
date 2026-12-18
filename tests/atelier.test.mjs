@@ -116,6 +116,22 @@ test('D1 publication, single winner, retries, delayed content, versions and revo
   const updated=await admin('apply',published)
   assert.deepEqual((await visit(winner,'resume')).visual.experience,d.visual.experience)
   assert.equal((await visit(winner,'reveal')).letter.body,d.letter.body)
+  const transfer={items:[{id:gift.id,revision:updated.revision}],target:'the-other-side'}
+  const plan=await admin('film-preview',transfer)
+  assert.equal(plan.summary[0].from,'universe')
+  assert.equal(plan.summary[0].claimed,true)
+  assert.equal((await admin('film-apply',transfer)).error.code,'REAUTH')
+  await reauth(plan.purpose)
+  assert.equal((await admin('film-apply',{...transfer,target:'thousand-lights'})).error.code,'REAUTH')
+  assert.equal((await admin('film-apply',transfer)).count,1)
+  assert.equal((await admin('film-apply',transfer)).error.code,'CONFLICT')
+  assert.equal((await visit(winner,'resume')).visual.experience.id,'universe')
+  assert.equal((await admin('history',{id:gift.id}))[0].visual.experience.id,'the-other-side')
+  const undo={items:[{id:gift.id,revision:++updated.revision}],target:'rollback'}
+  await reauth((await admin('film-preview',undo)).purpose)
+  assert.equal((await admin('film-apply',undo)).count,1)
+  updated.revision++
+  assert.equal((await visit(winner,'reveal')).letter.body,d.letter.body)
   await reauth('reissue:'+gift.id)
   assert.equal((await admin('reissue',{...updated,code:key})).error.code,'CODE_USED')
   assert.ok((await visit(winner,'resume')).visual)

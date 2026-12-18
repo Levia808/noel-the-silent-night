@@ -28,7 +28,7 @@ export async function confirmAction(e:Env,s:Session,intent:string) {
 }
 export async function start(e:Env,s?:Session,data?:unknown) {
   check(e.GITHUB_CLIENT_ID && e.GITHUB_CLIENT_SECRET,'AUTH_UNCONFIGURED',503)
-  const purpose=s?z.strictObject({purpose:z.string().regex(/^(backup|restore|validate|(reissue|revoke|access|apply):[a-f0-9-]{36})$/)}).parse(data).purpose:null
+  const purpose=s?z.strictObject({purpose:z.string().regex(/^(backup|restore|validate|films:[\w-]{43}|(reissue|revoke|access|apply):[a-f0-9-]{36})$/)}).parse(data).purpose:null
   const state=random(),browser=random(),verifier=random()
   const key=await mac(e.CODE_HMAC_KEY,'state',state)
   const now=Date.now()

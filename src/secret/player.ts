@@ -14,9 +14,11 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   shell.innerHTML='<div class="private-controls"><button id="freeze"></button><button id="jump"></button><button id="againPrivate"></button><button id="leavePrivate"></button></div><div class="private-center"><article hidden></article></div><div class="private-bottom"><output aria-live="polite"></output><button id="unwrapPrivate"></button><input type="range" step=".01" min="0" max="8.5" hidden></div>'
   const [pause,skip,replay,close,unwrap]=Array.from(shell.querySelectorAll('button'))
   const scrub=shell.querySelector('input')!,paper=shell.querySelector('article')!,info=shell.querySelector('output')!
-  const duration=state.visual.duration
   const show=state.show=reel(source.visual.experience)
-  const length=show?.duration??8.5
+  const film=show?.independent?show:undefined
+  const duration=state.visual.duration
+  const length=film?3.5:show?.duration??8.5
+  const participate=()=>!!show?.failed||!quiet&&(film?!ready:opening&&!reading)
   const controls=show?.controls(shell,zh)
   shell.dataset.edition=source.visual.experience?.id??'classic'
   scrub.max=String(length)
@@ -30,14 +32,25 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
     skip.textContent=label('跳过','Skip')
     replay.textContent=label('重播','Replay')
     unwrap.textContent=failed?label('重试','Try again'):label('打开礼物','Open your gift')
-    controls?.update(!!show?.failed || opening&&!reading&&!quiet)
+    if(film&&!failed)unwrap.textContent=label('开启信笺','Open the letter')
+    controls?.update(participate())
     skip.hidden=ready&&!opening||reading||opening&&state.open>=length
     replay.hidden=!ready||pending
+    linger.hidden=!reading
     pause.hidden=reading||ready&&!opening
     unwrap.hidden=!ready||opening&&!failed||!!show&&!show.make
     scrub.hidden=!opening||reading||quiet||source.visual.experience?.params.allowInteractive===false
     scrub.ariaLabel=show?label('开盒进度','Opening progress'):label('手动解带','Unwrap manually')
     shell.dataset.phase=reading?'reading':opening?'unwrapping':ready?'ready':'film'
+  }
+  const linger=document.createElement('button')
+  if(film){
+    replay.after(linger)
+    linger.textContent=label('留在此处','Stay here')
+    linger.onclick=()=>{
+      paper.hidden=!paper.hidden
+      linger.textContent=paper.hidden?label('继续阅读','Read again'):label('留在此处','Stay here')
+    }
   }
   function destroy(){
     if(!alive)return
@@ -46,6 +59,7 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   }
   function finish(){
     ready=true;state.film=duration;paused=false
+    if(film)film.time=film.duration
     checkpoint=loadReady();sync()
   }
   async function reveal(){
@@ -67,11 +81,12 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
     }finally{if(run===generation){pending=false;sync()}}
   }
   function seek(t:number){
-    if(show){show.manual=false;show.time=t}
+    if(film)film.opening=t
+    else if(show){show.manual=false;show.time=t}
     state.open=t
   }
   function leave(){
-    if(!show||quiet||!opening||leaving)return destroy()
+    if(!show||quiet||(!opening&&!film)||leaving||!show.make)return destroy()
     generation++;leaving=true;content=undefined;paper.replaceChildren();paper.hidden=true
     shell.dataset.phase='returning';controls?.update(false)
   }
@@ -83,18 +98,22 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
       return
     }
     if(show){
-      controls?.update(show.failed||opening&&!reading&&!quiet)
+      controls?.update(participate())
       if(ready&&!opening)unwrap.hidden=!show.make
-      if(!show.make&&state.film>=duration*.48)return
+      if(!show.make&&(film||state.film>=duration*.48))return
     }
     if(paused)return
     if(!quiet)state.time+=dt
     if(!ready){
-      state.film+=dt
-      if(state.film>=duration)finish()
+      if(film){
+        film.advance(dt)
+        state.film=duration*film.time/film.duration
+        if(film.time>=film.duration)finish()
+      }else if((state.film+=dt)>=duration)finish()
     }
     if(opening&&!reading&&(state.open<length||content||!info.textContent)){
-      if(show){show.advance(dt);state.open=show.time}
+      if(film)seek(Math.min(length,state.open+dt))
+      else if(show){show.advance(dt);state.open=show.time}
       else state.open=Math.min(length,state.open+dt)
       scrub.value=String(state.open)
       if(state.open>=length){
@@ -124,6 +143,7 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   }
   replay.onclick=()=>{
     show?.reset()
+    linger.textContent=label('留在此处','Stay here')
     generation++;content=undefined;info.textContent='';paper.replaceChildren();paper.hidden=true
     ready=opening=reading=paused=failed=false;state.open=state.time=state.film=0
     if(quiet)finish()
@@ -135,6 +155,15 @@ export function play(source:GiftSource,quiet:boolean,exit:()=>void,preview=false
   async function sample(part:string){
     if(!preview||part==='box'||part==='movie'||!alive)return
     if(show&&!show.make)return
+    if(film&&part!=='reading'&&part!=='exit'){
+      generation++;pending=failed=leaving=false;film.exit=0
+      info.textContent=''
+      const fraction=part.startsWith('at-')?Number(part.slice(3)):part==='first'?.07:part==='middle'?.55:1
+      if(!Number.isFinite(fraction)||fraction<0||fraction>1)return
+      film.time=fraction*film.duration;state.film=fraction*duration
+      paper.hidden=true;content=undefined;reading=opening=false;state.open=film.opening=0
+      ready=fraction===1;paused=true;sync();return
+    }
     if(!ready)finish()
     opening=true
     await reveal()

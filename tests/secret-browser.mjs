@@ -62,10 +62,16 @@ try {
   await page.getByLabel('署名').fill('Noël')
   await page.screenshot({path:out+'/editor.png'})
   const edition=process.env.EDITION
+  const independent=['镜湖彼岸','冬日圣殿','织光者','千灯之旅'].includes(edition)
   if(edition){
     await button('开盒动画');await button(edition)
     await page.frameLocator('iframe').locator('#unwrapPrivate').waitFor()
     await page.waitForTimeout(500);await page.screenshot({path:out+'/director.png'})
+    if(independent){
+      await button('下一帧')
+      await page.frameLocator('iframe').locator('#privateFilm[data-phase=film]').waitFor()
+      await button('构图与性能')
+    }
     await button('阅读')
     await page.frameLocator('iframe').locator('#privateFilm[data-phase=reading]').waitFor()
     assert.equal((await db.prepare('SELECT count(*) n FROM claims').first()).n,0)
@@ -111,8 +117,16 @@ try {
     requestAnimationFrame(sample)
   })
   console.log('backend',await p.getAttribute('body','data-backend'))
+  if(independent){
+    await p.waitForSelector('.opening-actions button:enabled')
+    if(!fast&&!process.env.VIDEO){
+      await p.locator('.opening-actions button').first().click()
+      for(let i=0;i<4;i++)await p.locator('.opening-actions button').nth(1).press('Enter')
+      await p.locator('.opening-actions button').first().click()
+    }
+  }
   if(fast)await click('jump')
-  else for(const t of [1,5,8,11,14,17,19,21,23,25]){
+  else for(const t of independent?[2,6,10,14,18,22,26,30,34,38,41,43]:[1,5,8,11,14,17,19,21,23,25]){
     await p.waitForTimeout(Math.max(20,begin+t*1000-Date.now()));if(!process.env.UHD)await shot('frame-'+t)
   }
   await p.waitForSelector('#privateFilm[data-phase=ready]',{timeout:40000})
@@ -139,18 +153,26 @@ try {
   if(fast)await click('jump')
   else{
     const start=Date.now()
-    if(edition&&edition!=='经典绸缎'){
+    if(!independent&&edition&&edition!=='原初奇迹'){
       await p.locator('.opening-actions button').first().click()
       for(let i=0;i<6;i++)await p.locator('.opening-actions button').last().click()
     }
-    for(const t of edition&&edition!=='经典绸缎'?[1,3,5,7,9,11,13,15,17,19,21,23]:[1,2.5,4.5,5.5,6,7.5]){
+    for(const t of independent?[.5,1.5,2.5,3.5]:edition&&edition!=='原初奇迹'?[1,3,5,7,9,11,13,15,17,19,21,23]:[1,2.5,4.5,5.5,6,7.5]){
       await p.waitForTimeout(Math.max(30,start+t*1000-Date.now()));await shot('opening-'+t)
     }
   }
   await p.waitForSelector('#privateFilm[data-phase=reading]',{timeout:38000})
-  await p.waitForTimeout(1700)
+  await p.waitForTimeout(process.env.VIDEO?3200:1700)
   assert.match(await p.locator('#privateFilm article').innerText(),/北极星/)
   await shot('reading')
+  if(independent&&process.env.VIDEO)await p.waitForTimeout(1300)
+  if(independent){
+    await p.getByRole('button',{name:'留在此处'}).click()
+    assert.equal(await p.isVisible('#privateFilm article'),false)
+    await p.getByRole('button',{name:'继续阅读'}).click()
+    assert.equal(await p.isVisible('#privateFilm article'),true)
+  }
+  assert.equal(reveals,fast?2:1)
   if(fast||!edition){
     const before=reveals
     await click('againPrivate')

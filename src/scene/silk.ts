@@ -124,7 +124,7 @@ export async function ribbonCache(compact=false) {
 }
 
 export async function silk(detail: DetailCache) {
-  const create = await ribbonCache(true)
+  let create = await ribbonCache(true)
   const materials = [false, true].map((ivory) => fabric(null, null, ivory))
   const tied = create(2, materials[0]).mesh
   const release = create(1, materials[0])
@@ -140,6 +140,7 @@ export async function silk(detail: DetailCache) {
       m.needsUpdate=true
     }
     // Keep the same mesh and UVs. Commit the full animation only between openings.
+    create=full
     const fine=full(1,materials[0]), coarse=release.pose
     function swap(){
       release.mesh.geometry.dispose()
@@ -149,5 +150,5 @@ export async function silk(detail: DetailCache) {
     if(lastPose===0)swap()
     else release.pose=p=>{if(p===0)swap();else coarse(p)}
   }
-  return { materials, tied, release, enhance }
+  return { materials, tied, release, enhance, make:(material:T.MeshPhysicalMaterial)=>create(1,material) }
 }

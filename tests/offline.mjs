@@ -34,9 +34,20 @@ try{
  await other.goto(base+'#secret')
  await other.waitForSelector('#privateEntry')
  await other.close()
+ // Control the document before requesting the optional film chunk.
+ await p.reload()
+ await p.waitForSelector('body[data-backend]')
+ const play=async()=>{
+   await p.click('#gifts');await p.click('#wishGift');await p.click('#giftSkip')
+   await p.waitForSelector('#giftAction')
+   await p.click('#giftClose')
+   await p.waitForSelector('#visit',{state:'hidden'})
+ }
+ await play()
  await p.context().setOffline(true)
  await p.reload()
  await p.waitForSelector('body[data-backend]')
+ await play()
  await p.click('#settings')
  await p.click('#clearMedia')
  await p.waitForFunction(()=>document.querySelector('#clearMedia').textContent.includes('0.00'))

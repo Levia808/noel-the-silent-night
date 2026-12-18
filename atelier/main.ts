@@ -1,5 +1,6 @@
 import './atelier.css'
-import {defaults,titles,type Id} from '../src/unwrapping/config'
+import {tracks} from '../src/unwrapping/shots'
+import {defaults,titles,films,type Id} from '../src/unwrapping/config'
 import { draft, initial, manualCode, type Draft } from '../src/secret/schema'
 import { typeset } from '../src/secret/paper'
 
@@ -28,7 +29,7 @@ async function api<T>(op:string,body?:unknown):Promise<T>{
   if(res.status===401) location.assign('/admin/login')
   const result=await res.json()
   if(!res.ok){
-    const errors:Record<string,string>={BACKUP_INVALID:'备份无法验证，请核对文件和密钥。',TOO_LARGE:'备份超过在线处理限制，请使用离线恢复流程。',CONFLICT:'其他窗口已修改此礼物。请先复制未保存内容，再刷新。',INVALID:'请检查必填内容、兑换码和时间范围',CODE_USED:'此码已签发过，请换一个',INCOMPLETE:'请填写正文并检查期限',REAUTH:'需要重新验证，请再次操作',WAIT:'请求较多，请稍后再试'}
+    const errors:Record<string,string>={BACKUP_INVALID:'备份无法验证，请核对文件和密钥。',TOO_LARGE:'备份超过在线处理限制，请使用离线恢复流程。',NO_ROLLBACK:'选择的礼物没有可回滚的电影迁移。',CONFLICT:'其他窗口已修改此礼物。请先复制未保存内容，再刷新。',INVALID:'请检查必填内容、兑换码和时间范围',CODE_USED:'此码已签发过，请换一个',INCOMPLETE:'请填写正文并检查期限',REAUTH:'需要重新验证，请再次操作',WAIT:'请求较多，请稍后再试'}
     throw Error(errors[result.error?.code]??'操作未完成，请检查权限及数据')
   }
   return result
@@ -103,6 +104,25 @@ async function codes(item:Row){
     button(bar,'收起',()=>d.close())
   })
 }
+type FilmBatch={items:Ref[],target:string}
+async function migrate(data:FilmBatch){
+  const {summary,purpose}=await api<{summary:{from:Id,to:Id,asset:string,claimed:boolean}[],purpose:string}>('film-preview',data)
+  const modal=dialog('电影迁移预览')
+  const count=summary.filter(x=>x.claimed).length
+  add(modal,'p','待领取 '+(summary.length-count)+' 份，已领取 '+count+' 份。仅变更发布版本，保留正文、草稿、兑换码及已有访问权。更新已领取者须另行逐份验证。')
+  summary.forEach(x=>add(modal,'div',titles[x.from][0]+'　→　'+titles[x.to][0]+' · '+x.asset+(x.claimed?' · 已锁定':''),'row'))
+  const verified=user.purpose===purpose
+  button(modal,verified?'确认变更发布版本':'通过 GitHub 验证',async()=>{
+    if(!verified){
+      const {location:url}=await api<{location:string}>('auth/reauth/start',{purpose})
+      sessionStorage.setItem('noel.intent',JSON.stringify({op:'film-apply',data}))
+      location.assign(url)
+      return
+    }
+    const result=await api<{count:number}>('film-apply',data)
+    modal.close();user.purpose=null;notify('已更新 '+result.count+' 份礼物的电影');await go('library')
+  },'primary')
+}
 async function library(home:boolean){
   const rows:Row[]=[]
   for(;;){
@@ -125,6 +145,12 @@ async function library(home:boolean){
   const filter=select(bar,{'':'全部状态',...Object.fromEntries(filters.map(x=>[x,x]))})
   const sort=select(bar,{new:'最新编辑',old:'最早编辑'})
   const selected=new Set<Row>()
+  const target=select(bar,{...Object.fromEntries(films.map(id=>[id,titles[id][0]])),rollback:'撤回上次电影迁移'})
+  target.ariaLabel='迁移目标'
+  button(bar,'预览电影迁移',()=>{
+    if(!selected.size||selected.size>10)return notify('请选择 1 至 10 份已发布礼物')
+    return migrate({items:Array.from(selected,({id,revision})=>({id,revision})),target:target.value})
+  })
   button(bar,'批量停用',async()=>{
     if(!selected.size || !confirm('停用已选的 '+selected.size+' 份礼物？'))return
     await api('bulk-disable',Array.from(selected,({id,revision})=>({id,revision})));await go('library')
@@ -194,8 +220,8 @@ async function other(){
     for(const [op,title] of [['backup','导出加密备份'],['validate','校验备份'],['restore','恢复为新草稿']])button(bar,title,()=>sensitive(op))
     add(root,'p','恢复只追加草稿与模板，原有数据和撤销记录保持不变。单次最多 45 项。')
     add(root,'h2','操作审计')
-    const actions:Record<string,string>={login:'登录',logout:'退出','login-denied':'拒绝登录',reauth:'重新认证',create:'新建',save:'保存草稿',publish:'发布',code:'查看原码',apply:'应用版本',access:'访问期限',reissue:'重发',revoke:'撤销',disable:'停用',enable:'启用',archive:'归档',template:'保存模板','remove-template':'移除模板','bulk-disable':'批量停用',backup:'导出',restore:'恢复',validate:'校验','action-failed':'操作失败'}
-    for(const x of await api<{action:string,at:number,target:string}[]>('audit'))add(root,'div',date(x.at)+'　'+(actions[x.action]??'操作')+'　'+(x.target??''),'row')
+    const actions:Record<string,string>={login:'登录',logout:'退出','login-denied':'拒绝登录',reauth:'重新认证',create:'新建',save:'保存草稿',publish:'发布',code:'查看原码',apply:'应用版本',access:'访问期限',reissue:'重发',revoke:'撤销',disable:'停用',enable:'启用',archive:'归档',template:'保存模板','remove-template':'移除模板','bulk-disable':'批量停用','film-publish':'电影迁移','film-rollback':'电影回滚',backup:'导出',restore:'恢复',validate:'校验','action-failed':'操作失败'}
+    for(const x of await api<{action:string,at:number,target:string}[]>('audit'))add(root,'div',date(x.at)+'　'+(actions[x.action]??'操作')+'　'+(x.action.startsWith('film-')?'':x.target??''),'row')
   }
 }
 async function editor(entry?:Entry){
@@ -209,6 +235,9 @@ async function editor(entry?:Entry){
   const view=add(right,'div','','bar'),stage=add(right,'div'),paper=add(stage,'article')
   let frame:HTMLIFrameElement|undefined,preview='',tab='信笺',dirty=false,timeout=0,serial=0,manual=''
   let pending:Promise<void>|undefined
+  const backend=select(view,{auto:'自动渲染',gl:'WebGL 2'})
+  backend.onchange=()=>show(preview||'box')
+  const timeline=add(right,'div','','timeline')
   const quality=select(view,{'-1':'自动画质','0':'低','1':'中','2':'高','3':'超高','4':'电影级'},'-1')
   quality.onchange=()=>show(preview||'box')
   function paint(){
@@ -219,7 +248,7 @@ async function editor(entry?:Entry){
     preview=name;stage.replaceChildren();frame=undefined
     if(!name){stage.append(paper);paint()}
     else{
-      frame=add(stage,'iframe');frame.title='三维预览';frame.src='/preview.html?quality='+quality.value
+      frame=add(stage,'iframe');frame.title='三维预览';frame.src='/preview.html?quality='+quality.value+'&backend='+backend.value
       frame.classList.toggle('phone',stage.classList.contains('phone'))
       frame.onload=paint
     }
@@ -320,13 +349,16 @@ async function editor(entry?:Entry){
     for(const item of rows){
       const row=add(modal,'details');add(row,'summary',date(item.created)+' · '+(JSON.stringify(l)===JSON.stringify(item.letter)?'信笺相同':'信笺有更改')+' · '+(JSON.stringify(v)===JSON.stringify(item.visual)?'画面相同':'画面有更改'))
       typeset(add(row,'article'),item,false)
-      button(row,'载入草稿',()=>{Object.assign(v,item.visual);Object.assign(l,item.letter);modal.close();draw();changed()})
+      button(row,'载入草稿',()=>{Object.assign(v,item.visual,{experience:item.visual.experience});Object.assign(l,item.letter);modal.close();draw();changed()})
     }
   }
   const flags={true:'开启',false:'关闭'}
   function draw(){
-    tabs.replaceChildren();fields.replaceChildren()
-    for(const name of ['信笺','时间与兑换码','排版','礼盒','汇聚序章','开盒动画'])button(tabs,name,()=>{tab=name;draw();if(name==='礼盒'||name==='开盒动画')show('box');if(['信笺','排版'].includes(name))show('')},name===tab?'active':'')
+    tabs.replaceChildren();fields.replaceChildren();timeline.replaceChildren()
+    const cinema=v.experience?.schemaVersion===2
+    grid.classList.toggle('cinema',tab==='开盒动画'&&cinema)
+    if(cinema&&tab==='汇聚序章')tab='开盒动画'
+    for(const name of ['信笺','时间与兑换码','排版','礼盒',...(cinema?[]:['汇聚序章']),'开盒动画'])button(tabs,name,()=>{tab=name;draw();if(name==='礼盒'||name==='开盒动画')show('box');if(['信笺','排版'].includes(name))show('')},name===tab?'active':'')
     if(tab==='信笺'){
       field(d,'name','礼物名称');field(d,'tags','标签');field(l,'to','称呼');field(l,'title','标题')
       field(l,'body','正文 · 最多 8,000 字','area');field(l,'from','署名');field(l,'date','落款日期')
@@ -355,7 +387,7 @@ async function editor(entry?:Entry){
     }else if(tab==='开盒动画'){
       const active=v.experience??defaults('classic')
       const row=add(fields,'div','','full bar')
-      for(const id of Object.keys(titles) as Id[])button(row,titles[id][0],()=>{
+      for(const id of films)button(row,titles[id][0],()=>{
         const drafts=(d.variations??[]).filter(x=>x.id!==active.id)
         drafts.push(active);d.variations=drafts
         v.experience=drafts.find(x=>x.id===id)??defaults(id)
@@ -367,7 +399,50 @@ async function editor(entry?:Entry){
       if(active.id==='classic'){
         field(v,'ribbon','绸缎','color');field(v,'glow','局部星尘',[0,1.5,.05]);field(l,'grain','纸纤维',[0,1.5,.05])
         add(fields,'p','经典开盒沿用原有解带时长。可配合三种盒型。','full')
+      }else if(active.schemaVersion===2){
+        const p=active.params,range=[0,1,.05]
+        field(p,'cut','剪辑',{director:'导演版',short:'精简版 · 24 秒'},draw)
+        field(p,'musicId','电影配乐',{score:'开启',silent:'关闭'})
+        field(p,'mix','主题音量',range)
+        if(active.id==='the-other-side'){
+          field(active.params,'sky','镜界',{indigo:'靛青',polar:'极地'})
+          field(active.params,'density','镜片密度',range);field(active.params,'tilt','倾角',range);field(active.params,'fracture','裂纹速度',range)
+        }else if(active.id==='celestial-weaver'){
+          field(active.params,'silk','绸缎',{ruby:'胭脂',pearl:'珍珠'})
+          field(active.params,'layers','织物层数',[3,8]);field(active.params,'wind','风场',range);field(active.params,'aurora','极光',range)
+        }else if(active.id==='winter-cathedral'){
+          field(active.params,'ice','冰层',{glacial:'冰川蓝',moon:'月白'})
+          field(active.params,'spire','尖塔高度',range);field(active.params,'warmth','暖光',range);field(active.params,'reverse','从远处点亮',flags)
+        }else{
+          field(active.params,'route','灯路',{bay:'湖湾',river:'河谷'})
+          field(active.params,'density','灯海密度',range);field(active.params,'amber','琥珀色温',range);field(active.params,'sway','摇曳',range)
+        }
+        const keys=tracks[active.id],seconds=keys.at(-1)![0],duration=p.cut==='short'?24:seconds
+        const cuts=keys.filter(k=>k[1])
+        const pro=add(fields,'details','','full')
+        add(pro,'summary','专业导演 · 摄影与局部轨道')
+        const optics=add(pro,'div','','fields')
+        field(p,'lens','焦距倍率',[.9,1.1,.01]);field(p,'aperture','近景虚化',range)
+        field(p,'exposure','曝光倍率',[.78,1.2,.01]);field(p,'emphasis','调整镜头',Object.fromEntries(cuts.slice(0,6).map((k,i)=>[i,k[1]])))
+        field(p,'accent','横向机位偏移',[-.08,.08,.005])
+        for(const label of Array.from(fields.children).slice(-5))optics.append(label)
+        const board=add(timeline,'div','','bar')
+        const ruler=add(timeline,'input');ruler.type='range';ruler.min='0';ruler.max=String(duration);ruler.step='any';ruler.value='0';ruler.ariaLabel='电影时间轴'
+        const bar=add(timeline,'div','','bar'),meter=add(bar,'small')
+        const seek=(at:number)=>{
+          ruler.value=String(Math.min(duration,Math.max(0,at)))
+          preview='at-'+Number(ruler.value)/duration
+          meter.textContent=Number(ruler.value).toFixed(3)+' / '+duration+' 秒'
+          if(!frame)show(preview)
+          else frame.contentWindow?.postMessage({seek:preview},location.origin)
+        }
+        for(const [at,label] of cuts)button(board,label,()=>seek(at*duration/seconds))
+        ruler.oninput=()=>seek(+ruler.value)
+        for(const [name,frames] of [['上一帧',-1],['下一帧',1]] as const)button(bar,name,()=>seek(+ruler.value+frames/24))
+        button(bar,'构图与性能',()=>frame?.contentWindow?.postMessage({diagnostic:true},location.origin))
+        add(fields,'small','电影独立起映，最终触碰才取信。预览使用当前草稿，不会兑换。','full')
       }else{
+        add(fields,'small','历史电影 · 仅供原礼物兼容。选择新版后可另存新版本。','full')
         field(active.params,'durationSec','开盒时长（秒）',[20,30])
         field(active.params,'musicId','原创配乐',{score:'开启',silent:'关闭'})
         const range=[0,1,.05]
@@ -434,7 +509,7 @@ async function mount(){
   const intent=sessionStorage.getItem('noel.intent');sessionStorage.removeItem('noel.intent')
   await go(path[2]??(path[1]==='gifts'?'library':path[1]??'home'))
   if(intent&&user.purpose){
-    const {op,data}=JSON.parse(intent);await sensitive(op,data)
+    const {op,data}=JSON.parse(intent);if(op==='film-apply')await migrate(data);else await sensitive(op,data)
   }
 }
 void mount().catch(trouble)

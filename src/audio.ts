@@ -4,6 +4,10 @@ import type { Story } from './story'
 
 import type {Reel} from './unwrapping/reel'
 const scores={
+  'the-other-side':{base:110,notes:[0,12,19,7,14,7,19,12],beat:1.55,decay:3.6,marks:[4.8,10,13,16,24,27,29,30.5,31,34,38,43]},
+  'celestial-weaver':{base:196,notes:[0,4,7,11,14,16,14,7],beat:.66,decay:2,marks:[1,3,5,8,11,18,26,29,33,37,43]},
+  'winter-cathedral':{base:130.81,notes:[0,7,12,15,19,15,7,5],beat:2,decay:4,marks:[1,5,11,15,19,23,28,36,38,40,42,44]},
+  'thousand-lights':{base:246.94,notes:[0,2,7,9,12,14,7,2],beat:1.14,decay:1.8,marks:[.5,3,5,11,15,19,22,25,28,36,41]},
   universe:{base:146.83,notes:[0,7,14,19,23,14,12,19],beat:1.55,decay:3.4,marks:[.2,3,6,9,13,16,16.55,17.1,17.65,18.2,18.75,19.3,21]},
   'celestial-clock':{base:246.94,notes:[0,12,7,14,3,12,7,19],beat:.5,decay:.64,marks:[3,4,7,9,12,13,14,15,16,17,20,22,23.5]},
   'paper-messenger':{base:220,notes:[3,7,10,14,15,10,7,5],beat:.86,decay:1.24,marks:[.3,1.8,3,4.2,5.4,6.6,8,10,13,16,18,20,22]},
@@ -217,7 +221,10 @@ export class Sound {
       this.score={show,bus,t:t<.25?-.01:t}
     }
     const s=this.score,m=scores[show.config.id]
-    s.bus.gain.setTargetAtTime(volume,now,.08)
+    const film=show.config.schemaVersion===2
+    const mix=show.config.schemaVersion===2?show.config.params.mix:1
+    const breath=film?1-.85*smooth((t-show.sourceLength+6)/4):1
+    s.bus.gain.setTargetAtTime(volume*mix*breath,now,.08)
     const beat=Math.floor(t/m.beat)
     if(beat!==Math.floor(s.t/m.beat)){
       const freq=m.base*2**(m.notes[beat%8]/12)
@@ -228,6 +235,10 @@ export class Sound {
       if(s.t<at&&at<=t){
         const note=m.base*2**(m.notes[i%8]/12)
         this.tone(note*2,.38,.045,.36*Math.cos(i),0,s.bus)
+        if(show.config.id==='winter-cathedral')this.tone(note/2,4.6,.12,0,0,s.bus)
+        if(show.config.id==='the-other-side')this.tone(at<24?66:1174,1.35,at<24?.12:.032,Math.cos(i)*.6,0,s.bus)
+        if(show.config.id==='thousand-lights')this.tone(note*3.01,2,.022,Math.cos(i)*.68,.17,s.bus)
+        if(show.config.id==='celestial-weaver'&&i<5&&mix>0)this.cue(.65+i*.23,Math.sin(i)*.4)
         if(show.config.id==='celestial-clock')this.tone(1380,.073,.028,-.2,0,s.bus)
         if(show.config.id==='paper-messenger')this.cue(.65+i%4*.25,Math.sin(i)*.27)
       }

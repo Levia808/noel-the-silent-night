@@ -1,4 +1,5 @@
 import { highDetail, direct, plan } from './loading/assets'
+import { initial } from './secret/schema'
 import { stage } from './unwrapping/stage'
 import { ritual, type Frame } from './secret/ritual'
 import { bough, detailCache } from './scene/detail'
@@ -73,9 +74,10 @@ export async function world(
   const close = tree.getObjectByName('Close needles')!
   const sprays=tree.getObjectByName('Distant sprays')!
   const fx = particles(scene, s, level, gpu, samples, [(sprays as T.Mesh).geometry,...(presents?.entries[0].meshes.map(m=>m.geometry)??[])], lights)
-  const opening=stage(scene,camera.camera,renderer,level,fx)
+  const opening=stage(scene,camera.camera,renderer,level,fx,presents?.cloth.make)
   const post = cinema(renderer, scene, camera.camera)
   const visit = new Visit()
+  const original:Frame={visual:initial().visual,film:0,open:0,time:0,turn:0,zoom:1}
   let stationery: Awaited<ReturnType<typeof envelope>> | undefined
   let pending: ReturnType<typeof envelope> | undefined
   let disposed = false
@@ -95,6 +97,13 @@ export async function world(
   const controls = { ratio: 0, exposure: 1, grade: 0, glow: true }
   let privateScene:ReturnType<typeof ritual>|undefined
   function render(dt: number, card = false, exportSize = 0, secret?:Frame) {
+    if(!secret&&visit.original&&!visit.greeting){
+      secret=original
+      original.film=Math.min(26,visit.time)
+      original.open=Math.max(0,visit.time-26)
+      original.time=visit.elapsed
+      original.turn=visit.spin
+    }
     const aspect = controls.ratio || innerWidth / innerHeight
     const maxLength = Math.min(limit, [1200, 1640, 2180, 2920, 4096][level])
     const cssWidth = Math.min(innerWidth, innerHeight * aspect)
@@ -126,20 +135,30 @@ export async function world(
         void presents.enhance().then(()=>performance.mark('shot-hero-ready')).catch(()=>console.warn('Base silk retained'))
       }
     }
-    if(secret&&presents)privateScene??=ritual(scene,camera.camera,presents,s,level,maps.powder)
-    if(!secret) privateScene?.reset()
+    const director=secret?secret.show:visit.greeting?undefined:visit.show
+    const independent=director?.config.schemaVersion===2?director.config:undefined
+    const ritualFrame=independent?undefined:secret
+    if(ritualFrame&&presents)privateScene??=ritual(scene,camera.camera,presents,s,level,maps.powder)
+    if(!ritualFrame)privateScene?.reset()
     const film=!secret && story.auto && !story.quiet && !visit.active && !card
     const shot=shotAt(story.t)
     const unwrap=film && (shot.id==='unwrap'||shot.id==='satin'||upcoming(story.t,'gift'))
     demonstration.elapsed= Math.max(0,story.t-unwrapStart+1.45)
     demonstration.time=Math.min(openingTime,demonstration.elapsed)
     if(!(secret?secret.show:!visit.greeting&&visit.show))opening.stop()
-    const detail = secret?undefined:presents?.update(unwrap?demonstration:visit, s, aspect)
+    const detail = ritualFrame?undefined:presents?.update(unwrap?demonstration:visit, s, aspect)
     const missing=film && ((!presents && shot.anchor==='gift') || (!branch && shot.anchor==='branch'))
-    const view = secret&&privateScene?privateScene.render(secret,aspect):camera.frame(aspect, dt, previousAspect !== aspect || !!exportSize, card || missing, card || unwrap ? undefined : detail, visit.greeting)
+    const view = ritualFrame&&privateScene?privateScene.render(ritualFrame,aspect):camera.frame(aspect, dt, previousAspect !== aspect || !!exportSize, card || missing, card || unwrap ? undefined : detail, visit.greeting)
     const shotView=opening.draw(visit,secret,secret?presents?.entries[0].model:presents?.entries.find(g=>g.id===visit.gift)?.model)
     if(shotView?.direct)return
-    if(shotView){s.giftDust.value=0;view.depth=false}
+    if(shotView){
+      s.giftDust.value=0
+      view.depth=!!independent&&level>1&&shotView.focus<5.5
+      if(independent){
+        view.focus=shotView.focus
+        view.aperture=independent.params.aperture
+      }
+    }
     stationery?.update(visit, camera.camera, presents?.letter)
     if (branch) branch.update(camera.camera,height,story.auto && upcoming(story.t,'branch'),film && shot.anchor==='branch',(secret?s.magic.value:story.magic)>.21)
     sprays.visible=!(film && shot.anchor==='branch' && branch)
@@ -151,8 +170,13 @@ export async function world(
     s.lit.value = Math.max(story.light,visit.focus*.8)
     s.pulse.value = story.pulse + visit.pulse
     }
+    if(independent&&director){
+      s.clock.value=director.clock+director.opening
+      s.magic.value=s.gather.value=0
+      s.lit.value=1;s.pulse.value=.06
+    }
     tree.visible = s.magic.value < 1
-    renderer.toneMappingExposure = controls.exposure
+    renderer.toneMappingExposure = controls.exposure*(independent?.params.exposure??1)
     post.tint.value.fromArray(
       [
         [1, 1, 1],
@@ -202,7 +226,7 @@ export async function world(
   function dispose() {
     disposed = true
     if(branch) branch.dispose()
-    opening.stop()
+    opening.dispose()
     privateScene?.dispose()
     detailMaps.dispose()
     releaseScene()
