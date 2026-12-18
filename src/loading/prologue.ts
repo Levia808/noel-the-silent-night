@@ -31,9 +31,14 @@ export function prologue(story:Story,sound:Sound,secret:boolean,launch:()=>Promi
   el('pEmergency').hidden=true
   el('hud').inert=el('stage').inert=true
   for(const item of root.querySelectorAll<HTMLElement>('.pChoices,.pTools')) item.hidden=false
+  function soundLabel(){
+    const label=sound.waiting?text('Tap for sound','点击播放声音'):
+      sound.enabled?text('Sound on','声音已开启'):text('Sound off','开启声音')
+    if(button('pSound').textContent!==label)button('pSound').textContent=label
+  }
   function labels(){
     button('pLang').textContent=text('中文','EN')
-    button('pSound').textContent=sound.enabled?text('Sound on','声音已开启'):text('Sound off','开启声音')
+    soundLabel()
     button('pAuto').textContent=automatic?text('Auto enter','自动进入'):text('Manual entry','手动进入')
     button('pAuto').setAttribute('aria-pressed',String(automatic))
     button('pQuick').textContent=plan.profile==='normal'?text('Quick entry','快速进入'):text('Full quality','等待高清')
@@ -70,6 +75,8 @@ export function prologue(story:Story,sound:Sound,secret:boolean,launch:()=>Promi
         '\n'+text('Cached ','已缓存 ')+mb(plan.cached)+'  ·  '+text('Retries ','重试 ')+plan.retries+
         '\n'+(stage===1?plan.current:line)
     }
+    sound.update(story,.14,.12)
+    soundLabel()
     draw(shown,now)
   }
   function tick(now:number){
@@ -146,6 +153,7 @@ export function prologue(story:Story,sound:Sound,secret:boolean,launch:()=>Promi
     lights.width=lights.height=0
     el('hud').inert=el('stage').inert=false
   }
+  sound.start(story)
   performance.mark('bootstrap-ready')
   tick(performance.now())
   const option=new URLSearchParams(location.search).get('data')

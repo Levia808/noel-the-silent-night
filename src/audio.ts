@@ -22,12 +22,17 @@ export class Sound {
   private running = false
   private stopTimer = 0
   private failed = false
+  private blocked = false
+  private started = false
+  private wantsMusic = false
+  private level = 0
+  private gestures = new AbortController()
   private last = 0
   private pulse = 0
   enabled = false
   temporary = false
   constructor(private unavailable: () => void) {}
-  async toggle() {
+  private init() {
     if (!this.ctx) {
       const ctx = new AudioContext()
       this.ctx = ctx
@@ -65,8 +70,40 @@ export class Sound {
       breeze.connect(low).connect(this.wind)
       breeze.start()
     }
-    await this.ctx.resume()
-    this.enabled = !this.enabled
+  }
+  get waiting() {
+    return this.enabled && (this.blocked || this.ctx?.state === 'suspended')
+  }
+  start(story: Story) {
+    if (story.quiet || this.started) return
+    this.started = true
+    try {
+      this.init()
+    } catch {
+      this.unavailable()
+      return
+    }
+    this.enabled = true
+    this.update(story, 0.14, 0.12)
+    const activate = (event: Event) => {
+      if (!event.isTrusted || !this.waiting || document.hidden) return
+      if (event.target instanceof Element && event.target.closest('#sound, #pSound')) return
+      this.unlock()
+    }
+    for (const type of ['pointerdown', 'pointerup', 'keydown', 'click']) {
+      window.addEventListener(type, activate, { capture: true, signal: this.gestures.signal })
+    }
+  }
+  private unlock() {
+    // Safari can require both calls within the original user gesture.
+    this.blocked = false
+    void this.ctx!.resume().catch(() => { this.blocked = true })
+    if (this.wantsMusic && !document.hidden) this.soundtrack(true, this.level)
+  }
+  async toggle() {
+    this.init()
+    this.enabled = !this.enabled || this.waiting
+    if (this.enabled) this.unlock()
     if (this.enabled && this.failed) {
       this.failed = false
       this.track!.load()
@@ -94,7 +131,12 @@ export class Sound {
             gain.linearRampToValueAtTime(1, started + 1.8)
           })
           .catch((error) => {
-            if (error.name === 'AbortError' && !this.running) return
+            if (!this.running) return
+            if (error.name === 'NotAllowedError') {
+              this.blocked = true
+              this.running = false
+              return
+            }
             this.failed = true
             this.running = false
             console.warn('Soundtrack unavailable', error)
@@ -115,6 +157,8 @@ export class Sound {
     }
   }
   dispose() {
+    this.gestures.abort()
+    this.running = false
     clearTimeout(this.stopTimer)
     this.track?.pause()
     void this.ctx?.close()
@@ -198,8 +242,11 @@ export class Sound {
     const playing = visit?.playing && visit.ready
     this.box!.gain.setTargetAtTime(playing ? boxVolume : 0, time, 0.12)
     const audible = this.enabled && !document.hidden && (visit?.active ? !visit.paused : !story.paused)
+    this.level = volume
+    this.wantsMusic = audible && !story.quiet && !playing && !this.temporary && !this.failed
+    if (ctx.state !== 'running') return
     this.conduct(show,audible&&!story.quiet?volume:0)
-    this.soundtrack(audible && !story.quiet && !playing && !this.temporary && !this.failed, this.score?volume*.24:volume)
+    this.soundtrack(this.wantsMusic && !this.blocked, this.score?volume*.24:volume)
     this.master!.gain.setTargetAtTime(audible ? 0.74 : 0, time, audible ? 0.14 : 0.22)
     if (!audible) return
     if (playing) {

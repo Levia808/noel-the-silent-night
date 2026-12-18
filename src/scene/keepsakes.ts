@@ -14,8 +14,8 @@ export function keepsake(id: GiftId) {
     root.add(mesh)
     return mesh
   }
-  function star(scale: number, x=0,y=0,z=0) {
-    const shape = add(starGeometry(),foil,x,y,z)
+  function star(scale: number, x=0,y=0,z=0, material:T.Material=foil) {
+    const shape = add(starGeometry(),material,x,y,z)
     shape.scale.setScalar(scale)
     shape.material.side = T.DoubleSide
   }
@@ -30,12 +30,12 @@ export function keepsake(id: GiftId) {
     const ring = add(new T.TorusGeometry(.36,.009,8,64),foil)
     ring.rotation.set(1.05,.2,-.4)
   } else if (id === 'celestial') {
-    star(.42)
+    const brightGold = new T.MeshBasicMaterial({color:0xc59b5d})
+    star(.42,0,0,0,brightGold)
     for (let i=0;i<3;i++) {
-      const ring = add(new T.TorusGeometry(.36+i*.041,.006,6,64),foil)
+      const ring = add(new T.TorusGeometry(.36+i*.041,.006,6,64),brightGold)
       ring.rotation.set(.46+i*.52,.24+i*.61,0)
     }
-    foil.emissiveIntensity = 2.1
   } else if (id === 'music') {
     add(new T.CylinderGeometry(.34,.36,.15,36),blue,0,-.17)
     add(new T.CylinderGeometry(.35,.35,.03,36),foil,0,-.095)

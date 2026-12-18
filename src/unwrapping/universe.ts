@@ -18,6 +18,7 @@ export const create:Factory=({root,camera,renderer,shot,reel,level})=>{
   marks(seal,gold,.42,72,.006)
   sphere(seal,gold,.12)
   const bands=[-1,1].map(side=>box(root,gold,.12,1.23,1.63,.32*side,.66))
+  const orbitalGold=new T.MeshBasicMaterial({color:0xc59b5d})
   const leak=light(root,0x6799ff,1,0,1.42,.54)
   const sky=new T.Scene(),lens=new T.PerspectiveCamera(),target=new T.RenderTarget(512,512,{type:level>1?T.HalfFloatType:T.UnsignedByteType})
   sky.background=new T.Color(0x02071b)
@@ -60,7 +61,7 @@ export const create:Factory=({root,camera,renderer,shot,reel,level})=>{
     planet.rotation.z=.38+i*.26
     if(i===1||i===2){
       const orbit=put(sky,new T.Group(),x,y,z);orbit.rotation.set(1.33,.4,i)
-      for(let j=0;j<3+p.orbitComplexity*9;j++)ring(orbit,gold,r*(1.22+j*.039),rand(.004,.023))
+      for(let j=0;j<3+p.orbitComplexity*9;j++)ring(orbit,orbitalGold,r*(1.22+j*.039),rand(.004,.023))
     }
     return planet
   })

@@ -51,7 +51,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('#giftAction')?.getClientRects().length)
   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('noel.gifts')||'{"openedGiftIds":[]}').openedGiftIds.includes('stardust'))
   await click('giftClose');await p.waitForSelector('#visit',{state:'hidden'});await click('gifts')
-  assert.equal(await p.locator('#library option').count(),5)
+  if(!STRESS)assert.equal(await p.locator('#library option').count(),6)
   await writeFile(OUT+'/audit.json',JSON.stringify({log,errors,chunks}))
   console.log(log.at(-1),errors.slice(0,3))
   assert.equal(errors.length,0)

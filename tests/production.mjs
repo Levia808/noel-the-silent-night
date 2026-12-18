@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { generate } from '../service/core.ts'
 
-const site='https://merrychristmas.cc.cd/', origin='https://noel-atelier.noel-the-silent-night.workers.dev'
+const site='https://merrychristmas.cc.cd/', origin='https://noel-atelier.noel-the-silent-night.workers.dev', relay='https://noel-silent-night.pages.dev'
 if(process.argv[2]!=='--owner-check')throw Error('Owner-operated production test only')
 const ready=await fetch(site,{redirect:'error'})
 assert.ok(ready.ok)
@@ -12,7 +12,7 @@ const browser=await chromium.launch({channel:'chrome',headless:false})
 const owner=await browser.newPage()
 const name='验收样本 '+crypto.randomUUID().slice(0,12)
 const example='窗外飘着轻雪，湖面倒映星光。'
-let created=false,stage='owner sign-in'
+let created=false,stage='owner sign-in',visitor,revealStatus='no response',requests=0
 try{
   await owner.goto(origin+'/admin/')
   if(owner.url().endsWith('/admin/login'))await owner.getByRole('link',{name:'通过 GitHub 登录'}).click()
@@ -37,10 +37,11 @@ try{
   const item=owner.locator('.row').filter({hasText:name})
   await item.getByText('••••• 查看码').waitFor()
   stage='visitor'
-  const visitor=await browser.newPage({viewport:{width:1280,height:720}})
+  visitor=await browser.newPage({viewport:{width:1280,height:720}})
   visitor.setDefaultTimeout(90000)
-  let requests=0
-  visitor.on('request',r=>{if(r.method()==='POST'&&r.url()===origin+'/api/v1/recipient/reveal')requests++})
+  const revealUrls=new Set([origin,relay].map(host=>host+'/api/v1/recipient/reveal'))
+  visitor.on('request',r=>{if(r.method()==='POST'&&revealUrls.has(r.url()))requests++})
+  visitor.on('response',r=>{if(r.request().method()==='POST'&&revealUrls.has(r.url()))revealStatus=String(r.status())})
   await visitor.goto(site+'#secret')
   await visitor.locator('#privateEntry input').fill(code)
   await visitor.locator('#privateEntry button[type=submit]').click()
@@ -74,8 +75,12 @@ try{
   await visitor.locator('#privateEntry div button').first().click()
   await visitor.locator('#privateEntry output').filter({hasText:/联系赠送者|unavailable/i}).waitFor()
   console.log('Old permission revoked after reissue')
-}catch{
-  console.error('Incomplete production check at',stage)
+}catch(error){
+  console.error('Incomplete production check at',stage,error instanceof Error?error.name:'UnknownError')
+  if(stage==='reveal'&&visitor){
+    const phase=await visitor.locator('#privateFilm').getAttribute('data-phase').catch(()=>null)
+    console.error('Reveal diagnostic',{status:revealStatus,phase,requests})
+  }
   process.exitCode=1
 }finally{
   if(created){
