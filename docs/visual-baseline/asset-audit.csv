@@ -1,0 +1,7 @@
+asset,provider,license,location,usage
+terrain,Copernicus,DEM notice,public/licenses/Copernicus-DEM-Notice.txt,alpine relief
+silk and bark,Poly Haven,CC0,THIRD_PARTY_NOTICES.md,weave and pine
+paper and snow,ambientCG,CC0,THIRD_PARTY_NOTICES.md,fiber and ground
+Christmas List,Anson Seabra,separate project permission,public/licenses/Soundtrack.txt,loop
+openings and ribbon,NOEL,MIT,production,original geometry
+three,three contributors,MIT,public/licenses/three.txt,renderer

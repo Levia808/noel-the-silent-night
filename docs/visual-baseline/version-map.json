@@ -1,0 +1,20 @@
+{
+  "commit": "fbbf949",
+  "build": "99a31a483b0e75f7",
+  "absent": "classic",
+  "classic": "ritual + silk",
+  "legacy": {
+    "assetRelease": "noel-opening-1",
+    "prologue": "ritual",
+    "ids": [
+      "universe",
+      "celestial-clock",
+      "paper-messenger",
+      "frozen-memory"
+    ]
+  },
+  "databases": [
+    "noel-secret-gift-prod",
+    "noel-secret-gift-staging"
+  ]
+}
